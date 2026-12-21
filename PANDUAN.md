@@ -34,6 +34,7 @@ Tetapan dalam `CONFIG` (Code.gs):
 Penyeragaman data lama (paparan sahaja, sheet tidak diubah):
 - PKG Salak › Bilik Seminar (50 orang) → Bilik Seminar (30 orang)
 - Bilik Mesyuarat Masdor → Bilik Perbincangan Masdor
+- Bilik Mesyuarat Gemilang Puri → Bilik Seminar Gemilang Puri (bilik yang sama)
 - PKG Sg Pelek › semua bilik (15/30/50 orang) → Bilik Seminar (50 orang), satu-satunya bilik di PKG Sg Pelek
 - Tempat PKG Salak + bilik "Bilik Seminar PKG Sg Pelek (50 orang)" → dikira di PKG Sg Pelek (jika digabung dengan bilik PKG Salak lain, tempahan kekal di PKG Salak tetapi turut menyekat Bilik Seminar PKG Sg Pelek pada tarikh itu)
 

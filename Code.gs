@@ -29,8 +29,7 @@ var CONFIG = {
 
 // Senarai premis rasmi. Bilik dalam data lama yang tiada di sini tetap dipaparkan.
 var PREMIS = {
-  'BILIK MESYUARAT GEMILANG PURI': [],
-  'BILIK SEMINAR GEMILANG PURI': [],
+  'BILIK SEMINAR GEMILANG PURI': [],      // sama dengan "Bilik Mesyuarat Gemilang Puri"
   'BILIK MESYUARAT KAYANGAN BUDI': [],
   'BILIK SEMINAR KAYANGAN BUDI': [],
   'BILIK MESYUARAT PURNAMA SARI': [],
@@ -245,6 +244,7 @@ function parseTime_(disp, sesi, isStart) {
 function normTempat_(s) {
   s = String(s || '').trim().toUpperCase().replace(/\s+/g, ' ');
   if (s === 'BILIK MESYUARAT MASDOR') return 'BILIK PERBINCANGAN MASDOR';
+  if (s === 'BILIK MESYUARAT GEMILANG PURI') return 'BILIK SEMINAR GEMILANG PURI'; // bilik yang sama
   if (/PKG\s*(SG|SUNGAI)\s*PELEK/.test(s)) return 'PKG SG PELEK';
   if (/PKG\s*SALAK/.test(s)) return 'PKG SALAK';
   return s;
