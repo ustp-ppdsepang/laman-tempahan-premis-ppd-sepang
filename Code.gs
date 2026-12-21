@@ -121,9 +121,13 @@ function submitBooking(form) {
     row[COL.CATATAN] = b.catatan;
     sh.appendRow(row);
     SpreadsheetApp.flush();
+    var newId = sh.getLastRow();
 
     return {
       ok: true,
+      id: newId,
+      adaSurat: !!suratUrl,
+      mula: b.tarikhMula,
       mesej: 'Tempahan berjaya direkodkan.',
       ringkasan: {
         program: b.program, tempat: b.tempat, bilik: b.bilik.join(', '),
@@ -136,6 +140,56 @@ function submitBooking(form) {
   } finally {
     lock.releaseLock();
   }
+}
+
+/**
+ * Muat naik surat permohonan SELEPAS tempahan dibuat (pilihan).
+ * Pengesahan: e-mel rasmi mesti sama dengan e-mel semasa tempahan dibuat.
+ * req = { id, mula, program, emel, surat:{name,type,data} }
+ */
+function uploadLetter(req) {
+  req = req || {};
+  if (!req.surat || !req.surat.data) return { ok: false, errors: ['Sila pilih fail surat.'] };
+  var emel = String(req.emel || '').trim().toLowerCase();
+  if (!emel) return { ok: false, errors: ['Sila masukkan e-mel rasmi yang digunakan semasa tempahan.'] };
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(20000)) return { ok: false, errors: ['Sistem sedang sibuk. Sila cuba semula.'] };
+  try {
+    var sh = getSheet_();
+    var row = findBookingRow_(sh, req);
+    if (!row) return { ok: false, errors: ['Tempahan tidak ditemui. Sila muat semula laman dan cuba lagi.'] };
+    var rowEmel = String(sh.getRange(row, COL.EMEL + 1).getDisplayValue()).trim().toLowerCase();
+    if (rowEmel !== emel) return { ok: false, errors: ['E-mel tidak sepadan dengan e-mel pemohon bagi tempahan ini.'] };
+    var url = saveLetter_(req.surat, { tarikhMula: String(req.mula || ''), program: String(req.program || '') });
+    sh.getRange(row, COL.SURAT + 1).setValue(url);
+    SpreadsheetApp.flush();
+    return { ok: true, mesej: 'Surat permohonan berjaya dimuat naik.' };
+  } catch (e) {
+    return { ok: false, errors: ['Ralat sistem: ' + e.message] };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/** Cari baris tempahan: guna nombor baris, sahkan program & tarikh; jika baris beralih, cari semula. */
+function findBookingRow_(sh, req) {
+  var prog = String(req.program || '').trim().toUpperCase();
+  var mula = String(req.mula || '');
+  var tz = 'Asia/Kuala_Lumpur';
+  var matches = function (r) {
+    if (r < 2 || r > sh.getLastRow()) return false;
+    var rng = sh.getRange(r, 1, 1, 19);
+    var v = rng.getValues()[0], d = rng.getDisplayValues()[0];
+    return String(d[COL.PROGRAM]).trim().toUpperCase() === prog &&
+      parseDate_(v[COL.TARIKH_MULA], d[COL.TARIKH_MULA], tz) === mula;
+  };
+  var id = parseInt(req.id, 10);
+  if (id && matches(id)) return id;
+  var all = readBookings_();
+  for (var i = 0; i < all.length; i++) {
+    if (all[i].program.toUpperCase() === prog && all[i].mula === mula) return all[i].id;
+  }
+  return 0;
 }
 
 /** Semakan pantas dari borang (tanpa simpan). */
@@ -195,7 +249,8 @@ function readBookings_() {
       bilik: bilik,
       tujuan: String(d[COL.TUJUAN]).trim().toUpperCase(),
       program: String(d[COL.PROGRAM]).trim(),
-      peserta: parseInt(String(d[COL.PESERTA]).replace(/[^0-9]/g, ''), 10) || 0
+      peserta: parseInt(String(d[COL.PESERTA]).replace(/[^0-9]/g, ''), 10) || 0,
+      surat: !!String(d[COL.SURAT]).trim()   // ada/tiada sahaja; pautan tidak didedahkan
     });
   }
   return out;

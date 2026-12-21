@@ -253,7 +253,7 @@ footer b{color:var(--or)}
       <div class="rules">
         <div class="rule"><div class="ic">🚫</div><div><b>Tiada pertindihan</b><span class="muted">Bilik yang sama hanya boleh ditempah oleh satu program bagi setiap tarikh.</span></div></div>
         <div class="rule"><div class="ic">🚗</div><div><b>Had 35 peserta di PKG Salak</b><span class="muted">Jumlah semua peserta di PKG Salak tidak melebihi 35 orang sehari kerana had parkir SK Salak.</span></div></div>
-        <div class="rule"><div class="ic">📄</div><div><b>Surat permohonan</b><span class="muted">Muat naik surat permohonan (PDF/JPG, maks. 5MB) bagi organisasi luar PPD.</span></div></div>
+        <div class="rule"><div class="ic">📄</div><div><b>Surat permohonan (pilihan)</b><span class="muted">Boleh dimuat naik semasa tempahan atau kemudian melalui menu Senarai (PDF/JPG, maks. 5MB).</span></div></div>
       </div>
     </div>
     <div class="grid g2" style="margin-top:16px">
@@ -296,7 +296,7 @@ footer b{color:var(--or)}
             <select class="in" id="tujuan" name="tujuan"><option value="">— Pilih —</option><option>MESYUARAT</option><option>TAKLIMAT</option><option>BENGKEL</option><option>KURSUS</option><option>LATIHAN</option><option>PEMBENTANGAN</option><option>PENGAUDITAN</option><option>TEMU DUGA</option><option>MAJLIS</option><option>LAIN-LAIN</option></select></div>
           <div><label class="f" for="peserta">Bilangan peserta <i>*</i></label><input class="in" type="number" min="1" max="500" id="peserta" name="peserta" required></div>
           <div class="full"><label class="f" for="program">Nama program/mesyuarat/taklimat/bengkel <i>*</i></label><input class="in" id="program" name="program" required></div>
-          <div class="full"><label class="f" for="surat">Surat permohonan (PDF/JPG, maks. 5MB)</label><input class="in" type="file" id="surat" accept=".pdf,.jpg,.jpeg,.png"></div>
+          <div class="full"><label class="f" for="surat">Surat permohonan <span class="muted" style="font-weight:500">(pilihan · PDF/JPG, maks. 5MB · boleh dimuat naik kemudian)</span></label><input class="in" type="file" id="surat" accept=".pdf,.jpg,.jpeg,.png"></div>
           <div class="full"><label class="f" for="catatan">Catatan</label><textarea class="in" id="catatan" name="catatan" placeholder="Keperluan tambahan: LCD, PA sistem, susunan meja…"></textarea></div>
         </div>
         <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap">
@@ -373,7 +373,7 @@ footer b{color:var(--or)}
       <select class="in" id="lMasa"><option value="akan">Akan datang</option><option value="lepas">Telah berlalu</option><option value="semua">Semua</option></select>
     </div>
     <div class="tbl-wrap"><table>
-      <thead><tr><th>Tarikh</th><th>Masa</th><th>Premis / Bilik</th><th>Program</th><th>Tujuan</th><th class="num">Peserta</th><th>Pemohon</th></tr></thead>
+      <thead><tr><th>Tarikh</th><th>Masa</th><th>Premis / Bilik</th><th>Program</th><th>Tujuan</th><th class="num">Peserta</th><th>Pemohon</th><th>Surat</th></tr></thead>
       <tbody id="tList"></tbody></table></div>
     <div class="pager"><span id="pgInfo"></span><div style="display:flex;gap:8px"><button class="btn btn-ln" id="pgPrev">‹ Sebelum</button><button class="btn btn-ln" id="pgNext">Seterusnya ›</button></div></div>
   </div>
@@ -591,18 +591,65 @@ async function submit(e){
   const btn=$('#btnSubmit'); btn.disabled=true; btn.textContent='Menghantar…';
   try{
     const res=await api('submitBooking', b);
-    if (res.ok){ showDone(res.ringkasan); $('#bkForm').reset(); await load(); }
+    if (res.ok){ const em=b.emel; showDone(res.ringkasan, res.adaSurat?null:{id:res.id, mula:res.mula, program:res.ringkasan.program, emel:em}); $('#bkForm').reset(); await load(); }
     else { const box=$('#liveCheck'); box.className='chk bad'; box.innerHTML='<b>✖ Tempahan tidak diterima</b><ul>'+res.errors.map(e=>'<li>'+esc(e)+'</li>').join('')+'</ul>'; toast('Tempahan tidak diterima. Sila semak mesej.'); await load(); }
   }catch(err){ toast('Ralat: '+(err.message||err)); }
   btn.disabled=false; btn.textContent='Hantar Tempahan';
 }
-function showDone(r){
+function showDone(r, up){
   const m=document.createElement('div'); m.className='modal-bg';
   m.innerHTML=`<div class="modal"><div class="big">✔</div><h2>Tempahan berjaya!</h2><p class="muted">Tempahan anda telah direkodkan dalam sistem.</p>
   <dl><dt>Program</dt><dd>${esc(r.program)}</dd><dt>Premis</dt><dd>${esc(titleCase(r.tempat))}${r.bilik?' › '+esc(titleCase(r.bilik)):''}</dd><dt>Tarikh</dt><dd>${esc(r.tarikh.split(' hingga ').map(fmtD).join(' hingga '))}</dd><dt>Masa</dt><dd>${esc(r.masa)}</dd><dt>Peserta</dt><dd>${r.peserta} orang</dd></dl>
-  <button class="btn btn-or" style="margin-top:16px">Tutup</button></div>`;
-  m.querySelector('button').onclick=()=>m.remove(); document.body.appendChild(m);
+  ${up?`<p class="muted" style="font-size:13.5px;margin:14px 0 0">Surat permohonan belum dimuat naik. Ia <b>pilihan</b> dan boleh dimuat naik sekarang atau kemudian melalui menu <b>Senarai</b>.</p>`:''}
+  <div style="display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap">
+    ${up?'<button class="btn btn-or" id="mdUp">📄 Muat naik surat</button>':''}
+    <button class="btn ${up?'btn-ln':'btn-or'}" id="mdClose">${up?'Kemudian':'Tutup'}</button></div></div>`;
+  m.querySelector('#mdClose').onclick=()=>m.remove();
+  if (up) m.querySelector('#mdUp').onclick=()=>{ m.remove(); openUpload(up); };
+  document.body.appendChild(m);
 }
+
+/* ===================== MUAT NAIK SURAT (SELEPAS TEMPAHAN) ===================== */
+function suratCell(x){
+  if (x.surat) return '<span class="tag ok">✓ Ada</span>';
+  if (x.tamat < TODAY) return '<span class="muted">—</span>';
+  return `<button class="btn btn-ln up-btn" style="padding:5px 10px;font-size:12.5px;white-space:nowrap" data-id="${x.id}">📄 Muat naik</button>`;
+}
+function openUpload(up){
+  const x = S.data.find(d=>d.id===up.id) || {};
+  const prog = up.program || x.program, mula = up.mula || x.mula;
+  const m=document.createElement('div'); m.className='modal-bg';
+  m.innerHTML=`<div class="modal" style="text-align:left"><h2 style="margin-bottom:4px">Muat naik surat permohonan</h2>
+    <p class="muted" style="margin:0 0 12px;font-size:13.5px">${esc(prog)}<br>${fmtD(mula)}</p>
+    <label class="f" for="upEmel">E-mel rasmi pemohon <i style="color:var(--bad);font-style:normal">*</i></label>
+    <input class="in" type="email" id="upEmel" placeholder="nama@moe.gov.my" value="${esc(up.emel||'')}">
+    <div class="muted" style="font-size:12px;margin:4px 0 12px">Mesti sama dengan e-mel yang diisi semasa tempahan dibuat.</div>
+    <label class="f" for="upFile">Fail surat (PDF/JPG, maks. 5MB) <i style="color:var(--bad);font-style:normal">*</i></label>
+    <input class="in" type="file" id="upFile" accept=".pdf,.jpg,.jpeg,.png">
+    <div id="upMsg" style="margin-top:10px"></div>
+    <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap"><button class="btn btn-or" id="upGo">Muat naik</button><button class="btn btn-ln" id="upX">Batal</button></div></div>`;
+  document.body.appendChild(m);
+  m.querySelector('#upX').onclick=()=>m.remove();
+  m.querySelector('#upGo').onclick=async()=>{
+    const msg=m.querySelector('#upMsg'), f=m.querySelector('#upFile').files[0], em=m.querySelector('#upEmel').value.trim();
+    const bad=t=>{ msg.className='chk bad'; msg.textContent=t; };
+    if(!em) return bad('Sila masukkan e-mel rasmi.');
+    if(!f) return bad('Sila pilih fail surat.');
+    if(f.size>5*1024*1024) return bad('Saiz surat melebihi 5MB.');
+    const go=m.querySelector('#upGo'); go.disabled=true; go.textContent='Memuat naik…';
+    try{
+      const data=await new Promise(res=>{ const fr=new FileReader(); fr.onload=()=>res(fr.result.split(',')[1]); fr.readAsDataURL(f); });
+      const r=await api('uploadLetter',{id:up.id, mula, program:prog, emel:em, surat:{name:f.name,type:f.type,data}});
+      if(r.ok){ m.remove(); toast('✔ '+r.mesej); await load(); }
+      else bad(r.errors.join(' '));
+    }catch(e){ bad('Ralat: '+(e.message||e)); }
+    go.disabled=false; go.textContent='Muat naik';
+  };
+}
+document.addEventListener('click', e=>{
+  const b=e.target.closest('.up-btn'); if(!b) return;
+  openUpload({id:+b.dataset.id});
+});
 
 /* ===================== KALENDAR ===================== */
 function bindCal(){
@@ -709,7 +756,7 @@ function renderList(){
   const L=listData(), pages=Math.max(1,Math.ceil(L.length/PER)); S.page=Math.min(S.page,pages-1);
   const P=L.slice(S.page*PER,(S.page+1)*PER);
   $('#listCount').textContent=nf(L.length)+' tempahan ditemui';
-  $('#tList').innerHTML=P.map(x=>`<tr><td data-l="Tarikh"><span>${fmtR(x.mula,x.tamat)}${x.mula<=TODAY&&x.tamat>=TODAY?'<span class="badge-up">HARI INI</span>':''}</span></td><td data-l="Masa"><span>${x.masaMula}–${x.masaTamat}</span></td><td data-l="Premis"><span><b>${esc(titleCase(x.tempat))}</b>${x.bilik.length?'<br><span class="muted">'+esc(titleCase(x.bilik.join(', ')))+'</span>':''}</span></td><td data-l="Program"><span>${esc(x.program)}</span></td><td data-l="Tujuan"><span>${esc(titleCase(x.tujuan))}</span></td><td data-l="Peserta" class="num"><span>${x.peserta}</span></td><td data-l="Pemohon"><span>${esc(x.nama)}<br><span class="muted">${esc(x.unit)}</span></span></td></tr>`).join('')||'<tr><td colspan="7" class="muted empty" style="text-align:center;padding:20px">Tiada tempahan.</td></tr>';
+  $('#tList').innerHTML=P.map(x=>`<tr><td data-l="Tarikh"><span>${fmtR(x.mula,x.tamat)}${x.mula<=TODAY&&x.tamat>=TODAY?'<span class="badge-up">HARI INI</span>':''}</span></td><td data-l="Masa"><span>${x.masaMula}–${x.masaTamat}</span></td><td data-l="Premis"><span><b>${esc(titleCase(x.tempat))}</b>${x.bilik.length?'<br><span class="muted">'+esc(titleCase(x.bilik.join(', ')))+'</span>':''}</span></td><td data-l="Program"><span>${esc(x.program)}</span></td><td data-l="Tujuan"><span>${esc(titleCase(x.tujuan))}</span></td><td data-l="Peserta" class="num"><span>${x.peserta}</span></td><td data-l="Pemohon"><span>${esc(x.nama)}<br><span class="muted">${esc(x.unit)}</span></span></td><td data-l="Surat"><span>${suratCell(x)}</span></td></tr>`).join('')||'<tr><td colspan="8" class="muted empty" style="text-align:center;padding:20px">Tiada tempahan.</td></tr>';
   $('#pgInfo').textContent=`Halaman ${S.page+1} daripada ${pages}`;
   $('#pgPrev').disabled=S.page===0; $('#pgNext').disabled=S.page>=pages-1;
 }

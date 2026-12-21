@@ -39,5 +39,13 @@ Penyeragaman data lama (paparan sahaja, sheet tidak diubah):
 - PKG Sg Pelek › semua bilik (15/30/50 orang) → Bilik Seminar (50 orang), satu-satunya bilik di PKG Sg Pelek
 - Tempat PKG Salak + bilik "Bilik Seminar PKG Sg Pelek (50 orang)" → dikira di PKG Sg Pelek (jika digabung dengan bilik PKG Salak lain, tempahan kekal di PKG Salak tetapi turut menyekat Bilik Seminar PKG Sg Pelek pada tarikh itu)
 
+## Surat permohonan (pilihan)
+- Pemohon boleh memuat naik surat semasa membuat tempahan, atau **kemudian**:
+  - terus dari tetingkap "Tempahan berjaya" (butang **Muat naik surat**), atau
+  - melalui menu **Senarai** → butang **📄 Muat naik** pada tempahan berkenaan.
+- Untuk muat naik kemudian, pemohon mesti memasukkan **e-mel rasmi yang sama** seperti semasa tempahan dibuat.
+- Fail disimpan dalam folder Drive `Surat Permohonan - RuangKita@PPDSepang` (milik akaun yang deploy), dan pautannya ditulis dalam lajur **SURAT PERMOHONAN** sheet.
+- Laman hanya memaparkan status **✓ Ada** atau butang muat naik; pautan surat tidak dipaparkan kepada umum.
+
 ## Privasi
 Nombor telefon dan e-mel pemohon disimpan dalam sheet sahaja dan **tidak dipaparkan** di laman awam. Laman memaparkan nama pegawai, unit, program, premis, tarikh, masa dan bilangan peserta.
