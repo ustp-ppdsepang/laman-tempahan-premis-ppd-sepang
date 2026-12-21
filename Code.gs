@@ -30,8 +30,7 @@ var CONFIG = {
 // Senarai premis rasmi. Bilik dalam data lama yang tiada di sini tetap dipaparkan.
 var PREMIS = {
   'BILIK SEMINAR GEMILANG PURI': [],      // sama dengan "Bilik Mesyuarat Gemilang Puri"
-  'BILIK MESYUARAT KAYANGAN BUDI': [],
-  'BILIK SEMINAR KAYANGAN BUDI': [],
+  'BILIK MESYUARAT KAYANGAN BUDI': [],    // sama dengan "Bilik Seminar Kayangan Budi"
   'BILIK MESYUARAT PURNAMA SARI': [],
   'BILIK PERBINCANGAN MASDOR': [],
   'PKG SALAK': [
@@ -245,6 +244,7 @@ function normTempat_(s) {
   s = String(s || '').trim().toUpperCase().replace(/\s+/g, ' ');
   if (s === 'BILIK MESYUARAT MASDOR') return 'BILIK PERBINCANGAN MASDOR';
   if (s === 'BILIK MESYUARAT GEMILANG PURI') return 'BILIK SEMINAR GEMILANG PURI'; // bilik yang sama
+  if (s === 'BILIK SEMINAR KAYANGAN BUDI') return 'BILIK MESYUARAT KAYANGAN BUDI';  // bilik yang sama
   if (/PKG\s*(SG|SUNGAI)\s*PELEK/.test(s)) return 'PKG SG PELEK';
   if (/PKG\s*SALAK/.test(s)) return 'PKG SALAK';
   return s;
