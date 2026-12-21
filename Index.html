@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RuangKita@Sepang | Tempahan Premis PPD Sepang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{
+  --or:#F26B1D; --or-d:#C9520E; --or-l:#FFE8D9; --or-xl:#FFF5EE;
+  --g9:#24282B; --g8:#33393D; --g6:#5B6369; --g4:#9AA1A6; --g3:#C9CDD0; --g2:#E4E6E8; --g1:#F3F4F5;
+  --ok:#1E9E62; --ok-l:#E3F6EC; --bad:#D63B2F; --bad-l:#FDE9E7; --warn:#E0A100; --warn-l:#FFF6D9;
+  --r:14px; --sh:0 1px 2px rgba(0,0,0,.05),0 6px 20px rgba(36,40,43,.06);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--g1);color:var(--g9);font-size:15px;line-height:1.5}
+button,input,select,textarea{font:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+/* header */
+header{background:var(--g9);color:#fff;position:sticky;top:0;z-index:20}
+.nav{display:flex;align-items:center;gap:18px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.3px;white-space:nowrap}
+.logo .mk{width:34px;height:34px;border-radius:10px;background:var(--or);display:grid;place-items:center;font-size:17px}
+.logo b{color:var(--or)}
+.tabs{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+.tab{background:none;border:0;color:var(--g3);padding:9px 14px;border-radius:9px;cursor:pointer;font-weight:600;white-space:nowrap}
+.tab:hover{color:#fff;background:var(--g8)}
+.tab.on{background:var(--or);color:#fff}
+/* hero */
+.hero{background:linear-gradient(135deg,var(--g9) 0%,var(--g8) 55%,#4a3326 100%);color:#fff;padding:44px 0 70px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(242,107,29,.45),transparent 65%)}
+.hero h1{font-size:clamp(28px,4vw,42px);line-height:1.15;margin:0 0 10px;letter-spacing:-1px;max-width:720px}
+.hero h1 span{color:var(--or)}
+.hero p{color:var(--g3);max-width:640px;margin:0 0 22px}
+.pill{display:inline-block;background:rgba(242,107,29,.18);color:#FFB68A;border:1px solid rgba(242,107,29,.4);padding:4px 12px;border-radius:99px;font-size:12.5px;font-weight:700;margin-bottom:14px;letter-spacing:.3px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:10px;padding:11px 20px;font-weight:700;cursor:pointer;transition:.15s}
+.btn-or{background:var(--or);color:#fff}.btn-or:hover{background:var(--or-d)}
+.btn-gh{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.2)}.btn-gh:hover{background:rgba(255,255,255,.16)}
+.btn-ln{background:#fff;color:var(--g8);border:1px solid var(--g3)}.btn-ln:hover{border-color:var(--or);color:var(--or-d)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+/* cards */
+.lift{margin-top:-42px;position:relative;z-index:2}
+.card{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:20px}
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:900px){.g4{grid-template-columns:repeat(2,1fr)}.g3,.g2{grid-template-columns:1fr}}
+.kpi .lbl{color:var(--g6);font-size:13px;font-weight:600}
+.kpi .val{font-size:30px;font-weight:800;letter-spacing:-1px;margin-top:2px}
+.kpi .sub{color:var(--g4);font-size:12.5px}
+.kpi.acc{border-top:4px solid var(--or)}
+h2{font-size:22px;margin:0 0 4px;letter-spacing:-.4px}
+h3{font-size:16px;margin:0 0 12px}
+.muted{color:var(--g6)}
+.sec{padding:28px 0 40px}
+.sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+/* rules box */
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:900px){.rules{grid-template-columns:1fr}}
+.rule{display:flex;gap:12px;align-items:flex-start}
+.rule .ic{flex:0 0 40px;height:40px;border-radius:10px;background:var(--or-l);display:grid;place-items:center;font-size:19px}
+.rule b{display:block}
+/* form */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+@media(max-width:760px){.form-grid{grid-template-columns:1fr}}
+.full{grid-column:1/-1}
+label.f{display:block;font-weight:600;font-size:13.5px;margin-bottom:5px;color:var(--g8)}
+label.f i{color:var(--bad);font-style:normal}
+.in{width:100%;padding:10px 12px;border:1.5px solid var(--g2);border-radius:10px;background:#fff;outline:0;transition:.15s}
+.in:focus{border-color:var(--or);box-shadow:0 0 0 3px var(--or-l)}
+textarea.in{min-height:70px;resize:vertical}
+.fs{border:0;padding:0;margin:0 0 6px}
+.fs-t{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;margin:18px 0 12px;color:var(--g9)}
+.fs-t span{width:26px;height:26px;border-radius:50%;background:var(--or);color:#fff;display:grid;place-items:center;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0}
+.chip span{display:inline-block;padding:8px 13px;border:1.5px solid var(--g2);border-radius:99px;cursor:pointer;font-size:13.5px;font-weight:600;background:#fff;transition:.12s}
+.chip input:checked+span{background:var(--or);border-color:var(--or);color:#fff}
+.chip input:focus-visible+span{box-shadow:0 0 0 3px var(--or-l)}
+.chip.busy span{border-color:#f3b8b2;background:var(--bad-l);color:var(--bad)}
+.chip.busy input:checked+span{background:var(--bad);border-color:var(--bad);color:#fff}
+.chk{border-radius:12px;padding:14px 16px;margin-top:6px;font-size:14px}
+.chk.ok{background:var(--ok-l);color:#11603b}.chk.bad{background:var(--bad-l);color:#8f2219}.chk.idle{background:var(--g1);color:var(--g6)}
+.chk ul{margin:6px 0 0;padding-left:18px}
+.layout-f{display:grid;grid-template-columns:1fr 340px;gap:18px;align-items:start}
+@media(max-width:980px){.layout-f{grid-template-columns:1fr}}
+.side{position:sticky;top:80px}
+/* meter */
+.meter{height:12px;border-radius:99px;background:var(--g2);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ok);border-radius:99px;transition:.3s}
+.meter i.w{background:var(--warn)}.meter i.x{background:var(--bad)}
+.meter-row{display:grid;grid-template-columns:110px 1fr 64px;gap:10px;align-items:center;font-size:13.5px;padding:5px 0}
+.meter-row b{text-align:right}
+/* calendar */
+.cal-h{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal .dn{font-size:12px;font-weight:700;color:var(--g6);text-align:center;padding:4px 0}
+.day{min-height:78px;border-radius:10px;background:#fff;border:1.5px solid var(--g2);padding:6px 7px;cursor:pointer;font-size:12px;display:flex;flex-direction:column;gap:3px;transition:.12s}
+.day:hover{border-color:var(--or)}
+.day.out{background:transparent;border-style:dashed;opacity:.45}
+.day.sel{border-color:var(--or);box-shadow:0 0 0 3px var(--or-l)}
+.day.today .n{background:var(--g9);color:#fff;border-radius:6px;padding:0 6px}
+.day .n{font-weight:800;font-size:13px;align-self:flex-start}
+.day .cnt{background:var(--or-l);color:var(--or-d);font-weight:700;border-radius:6px;padding:1px 6px;align-self:flex-start}
+.day .sk{font-weight:700;border-radius:6px;padding:1px 6px;align-self:flex-start}
+.sk.ok{background:var(--ok-l);color:var(--ok)}.sk.w{background:var(--warn-l);color:#8a6400}.sk.x{background:var(--bad-l);color:var(--bad)}
+@media(max-width:640px){.day{min-height:58px}.day .sk{display:none}}
+.room-list{display:flex;flex-direction:column;gap:8px;max-height:560px;overflow:auto}
+.rm{border:1.5px solid var(--g2);border-radius:10px;padding:9px 12px;font-size:13.5px}
+.rm .t{display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.tag{align-self:flex-start;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.tag.ok{background:var(--ok-l);color:var(--ok)}.tag.x{background:var(--bad-l);color:var(--bad)}
+.rm .b{color:var(--g6);font-size:12.5px;margin-top:3px}
+/* table */
+.tbl-wrap{overflow:auto;border-radius:12px;border:1px solid var(--g2)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;background:#fff}
+th{background:var(--g8);color:#fff;text-align:left;padding:10px 12px;font-weight:700;white-space:nowrap;position:sticky;top:0}
+td{padding:9px 12px;border-top:1px solid var(--g2);vertical-align:top}
+tr:hover td{background:var(--or-xl)}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.filters .in{width:auto;min-width:160px}
+.filters .in.grow{flex:1;min-width:220px}
+.pager{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:13.5px;color:var(--g6)}
+.chart-box{position:relative;height:280px}
+.badge-up{display:inline-block;background:var(--or);color:#fff;border-radius:6px;padding:0 6px;font-size:11px;font-weight:800;margin-left:6px}
+/* misc */
+.hide{display:none!important}
+.loading{position:fixed;inset:0;background:rgba(243,244,245,.92);display:grid;place-items:center;z-index:50}
+.spin{width:44px;height:44px;border:4px solid var(--or-l);border-top-color:var(--or);border-radius:50%;animation:s 0.8s linear infinite;margin:0 auto 12px}
+@keyframes s{to{transform:rotate(360deg)}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--g9);color:#fff;padding:12px 18px;border-radius:12px;z-index:60;box-shadow:var(--sh);max-width:90vw}
+.modal-bg{position:fixed;inset:0;background:rgba(36,40,43,.55);display:grid;place-items:center;z-index:55;padding:20px}
+.modal{background:#fff;border-radius:18px;max-width:480px;width:100%;padding:26px;text-align:center}
+.modal .big{width:64px;height:64px;border-radius:50%;background:var(--ok-l);color:var(--ok);display:grid;place-items:center;font-size:32px;margin:0 auto 10px}
+.modal dl{text-align:left;display:grid;grid-template-columns:110px 1fr;gap:4px 10px;font-size:14px;background:var(--g1);padding:12px 14px;border-radius:12px}
+.modal dt{color:var(--g6)}.modal dd{margin:0;font-weight:600}
+footer{background:var(--g9);color:var(--g4);font-size:13px;padding:20px 0;margin-top:20px}
+footer b{color:var(--or)}
+</style>
+</head>
+<body>
+
+<div class="loading" id="loading"><div style="text-align:center"><div class="spin"></div><b>Memuatkan data tempahan…</b></div></div>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo"><div class="mk">📍</div><div>RuangKita<b>@Sepang</b></div></div>
+    <nav class="tabs" id="tabs">
+      <button class="tab on" data-v="utama">Utama</button>
+      <button class="tab" data-v="tempah">Tempah</button>
+      <button class="tab" data-v="kalendar">Kalendar</button>
+      <button class="tab" data-v="dashboard">Dashboard</button>
+      <button class="tab" data-v="senarai">Senarai</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ===================== UTAMA ===================== -->
+<main id="v-utama" class="view">
+  <section class="hero">
+    <div class="wrap" style="position:relative;z-index:1">
+      <div class="pill">SISTEM TEMPAHAN PREMIS · PPD SEPANG</div>
+      <h1>Satu klik, <span>satu ruang</span>, tanpa pertindihan.</h1>
+      <p>Tempah bilik mesyuarat, bilik seminar dan Pusat Kegiatan Guru (PKG) PPD Sepang secara dalam talian. Sistem menyemak kekosongan bilik dan had parkir PKG Salak secara automatik sebelum tempahan disahkan.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-or" data-go="tempah">＋ Buat Tempahan</button>
+        <button class="btn btn-gh" data-go="kalendar">Semak Kekosongan</button>
+        <button class="btn btn-gh" data-go="dashboard">Lihat Dashboard</button>
+      </div>
+    </div>
+  </section>
+  <div class="wrap lift">
+    <div class="grid g4" id="homeKpi"></div>
+  </div>
+  <div class="wrap sec">
+    <div class="card">
+      <h3>Peraturan tempahan</h3>
+      <div class="rules">
+        <div class="rule"><div class="ic">🚫</div><div><b>Tiada pertindihan</b><span class="muted">Bilik yang sama hanya boleh ditempah oleh satu program bagi setiap tarikh.</span></div></div>
+        <div class="rule"><div class="ic">🚗</div><div><b>Had 35 peserta di PKG Salak</b><span class="muted">Jumlah semua peserta di PKG Salak tidak melebihi 35 orang sehari kerana had parkir SK Salak.</span></div></div>
+        <div class="rule"><div class="ic">📄</div><div><b>Surat permohonan</b><span class="muted">Muat naik surat permohonan (PDF/JPG, maks. 5MB) bagi organisasi luar PPD.</span></div></div>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h3>Tempahan 7 hari akan datang</h3><div id="homeUpcoming"></div></div>
+      <div class="card"><h3>Kapasiti parkir PKG Salak · 14 hari akan datang</h3><div id="homeSalak"></div></div>
+    </div>
+  </div>
+</main>
+
+<!-- ===================== TEMPAH ===================== -->
+<main id="v-tempah" class="view hide">
+  <div class="wrap sec">
+    <div class="sec-h"><div><h2>Borang Tempahan Premis</h2><div class="muted">Medan bertanda <span style="color:var(--bad)">*</span> wajib diisi. Semakan kekosongan berjalan secara automatik.</div></div></div>
+    <div class="layout-f">
+      <form class="card" id="bkForm" autocomplete="on" novalidate>
+        <div class="fs-t"><span>1</span>Maklumat pemohon</div>
+        <div class="form-grid">
+          <div class="full"><label class="f" for="nama">Nama pegawai <i>*</i></label><input class="in" id="nama" name="nama" required></div>
+          <div><label class="f" for="telefon">Nombor telefon <i>*</i></label><input class="in" id="telefon" name="telefon" inputmode="tel" placeholder="0123456789" required></div>
+          <div><label class="f" for="emel">E-mel rasmi <i>*</i></label><input class="in" id="emel" name="emel" type="email" placeholder="nama@moe.gov.my" required></div>
+          <div><label class="f" for="organisasi">Organisasi penganjur <i>*</i></label>
+            <select class="in" id="organisasi" name="organisasi"><option>PPD</option><option>SEKOLAH</option><option>JPN</option><option>KPM</option><option>LAIN-LAIN</option></select></div>
+          <div><label class="f" for="daerah">Daerah/Negeri/Negara</label><input class="in" id="daerah" name="daerah" value="SEPANG"></div>
+          <div class="full"><label class="f" for="unit">Nama Bahagian/Sektor/Unit/Sekolah <i>*</i></label><input class="in" id="unit" name="unit" list="unitList" required><datalist id="unitList"></datalist></div>
+        </div>
+
+        <div class="fs-t"><span>2</span>Tarikh, masa &amp; premis</div>
+        <div class="form-grid">
+          <div><label class="f" for="tarikhMula">Tarikh mula <i>*</i></label><input class="in" type="date" id="tarikhMula" name="tarikhMula" required></div>
+          <div><label class="f" for="tarikhTamat">Tarikh tamat <i>*</i></label><input class="in" type="date" id="tarikhTamat" name="tarikhTamat" required></div>
+          <div><label class="f" for="masaMula">Masa mula <i>*</i></label><input class="in" type="time" id="masaMula" name="masaMula" value="08:00" step="900" required></div>
+          <div><label class="f" for="masaTamat">Masa tamat <i>*</i></label><input class="in" type="time" id="masaTamat" name="masaTamat" value="13:00" step="900" required></div>
+          <div class="full"><label class="f">Pilihan tempat <i>*</i></label><div class="chips" id="tempatChips"></div></div>
+          <div class="full hide" id="bilikWrap"><label class="f">Pilihan bilik/ruang di <span id="bilikTempat"></span> <i>*</i></label><div class="chips" id="bilikChips"></div></div>
+        </div>
+
+        <div class="fs-t"><span>3</span>Butiran program</div>
+        <div class="form-grid">
+          <div><label class="f" for="tujuan">Tujuan penggunaan <i>*</i></label>
+            <select class="in" id="tujuan" name="tujuan"><option value="">— Pilih —</option><option>MESYUARAT</option><option>TAKLIMAT</option><option>BENGKEL</option><option>KURSUS</option><option>LATIHAN</option><option>PEMBENTANGAN</option><option>PENGAUDITAN</option><option>TEMU DUGA</option><option>MAJLIS</option><option>LAIN-LAIN</option></select></div>
+          <div><label class="f" for="peserta">Bilangan peserta <i>*</i></label><input class="in" type="number" min="1" max="500" id="peserta" name="peserta" required></div>
+          <div class="full"><label class="f" for="program">Nama program/mesyuarat/taklimat/bengkel <i>*</i></label><input class="in" id="program" name="program" required></div>
+          <div class="full"><label class="f" for="surat">Surat permohonan (PDF/JPG, maks. 5MB)</label><input class="in" type="file" id="surat" accept=".pdf,.jpg,.jpeg,.png"></div>
+          <div class="full"><label class="f" for="catatan">Catatan</label><textarea class="in" id="catatan" name="catatan" placeholder="Keperluan tambahan: LCD, PA sistem, susunan meja…"></textarea></div>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap">
+          <button class="btn btn-or" type="submit" id="btnSubmit">Hantar Tempahan</button>
+          <button class="btn btn-ln" type="reset">Kosongkan</button>
+        </div>
+      </form>
+
+      <aside class="side">
+        <div class="card">
+          <h3>Status semakan</h3>
+          <div id="liveCheck" class="chk idle">Pilih tarikh, masa dan premis untuk menyemak kekosongan.</div>
+          <div id="liveSalak" class="hide" style="margin-top:14px"></div>
+          <div id="liveDay" style="margin-top:14px"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<!-- ===================== KALENDAR ===================== -->
+<main id="v-kalendar" class="view hide">
+  <div class="wrap sec">
+    <div class="sec-h"><div><h2>Kalendar &amp; Kekosongan</h2><div class="muted">Klik pada tarikh untuk melihat status setiap bilik.</div></div></div>
+    <div class="layout-f">
+      <div class="card">
+        <div class="cal-h">
+          <button class="btn btn-ln" id="calPrev" aria-label="Bulan sebelum">‹</button>
+          <b id="calTitle" style="min-width:160px;text-align:center;font-size:17px"></b>
+          <button class="btn btn-ln" id="calNext" aria-label="Bulan berikut">›</button>
+          <button class="btn btn-ln" id="calToday">Hari ini</button>
+          <select class="in" id="calPremis" style="width:auto;margin-left:auto"><option value="">Semua premis</option></select>
+        </div>
+        <div class="cal" id="cal"></div>
+        <div class="muted" style="font-size:12.5px;margin-top:10px"><span class="cnt" style="background:var(--or-l);color:var(--or-d);padding:1px 6px;border-radius:6px;font-weight:700">3</span> bilangan tempahan &nbsp; <span class="sk ok" style="padding:1px 6px;border-radius:6px">🚗 20</span> peserta PKG Salak (had 35)</div>
+      </div>
+      <aside class="side"><div class="card"><h3 id="dayTitle">—</h3><div id="dayDetail"></div></div></aside>
+    </div>
+  </div>
+</main>
+
+<!-- ===================== DASHBOARD ===================== -->
+<main id="v-dashboard" class="view hide">
+  <div class="wrap sec">
+    <div class="sec-h">
+      <div><h2>Dashboard Penggunaan Premis</h2><div class="muted" id="dashNote"></div></div>
+      <div class="filters" style="margin:0">
+        <select class="in" id="fTahun"></select>
+        <select class="in" id="fPremis"><option value="">Semua premis</option></select>
+      </div>
+    </div>
+    <div class="grid g4" id="dashKpi"></div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h3>Tempahan mengikut bulan</h3><div class="chart-box"><canvas id="chBulan"></canvas></div></div>
+      <div class="card"><h3>Tempahan mengikut premis</h3><div class="chart-box"><canvas id="chPremis"></canvas></div></div>
+      <div class="card"><h3>Tujuan penggunaan</h3><div class="chart-box"><canvas id="chTujuan"></canvas></div></div>
+      <div class="card"><h3>Bilik paling kerap digunakan di PKG</h3><div class="chart-box"><canvas id="chBilik"></canvas></div></div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h3>10 unit/sektor paling aktif</h3><div class="tbl-wrap"><table><thead><tr><th>#</th><th>Unit / Sektor / Sekolah</th><th class="num">Tempahan</th><th class="num">%</th></tr></thead><tbody id="tUnit"></tbody></table></div></div>
+      <div class="card"><h3>Pemantauan had parkir PKG Salak</h3><div id="salakAudit"></div></div>
+    </div>
+  </div>
+</main>
+
+<!-- ===================== SENARAI ===================== -->
+<main id="v-senarai" class="view hide">
+  <div class="wrap sec">
+    <div class="sec-h"><div><h2>Senarai Tempahan</h2><div class="muted" id="listCount"></div></div>
+      <button class="btn btn-ln" id="btnCsv">⬇ Muat turun CSV</button></div>
+    <div class="filters">
+      <input class="in grow" id="lCari" placeholder="Cari program, nama pegawai, unit…">
+      <select class="in" id="lPremis"><option value="">Semua premis</option></select>
+      <select class="in" id="lMasa"><option value="akan">Akan datang</option><option value="lepas">Telah berlalu</option><option value="semua">Semua</option></select>
+    </div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Tarikh</th><th>Masa</th><th>Premis / Bilik</th><th>Program</th><th>Tujuan</th><th class="num">Peserta</th><th>Pemohon</th></tr></thead>
+      <tbody id="tList"></tbody></table></div>
+    <div class="pager"><span id="pgInfo"></span><div style="display:flex;gap:8px"><button class="btn btn-ln" id="pgPrev">‹ Sebelum</button><button class="btn btn-ln" id="pgNext">Seterusnya ›</button></div></div>
+  </div>
+</main>
+
+<footer><div class="wrap">© <span id="yr"></span> <b>RuangKita@Sepang</b> · Unit Sumber dan Teknologi Pendidikan, PPD Sepang · Data dikemas kini: <span id="upd">—</span></div></footer>
+
+<script>
+/* ===================== DATA & API ===================== */
+const S = { data:null, premis:{}, hadSalak:35, semakMasa:false, pengecualian:[], calY:0, calM:0, selDay:'', page:0, charts:{} };
+const BULAN = ['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
+const BLN3 = ['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'];
+const HARI = ['Ahd','Isn','Sel','Rab','Kha','Jum','Sab'];
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2,'0');
+const iso = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const TODAY = iso(new Date());
+const fmtD = s => { if(!s) return '—'; const p=s.split('-'); return (+p[2])+' '+BULAN[+p[1]-1]+' '+p[0]; };
+const fmtR = (a,b) => a===b ? fmtD(a) : fmtD(a)+' – '+fmtD(b);
+const addDays = (s,n) => { const d=new Date(s+'T00:00:00'); d.setDate(d.getDate()+n); return iso(d); };
+const days = (a,b) => { const o=[]; let d=a; while(d<=b && o.length<62){o.push(d); d=addDays(d,1);} return o; };
+const pct = (n,t) => t ? (n/t*100).toFixed(1)+'%' : '0%';
+const nf = n => Number(n).toLocaleString('ms-MY');
+
+function api(fn, arg){
+  return new Promise((res, rej) => {
+    if (window.google && google.script && google.script.run) {
+      google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn](arg);
+    } else if (window.MOCK_API) { window.MOCK_API(fn, arg).then(res, rej); }
+    else rej(new Error('Tiada sambungan ke pelayan.'));
+  });
+}
+function toast(msg){ const t=document.createElement('div'); t.className='toast'; t.textContent=msg; document.body.appendChild(t); setTimeout(()=>t.remove(),3500); }
+
+/* ===================== PERATURAN (sama seperti Code.gs) ===================== */
+const roomKeys = (tempat, bilik) => (bilik && bilik.length) ? bilik.map(r => tempat+' › '+r) : [tempat];
+function salakLoad(day, excludeId){
+  let s=0; S.data.forEach(x=>{ if(x.tempat==='PKG SALAK' && x.mula<=day && x.tamat>=day && x.id!==excludeId) s+=x.peserta; }); return s;
+}
+function checkRules(b){
+  const errors=[], info=[], busyRooms=new Set();
+  const newRooms = roomKeys(b.tempat, b.bilik);
+  S.data.forEach(x=>{
+    if (x.tamat < b.tarikhMula || x.mula > b.tarikhTamat) return;
+    const timeOverlap = x.masaMula < b.masaTamat && b.masaMula < x.masaTamat;
+    const a = x.mula > b.tarikhMula ? x.mula : b.tarikhMula, z = x.tamat < b.tarikhTamat ? x.tamat : b.tarikhTamat;
+    if (!timeOverlap && (S.semakMasa || days(a,z).every(d=>S.pengecualian.includes(d)))) return;
+    roomKeys(x.tempat, x.bilik).forEach(k=>busyRooms.add(k));
+    const clash = roomKeys(x.tempat, x.bilik).filter(k => newRooms.includes(k));
+    if (clash.length) errors.push(`<b>Bertindan:</b> ${esc(clash.join(', '))} telah ditempah ${fmtR(x.mula,x.tamat)} (${x.masaMula}–${x.masaTamat}) untuk “${esc(x.program)}” oleh ${esc(x.nama)}.`);
+  });
+  if (b.tempat==='PKG SALAK' && b.tarikhMula && b.tarikhTamat){
+    days(b.tarikhMula,b.tarikhTamat).forEach(d=>{
+      const s=salakLoad(d), t=s+(b.peserta||0);
+      if (t > S.hadSalak) errors.push(`<b>Had parkir PKG Salak:</b> ${fmtD(d)} sudah ada ${s} peserta. Baki: <b>${Math.max(0,S.hadSalak-s)} orang</b> sahaja.`);
+      else info.push({d, s, t});
+    });
+  }
+  return {errors, info, busyRooms};
+}
+
+/* ===================== NAVIGASI ===================== */
+function go(v){
+  $$('.view').forEach(e=>e.classList.add('hide')); $('#v-'+v).classList.remove('hide');
+  $$('.tab').forEach(t=>t.classList.toggle('on', t.dataset.v===v));
+  window.scrollTo({top:0,behavior:'smooth'});
+  if (v==='dashboard') renderDash();
+  if (v==='kalendar') renderCal();
+  if (v==='senarai') renderList();
+}
+$$('[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
+$$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+
+/* ===================== MUAT DATA ===================== */
+async function load(){
+  $('#loading').classList.remove('hide');
+  try{
+    const r = await api('getAppData');
+    S.data = r.tempahan; S.premis = r.premis; S.hadSalak = r.config.hadSalak; S.semakMasa = r.config.semakMasa; S.pengecualian = r.config.pengecualian||[];
+    // tambah bilik dari data lama yang tiada dalam senarai rasmi (untuk paparan sahaja)
+    S.allPremis = JSON.parse(JSON.stringify(r.premis));
+    S.data.forEach(x=>{ if(!S.allPremis[x.tempat]) S.allPremis[x.tempat]=[]; x.bilik.forEach(b=>{ if(!S.allPremis[x.tempat].includes(b)) S.allPremis[x.tempat].push(b); }); });
+    $('#upd').textContent = r.dikemaskini; $('#yr').textContent = new Date().getFullYear();
+    initOnce(); renderHome(); liveCheck();
+    if (!$('#v-dashboard').classList.contains('hide')) renderDash();
+    if (!$('#v-kalendar').classList.contains('hide')) renderCal();
+    if (!$('#v-senarai').classList.contains('hide')) renderList();
+  }catch(e){ toast('Gagal memuat data: '+(e.message||e)); }
+  $('#loading').classList.add('hide');
+}
+
+let inited=false;
+function initOnce(){
+  if (inited) return; inited=true;
+  const names = Object.keys(S.premis);
+  $('#tempatChips').innerHTML = names.map((p,i)=>`<label class="chip"><input type="radio" name="tempat" value="${esc(p)}"><span>${esc(titleCase(p))}</span></label>`).join('');
+  const opts = Object.keys(S.allPremis).sort().map(p=>`<option value="${esc(p)}">${esc(titleCase(p))}</option>`).join('');
+  ['#calPremis','#fPremis','#lPremis'].forEach(s=>$(s).insertAdjacentHTML('beforeend',opts));
+  const units=[...new Set(S.data.map(x=>x.unit).filter(Boolean))].sort();
+  $('#unitList').innerHTML = units.map(u=>`<option value="${esc(u)}">`).join('');
+  const yrs=[...new Set(S.data.map(x=>x.mula.slice(0,4)))].sort().reverse();
+  $('#fTahun').innerHTML = '<option value="">Semua tahun</option>'+yrs.map(y=>`<option ${y===TODAY.slice(0,4)?'selected':''}>${y}</option>`).join('');
+  const d=new Date(); S.calY=d.getFullYear(); S.calM=d.getMonth(); S.selDay=TODAY;
+  $('#tarikhMula').min = TODAY; $('#tarikhTamat').min = TODAY;
+  bindForm(); bindCal(); bindList();
+  $('#fTahun').onchange=renderDash; $('#fPremis').onchange=renderDash;
+}
+const titleCase = s => String(s).toLowerCase().replace(/\b(pkg|ppd|sk|sg)\b/g, m=>m.toUpperCase()).replace(/(^|\s|\()([a-z])/g,(m,a,b)=>a+b.toUpperCase());
+
+/* ===================== UTAMA ===================== */
+function renderHome(){
+  const D=S.data, yr=TODAY.slice(0,4), mo=TODAY.slice(0,7);
+  const thisYr=D.filter(x=>x.mula.startsWith(yr)), thisMo=D.filter(x=>x.mula.startsWith(mo));
+  const upcoming=D.filter(x=>x.tamat>=TODAY).sort((a,b)=>a.mula.localeCompare(b.mula)||a.masaMula.localeCompare(b.masaMula));
+  const todayB=D.filter(x=>x.mula<=TODAY&&x.tamat>=TODAY);
+  $('#homeKpi').innerHTML = [
+    kpi('Jumlah tempahan direkod', nf(D.length), 'Sejak '+fmtD(D.map(x=>x.mula).sort()[0]||TODAY), true),
+    kpi('Tempahan tahun '+yr, nf(thisYr.length), nf(thisYr.reduce((a,x)=>a+x.peserta,0))+' peserta'),
+    kpi('Tempahan bulan ini', nf(thisMo.length), BULAN[new Date().getMonth()]+' '+yr),
+    kpi('Premis digunakan hari ini', nf(todayB.length), nf(upcoming.length)+' tempahan akan datang')
+  ].join('');
+  const wk=upcoming.filter(x=>x.mula<=addDays(TODAY,7)).slice(0,8);
+  $('#homeUpcoming').innerHTML = wk.length ? `<div class="room-list">${wk.map(x=>`<div class="rm"><div class="t"><span>${esc(x.program)}</span></div><div class="b">📅 ${fmtR(x.mula,x.tamat)} · ${x.masaMula}–${x.masaTamat}<br>📍 ${esc(titleCase(x.tempat))}${x.bilik.length?' › '+esc(titleCase(x.bilik.join(', '))):''} · 👥 ${x.peserta}</div></div>`).join('')}</div>` : '<div class="muted">Tiada tempahan dalam 7 hari akan datang.</div>';
+  let h=''; for(let i=0;i<14;i++){ const d=addDays(TODAY,i); const s=salakLoad(d); h+=meterRow(d,s); }
+  $('#homeSalak').innerHTML=h;
+}
+const kpi=(l,v,s,acc)=>`<div class="card kpi ${acc?'acc':''}"><div class="lbl">${l}</div><div class="val">${v}</div><div class="sub">${s||''}</div></div>`;
+function meterRow(d,s){
+  const p=Math.min(100,s/S.hadSalak*100), c=s>S.hadSalak?'x':s>=S.hadSalak*0.8?'w':'';
+  const dt=new Date(d+'T00:00:00');
+  return `<div class="meter-row"><span>${HARI[dt.getDay()]}, ${dt.getDate()} ${BLN3[dt.getMonth()]}</span><div class="meter"><i class="${c}" style="width:${p}%"></i></div><b>${s}/${S.hadSalak}</b></div>`;
+}
+
+/* ===================== BORANG ===================== */
+function formVals(){
+  const f=$('#bkForm');
+  const tempat=(f.querySelector('input[name=tempat]:checked')||{}).value||'';
+  const bilik=$$('#bilikChips input:checked').map(i=>i.value);
+  let tm=$('#tarikhMula').value, tt=$('#tarikhTamat').value||tm;
+  return { nama:$('#nama').value, telefon:$('#telefon').value, emel:$('#emel').value, organisasi:$('#organisasi').value,
+    unit:$('#unit').value, daerah:$('#daerah').value, tarikhMula:tm, tarikhTamat:tt, masaMula:$('#masaMula').value,
+    masaTamat:$('#masaTamat').value, tempat, bilik, tujuan:$('#tujuan').value, program:$('#program').value,
+    peserta:parseInt($('#peserta').value,10)||0, catatan:$('#catatan').value };
+}
+function bindForm(){
+  const f=$('#bkForm');
+  f.addEventListener('change', e=>{
+    if (e.target.name==='tempat') renderBilik();
+    if (e.target.id==='tarikhMula' && (!$('#tarikhTamat').value || $('#tarikhTamat').value<e.target.value)) { $('#tarikhTamat').value=e.target.value; }
+    if (e.target.id==='tarikhMula') $('#tarikhTamat').min=e.target.value;
+    liveCheck();
+  });
+  f.addEventListener('input', e=>{ if(['peserta','masaMula','masaTamat'].includes(e.target.id)) liveCheck(); });
+  f.addEventListener('reset', ()=>setTimeout(()=>{ renderBilik(); liveCheck(); },0));
+  f.addEventListener('submit', submit);
+}
+function renderBilik(){
+  const t=(document.querySelector('input[name=tempat]:checked')||{}).value;
+  const rooms=t?S.premis[t]:[];
+  $('#bilikWrap').classList.toggle('hide', !rooms || !rooms.length);
+  $('#bilikTempat').textContent = t ? titleCase(t) : '';
+  $('#bilikChips').innerHTML = (rooms||[]).map(r=>`<label class="chip" data-k="${esc(t+' › '+r)}"><input type="checkbox" value="${esc(r)}"><span>${esc(titleCase(r))}</span></label>`).join('');
+}
+function liveCheck(){
+  if (!S.data) return;
+  const b=formVals(), box=$('#liveCheck');
+  const ready = b.tarikhMula && b.masaMula && b.masaTamat && b.tempat;
+  // tanda bilik/premis yang sudah ditempah pada slot dipilih
+  let r = {errors:[],info:[],busyRooms:new Set()};
+  if (b.tarikhMula && b.masaMula && b.masaTamat) r = checkRules(Object.assign({}, b, {tempat:b.tempat||'—', bilik:b.bilik}));
+  $$('#tempatChips .chip').forEach(c=>{ const v=c.querySelector('input').value; c.classList.toggle('busy', !S.premis[v].length && r.busyRooms.has(v)); });
+  $$('#bilikChips .chip').forEach(c=>c.classList.toggle('busy', r.busyRooms.has(c.dataset.k)));
+  renderLiveDay(b);
+  if (!ready){ box.className='chk idle'; box.innerHTML='Pilih tarikh, masa dan premis untuk menyemak kekosongan.'; $('#liveSalak').classList.add('hide'); return; }
+  if (b.masaTamat<=b.masaMula){ box.className='chk bad'; box.innerHTML='Masa tamat mesti selepas masa mula.'; return; }
+  if (S.premis[b.tempat].length && !b.bilik.length){ box.className='chk idle'; box.innerHTML='Pilih bilik/ruang di '+esc(titleCase(b.tempat))+'.'; }
+  else if (r.errors.length){ box.className='chk bad'; box.innerHTML='<b>✖ Tidak boleh ditempah</b><ul>'+r.errors.map(e=>'<li>'+e+'</li>').join('')+'</ul>'; }
+  else { box.className='chk ok'; box.innerHTML='<b>✔ Bilik tersedia.</b> Tiada tempahan lain bagi bilik ini pada tarikh dipilih.'; }
+  const sl=$('#liveSalak');
+  if (b.tempat==='PKG SALAK'){
+    sl.classList.remove('hide');
+    sl.innerHTML='<div class="muted" style="font-size:13px;font-weight:700;margin-bottom:4px">Peserta PKG Salak (termasuk tempahan ini)</div>'+
+      days(b.tarikhMula,b.tarikhTamat).map(d=>meterRow(d, salakLoad(d)+(b.peserta||0))).join('');
+  } else sl.classList.add('hide');
+}
+function renderLiveDay(b){
+  const el=$('#liveDay');
+  if(!b.tarikhMula){ el.innerHTML=''; return; }
+  const list=S.data.filter(x=>x.mula<=b.tarikhTamat&&x.tamat>=b.tarikhMula).sort((a,c)=>a.masaMula.localeCompare(c.masaMula));
+  el.innerHTML = `<div class="muted" style="font-size:13px;font-weight:700;margin-bottom:6px">Tempahan sedia ada pada ${fmtR(b.tarikhMula,b.tarikhTamat)} (${list.length})</div>`+
+    (list.length? `<div class="room-list" style="max-height:260px">${list.map(x=>`<div class="rm"><div class="b" style="margin:0"><b style="color:var(--g9)">${x.masaMula}–${x.masaTamat}</b> · ${esc(titleCase(x.tempat))}${x.bilik.length?' › '+esc(titleCase(x.bilik.join(', '))):''}</div></div>`).join('')}</div>` : '<div class="muted" style="font-size:13px">Tiada.</div>');
+}
+async function submit(e){
+  e.preventDefault();
+  const b=formVals();
+  const miss=[]; if(!b.nama)miss.push('nama'); if(!b.telefon)miss.push('telefon'); if(!b.emel)miss.push('e-mel'); if(!b.unit)miss.push('unit');
+  if(!b.tarikhMula)miss.push('tarikh'); if(!b.tempat)miss.push('tempat'); if(!b.tujuan)miss.push('tujuan'); if(!b.program)miss.push('nama program'); if(!b.peserta)miss.push('bilangan peserta');
+  if (miss.length){ toast('Sila lengkapkan: '+miss.join(', ')); return; }
+  const r=checkRules(b); if (r.errors.length){ toast('Tempahan bertindan atau melebihi had. Sila semak status di sebelah.'); liveCheck(); return; }
+  const file=$('#surat').files[0];
+  if (file){
+    if (file.size>5*1024*1024){ toast('Saiz surat melebihi 5MB.'); return; }
+    b.surat={ name:file.name, type:file.type, data: await new Promise(res=>{ const fr=new FileReader(); fr.onload=()=>res(fr.result.split(',')[1]); fr.readAsDataURL(file); }) };
+  }
+  const btn=$('#btnSubmit'); btn.disabled=true; btn.textContent='Menghantar…';
+  try{
+    const res=await api('submitBooking', b);
+    if (res.ok){ showDone(res.ringkasan); $('#bkForm').reset(); await load(); }
+    else { const box=$('#liveCheck'); box.className='chk bad'; box.innerHTML='<b>✖ Tempahan tidak diterima</b><ul>'+res.errors.map(e=>'<li>'+esc(e)+'</li>').join('')+'</ul>'; toast('Tempahan tidak diterima. Sila semak mesej.'); await load(); }
+  }catch(err){ toast('Ralat: '+(err.message||err)); }
+  btn.disabled=false; btn.textContent='Hantar Tempahan';
+}
+function showDone(r){
+  const m=document.createElement('div'); m.className='modal-bg';
+  m.innerHTML=`<div class="modal"><div class="big">✔</div><h2>Tempahan berjaya!</h2><p class="muted">Tempahan anda telah direkodkan dalam sistem.</p>
+  <dl><dt>Program</dt><dd>${esc(r.program)}</dd><dt>Premis</dt><dd>${esc(titleCase(r.tempat))}${r.bilik?' › '+esc(titleCase(r.bilik)):''}</dd><dt>Tarikh</dt><dd>${esc(r.tarikh.split(' hingga ').map(fmtD).join(' hingga '))}</dd><dt>Masa</dt><dd>${esc(r.masa)}</dd><dt>Peserta</dt><dd>${r.peserta} orang</dd></dl>
+  <button class="btn btn-or" style="margin-top:16px">Tutup</button></div>`;
+  m.querySelector('button').onclick=()=>m.remove(); document.body.appendChild(m);
+}
+
+/* ===================== KALENDAR ===================== */
+function bindCal(){
+  $('#calPrev').onclick=()=>{ S.calM--; if(S.calM<0){S.calM=11;S.calY--;} renderCal(); };
+  $('#calNext').onclick=()=>{ S.calM++; if(S.calM>11){S.calM=0;S.calY++;} renderCal(); };
+  $('#calToday').onclick=()=>{ const d=new Date(); S.calY=d.getFullYear(); S.calM=d.getMonth(); S.selDay=TODAY; renderCal(); };
+  $('#calPremis').onchange=renderCal;
+}
+function renderCal(){
+  const pf=$('#calPremis').value;
+  $('#calTitle').textContent=BULAN[S.calM]+' '+S.calY;
+  const first=new Date(S.calY,S.calM,1), start=new Date(first); start.setDate(1-first.getDay());
+  let h=HARI.map(d=>`<div class="dn">${d}</div>`).join('');
+  for(let i=0;i<42;i++){
+    const d=new Date(start); d.setDate(start.getDate()+i); const s=iso(d);
+    const list=S.data.filter(x=>x.mula<=s&&x.tamat>=s&&(!pf||x.tempat===pf));
+    const sk=salakLoad(s), c=sk>S.hadSalak?'x':sk>=S.hadSalak*0.8?'w':'ok';
+    h+=`<div class="day ${d.getMonth()!==S.calM?'out':''} ${s===TODAY?'today':''} ${s===S.selDay?'sel':''}" data-d="${s}" tabindex="0">
+      <span class="n">${d.getDate()}</span>${list.length?`<span class="cnt">${list.length} tempahan</span>`:''}${sk&&(!pf||pf==='PKG SALAK')?`<span class="sk ${c}">🚗 ${sk}</span>`:''}</div>`;
+  }
+  $('#cal').innerHTML=h;
+  $$('#cal .day').forEach(e=>{ e.onclick=()=>{ S.selDay=e.dataset.d; renderCal(); }; e.onkeydown=k=>{ if(k.key==='Enter') e.click(); }; });
+  renderDay();
+}
+function renderDay(){
+  const d=S.selDay; $('#dayTitle').textContent=fmtD(d);
+  const list=S.data.filter(x=>x.mula<=d&&x.tamat>=d);
+  let h='';
+  const sk=salakLoad(d); h+=`<div style="margin-bottom:12px"><div class="muted" style="font-size:13px;font-weight:700">Peserta PKG Salak</div>${meterRow(d,sk)}</div>`;
+  h+='<div class="room-list">';
+  Object.keys(S.premis).forEach(p=>{
+    const rooms=S.premis[p].length?S.premis[p]:[null];
+    rooms.forEach(r=>{
+      const key=r?p+' › '+r:p;
+      const bk=list.filter(x=>roomKeys(x.tempat,x.bilik).includes(key)).sort((a,b)=>a.masaMula.localeCompare(b.masaMula));
+      h+=`<div class="rm"><div class="t"><span>${esc(titleCase(r?p+' › '+r:p))}</span><span class="tag ${bk.length?'x':'ok'}">${bk.length?'DITEMPAH':'KOSONG'}</span></div>${bk.map(x=>`<div class="b">${x.masaMula}–${x.masaTamat} · ${esc(x.program)} <i>(${x.peserta} org)</i></div>`).join('')}</div>`;
+    });
+  });
+  h+='</div>';
+  if (d>=TODAY) h+=`<button class="btn btn-or" style="margin-top:14px;width:100%;justify-content:center" id="bookThis">Tempah pada tarikh ini</button>`;
+  $('#dayDetail').innerHTML=h;
+  const bt=$('#bookThis'); if(bt) bt.onclick=()=>{ $('#tarikhMula').value=d; $('#tarikhTamat').value=d; go('tempah'); liveCheck(); };
+}
+
+/* ===================== DASHBOARD ===================== */
+const OR=['#F26B1D','#5B6369','#F79A5E','#33393D','#FBC49E','#9AA1A6','#C9520E','#C9CDD0'];
+function filtered(){ const y=$('#fTahun').value, p=$('#fPremis').value; return S.data.filter(x=>(!y||x.mula.startsWith(y))&&(!p||x.tempat===p)); }
+function countBy(arr, fn){ const m={}; arr.forEach(x=>{ [].concat(fn(x)).forEach(k=>{ if(k) m[k]=(m[k]||0)+1; }); }); return Object.entries(m).sort((a,b)=>b[1]-a[1]); }
+function chart(id, cfg){ if(S.charts[id]) S.charts[id].destroy(); S.charts[id]=new Chart($('#'+id), cfg); }
+function renderDash(){
+  if (!S.data) return;
+  const D=filtered(), N=D.length, y=$('#fTahun').value;
+  const pes=D.reduce((a,x)=>a+x.peserta,0);
+  const prem=countBy(D,x=>x.tempat);
+  const pkg=D.filter(x=>x.tempat.startsWith('PKG')).length;
+  $('#dashNote').textContent=`${y?'Tahun '+y:'Semua tahun'} · ${$('#fPremis').value?titleCase($('#fPremis').value):'semua premis'} · ${nf(N)} tempahan`;
+  $('#dashKpi').innerHTML=[
+    kpi('Jumlah tempahan', nf(N), 'daripada '+nf(S.data.length)+' rekod keseluruhan', true),
+    kpi('Jumlah peserta', nf(pes), 'purata '+(N?(pes/N).toFixed(1):0)+' orang setiap tempahan'),
+    kpi('Premis paling popular', prem[0]?titleCase(prem[0][0]).replace('Bilik ',''):'—', prem[0]?nf(prem[0][1])+' tempahan ('+pct(prem[0][1],N)+')':''),
+    kpi('Tempahan di PKG', nf(pkg), pct(pkg,N)+' daripada jumlah tempahan')
+  ].join('');
+  // bulan
+  const mo=Array(12).fill(0); D.forEach(x=>mo[+x.mula.slice(5,7)-1]++);
+  chart('chBulan',{type:'bar',data:{labels:BLN3,datasets:[{label:'Tempahan',data:mo,backgroundColor:'#F26B1D',borderRadius:6}]},options:baseOpt()});
+  chart('chPremis',{type:'bar',data:{labels:prem.map(p=>wrapLbl(titleCase(p[0]))),datasets:[{label:'Tempahan',data:prem.map(p=>p[1]),backgroundColor:prem.map((p,i)=>p[0].startsWith('PKG')?'#F26B1D':'#5B6369'),borderRadius:6}]},options:baseOpt(true)});
+  const tj=countBy(D,x=>x.tujuan).slice(0,8);
+  chart('chTujuan',{type:'doughnut',data:{labels:tj.map(t=>titleCase(t[0])),datasets:[{data:tj.map(t=>t[1]),backgroundColor:OR,borderWidth:2,borderColor:'#fff'}]},options:{maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{boxWidth:12,font:{family:'Plus Jakarta Sans'}}},tooltip:{callbacks:{label:c=>` ${c.label}: ${c.raw} (${pct(c.raw,N)})`}}},cutout:'58%'}});
+  const bl=countBy(D.filter(x=>x.tempat.startsWith('PKG')),x=>x.bilik.map(b=>x.tempat.replace('PKG ','')+' › '+b)).slice(0,8);
+  chart('chBilik',{type:'bar',data:{labels:bl.map(b=>wrapLbl(titleCase(b[0]))),datasets:[{label:'Tempahan',data:bl.map(b=>b[1]),backgroundColor:'#F79A5E',borderRadius:6}]},options:baseOpt(true)});
+  const un=countBy(D,x=>x.unit).slice(0,10);
+  $('#tUnit').innerHTML=un.map((u,i)=>`<tr><td>${i+1}</td><td>${esc(u[0])}</td><td class="num">${u[1]}</td><td class="num">${pct(u[1],N)}</td></tr>`).join('')||'<tr><td colspan="4" class="muted">Tiada data</td></tr>';
+  // audit salak
+  const sm={}; D.filter(x=>x.tempat==='PKG SALAK').forEach(x=>days(x.mula,x.tamat).forEach(d=>sm[d]=(sm[d]||0)+x.peserta));
+  const dk=Object.keys(sm), over=dk.filter(d=>sm[d]>S.hadSalak).sort().reverse();
+  const mx=dk.length?Math.max(...dk.map(d=>sm[d])):0;
+  $('#salakAudit').innerHTML=`<div class="grid g3" style="margin-bottom:12px">
+      ${kpi('Hari digunakan',nf(dk.length),'')}${kpi('Melebihi 35',nf(over.length),pct(over.length,dk.length)+' daripada hari')}${kpi('Paling ramai',nf(mx),'peserta sehari')}</div>
+    <div class="muted" style="font-size:13px;font-weight:700;margin:4px 0 6px">Tarikh melebihi had (data lama, sebelum sistem ini)</div>
+    ${over.length?`<div class="tbl-wrap" style="max-height:200px"><table><thead><tr><th>Tarikh</th><th class="num">Peserta</th><th class="num">Lebihan</th></tr></thead><tbody>${over.map(d=>`<tr><td>${fmtD(d)}</td><td class="num">${sm[d]}</td><td class="num" style="color:var(--bad);font-weight:700">+${sm[d]-S.hadSalak}</td></tr>`).join('')}</tbody></table></div>`:'<div class="chk ok">Tiada tarikh melebihi had.</div>'}`;
+}
+const wrapLbl=s=>{ const w=s.split(' '); const o=[]; let l=''; w.forEach(x=>{ if((l+' '+x).trim().length>22){o.push(l.trim()); l=x;} else l+=' '+x; }); o.push(l.trim()); return o; };
+function baseOpt(horiz){
+  return {maintainAspectRatio:false,indexAxis:horiz?'y':'x',plugins:{legend:{display:false}},
+    scales:{x:{grid:{display:!horiz?false:true,color:'#EEF0F1'},ticks:{font:{family:'Plus Jakarta Sans',size:11}}},y:{grid:{display:horiz?false:true,color:'#EEF0F1'},ticks:{precision:0,font:{family:'Plus Jakarta Sans',size:11}}}}};
+}
+
+/* ===================== SENARAI ===================== */
+const PER=25;
+function bindList(){
+  ['#lCari','#lPremis','#lMasa'].forEach(s=>$(s).addEventListener('input',()=>{S.page=0;renderList();}));
+  $('#pgPrev').onclick=()=>{ if(S.page>0){S.page--;renderList();} };
+  $('#pgNext').onclick=()=>{ S.page++; renderList(); };
+  $('#btnCsv').onclick=csv;
+}
+function listData(){
+  const q=$('#lCari').value.trim().toUpperCase(), p=$('#lPremis').value, m=$('#lMasa').value;
+  let L=S.data.filter(x=>(!p||x.tempat===p)&&(m==='semua'||(m==='akan'?x.tamat>=TODAY:x.tamat<TODAY))&&(!q||(x.program+' '+x.nama+' '+x.unit+' '+x.tujuan+' '+x.tempat+' '+x.bilik.join(' ')).toUpperCase().includes(q)));
+  L.sort((a,b)=> m==='akan' ? a.mula.localeCompare(b.mula)||a.masaMula.localeCompare(b.masaMula) : b.mula.localeCompare(a.mula)||b.masaMula.localeCompare(a.masaMula));
+  return L;
+}
+function renderList(){
+  if (!S.data) return;
+  const L=listData(), pages=Math.max(1,Math.ceil(L.length/PER)); S.page=Math.min(S.page,pages-1);
+  const P=L.slice(S.page*PER,(S.page+1)*PER);
+  $('#listCount').textContent=nf(L.length)+' tempahan ditemui';
+  $('#tList').innerHTML=P.map(x=>`<tr><td style="white-space:nowrap">${fmtR(x.mula,x.tamat)}${x.mula<=TODAY&&x.tamat>=TODAY?'<span class="badge-up">HARI INI</span>':''}</td><td style="white-space:nowrap">${x.masaMula}–${x.masaTamat}</td><td><b>${esc(titleCase(x.tempat))}</b>${x.bilik.length?'<br><span class="muted">'+esc(titleCase(x.bilik.join(', ')))+'</span>':''}</td><td>${esc(x.program)}</td><td>${esc(titleCase(x.tujuan))}</td><td class="num">${x.peserta}</td><td>${esc(x.nama)}<br><span class="muted">${esc(x.unit)}</span></td></tr>`).join('')||'<tr><td colspan="7" class="muted" style="text-align:center;padding:20px">Tiada tempahan.</td></tr>';
+  $('#pgInfo').textContent=`Halaman ${S.page+1} daripada ${pages}`;
+  $('#pgPrev').disabled=S.page===0; $('#pgNext').disabled=S.page>=pages-1;
+}
+function csv(){
+  const L=listData(); const rows=[['Tarikh Mula','Tarikh Tamat','Masa Mula','Masa Tamat','Premis','Bilik','Program','Tujuan','Peserta','Pemohon','Unit']];
+  L.forEach(x=>rows.push([x.mula,x.tamat,x.masaMula,x.masaTamat,x.tempat,x.bilik.join('; '),x.program,x.tujuan,x.peserta,x.nama,x.unit]));
+  const t=rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['﻿'+t],{type:'text/csv'})); a.download='tempahan-premis-ppd-sepang.csv'; a.click();
+}
+
+load();
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+# RuangKita@Sepang — Panduan Pemasangan
+
+Sistem Tempahan Premis PPD Sepang (laman, borang tempahan, kalendar, dashboard, senarai).
+Sistem ini membaca dan menulis terus ke Google Sheet **2026 TEMPAHAN PENGGUNAAN PKG DAN BILIK DI PPD SEPANG (Responses)**, tab `Form Responses 1`. Semua data lama dipaparkan secara automatik.
+
+## Langkah pemasangan (±10 minit)
+1. Buka Google Sheet tempahan → **Extensions → Apps Script**.
+2. Padam kod asal dalam `Code.gs`, tampal kandungan fail **Code.gs**. `SPREADSHEET_ID` boleh dibiarkan `'[UNTUK DIISI]'` kerana skrip akan menggunakan sheet tempat ia dipasang. Jika skrip dibina sebagai projek berasingan, isi ID sheet (bahagian pautan antara `/d/` dan `/edit`). **Jangan commit ID sebenar ke repo awam.**
+3. Klik **＋ → HTML**, namakan fail `Index` (tanpa .html), tampal kandungan **Index.html**.
+4. **Project Settings** (ikon gear) → tandakan *Show "appsscript.json"* → tampal kandungan **appsscript.json** (zon waktu Asia/Kuala_Lumpur).
+5. Pilih fungsi `ujiBacaData` → **Run** → benarkan akses (Authorize). Semak **Execution log**: jumlah rekod dibaca dan senarai tarikh PKG Salak yang melebihi 35 dalam data lama.
+6. **Deploy → New deployment → Web app**
+   - Execute as: **Me**
+   - Who has access: **Anyone** (atau *Anyone within* domain jika semua pengguna guna akaun @moe-dl.edu.my)
+7. Salin URL web app → kongsi kepada pegawai/sekolah (boleh dipendekkan atau dijadikan kod QR).
+
+## Selepas dipasang
+- **Tutup Google Form lama** (Responses → matikan *Accepting responses*). Jika borang lama masih dibuka, tempahan melaluinya tidak disemak untuk pertindihan dan had 35 peserta.
+- Untuk batalkan tempahan: padam baris berkenaan dalam sheet. Laman akan dikemas kini apabila dimuat semula.
+- Setiap kali kod dipinda: **Deploy → Manage deployments → Edit → Version: New version**.
+
+## Peraturan yang dikuatkuasakan
+| Peraturan | Cara semakan |
+|---|---|
+| Tiada tempahan bertindan | Bilik sama + tarikh sama → ditolak walaupun masa berbeza (pengecualian: 12 Mac 2025). Semakan di pelayar (serta-merta) dan di pelayan (dengan LockService, elak dua tempahan serentak). |
+| Had 35 peserta PKG Salak | Jumlah peserta **semua** tempahan di PKG Salak pada setiap tarikh + tempahan baharu ≤ 35. Tempahan beberapa hari disemak setiap hari. |
+
+Tetapan dalam `CONFIG` (Code.gs):
+- `HAD_PESERTA_PKG_SALAK: 35`
+- `SEMAK_MASA: false` → satu bilik, satu tempahan bagi setiap tarikh.
+- `TARIKH_PENGECUALIAN: ['2025-03-12']` → tarikh yang membenarkan bilik sama digunakan dua sesi (masa tidak bertindan).
+
+Penyeragaman data lama (paparan sahaja, sheet tidak diubah):
+- PKG Salak › Bilik Seminar (50 orang) → Bilik Seminar (30 orang)
+- Bilik Mesyuarat Masdor → Bilik Perbincangan Masdor
+
+## Privasi
+Nombor telefon dan e-mel pemohon disimpan dalam sheet sahaja dan **tidak dipaparkan** di laman awam. Laman memaparkan nama pegawai, unit, program, premis, tarikh, masa dan bilangan peserta.
