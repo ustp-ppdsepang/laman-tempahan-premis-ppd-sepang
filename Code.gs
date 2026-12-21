@@ -44,9 +44,7 @@ var PREMIS = {
     'RUANG RUJUKAN'
   ],
   'PKG SG PELEK': [
-    'BILIK SEMINAR (50 ORANG)',
-    'BILIK SEMINAR (30 ORANG)',
-    'BILIK MESYUARAT (15 ORANG)'
+    'BILIK SEMINAR (50 ORANG)'   // PKG Sg Pelek hanya ada satu bilik
   ]
 };
 
@@ -249,14 +247,12 @@ function normTempat_(s) {
 
 function splitRooms_(s, tempat) {
   s = String(s || '').toUpperCase().trim();
+  if (tempat === 'PKG SG PELEK') return ['BILIK SEMINAR (50 ORANG)']; // satu-satunya bilik
   if (!s) return [];
   var parts = s.split(/,|&/).map(function (x) { return x.trim().replace(/\s+/g, ' '); }).filter(String);
   if (tempat === 'PKG SALAK') {
     // PKG Salak tiada Bilik Seminar (50 orang) — disahkan sebagai Bilik Seminar (30 orang)
     parts = parts.map(function (p) { return p === 'BILIK SEMINAR (50 ORANG)' ? 'BILIK SEMINAR (30 ORANG)' : p; });
-  }
-  if (tempat === 'PKG SG PELEK') {
-    parts = parts.map(function (p) { return p === 'BILIK SEMINAR PKG SG PELEK (50 ORANG)' ? 'BILIK SEMINAR (50 ORANG)' : p; });
   }
   return parts.filter(function (p, i, a) { return a.indexOf(p) === i; });
 }

@@ -465,7 +465,8 @@ function renderBilik(){
   const rooms=t?S.premis[t]:[];
   $('#bilikWrap').classList.toggle('hide', !rooms || !rooms.length);
   $('#bilikTempat').textContent = t ? titleCase(t) : '';
-  $('#bilikChips').innerHTML = (rooms||[]).map(r=>`<label class="chip" data-k="${esc(t+' › '+r)}"><input type="checkbox" value="${esc(r)}"><span>${esc(titleCase(r))}</span></label>`).join('');
+  const one = rooms && rooms.length===1;  // satu bilik sahaja (cth. PKG Sg Pelek) → dipilih automatik
+  $('#bilikChips').innerHTML = (rooms||[]).map(r=>`<label class="chip" data-k="${esc(t+' › '+r)}"><input type="checkbox" value="${esc(r)}" ${one?'checked':''}><span>${esc(titleCase(r))}</span></label>`).join('');
 }
 function liveCheck(){
   if (!S.data) return;
