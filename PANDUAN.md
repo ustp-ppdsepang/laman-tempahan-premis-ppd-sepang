@@ -11,8 +11,9 @@ Sistem ini membaca dan menulis terus ke Google Sheet **Tempahan Premis PPD Sepan
 5. Pilih fungsi `ujiBacaData` → **Run** → benarkan akses (Authorize). Semak **Execution log**: jumlah rekod dibaca dan senarai tarikh PKG Salak yang melebihi 35 dalam data lama.
 6. **Deploy → New deployment → Web app**
    - Execute as: **Me**
-   - Who has access: **Anyone** (atau *Anyone within* domain jika semua pengguna guna akaun @moe-dl.edu.my)
-7. Salin URL web app → kongsi kepada pegawai/sekolah (boleh dipendekkan atau dijadikan kod QR).
+   - Who has access: **Anyone within Kementerian Pendidikan Malaysia** (akaun @moe-dl.edu.my). Pilihan *Anyone* biasanya disekat oleh pentadbir domain DELIMa.
+7. Salin URL web app (bentuk `https://script.google.com/a/macros/moe-dl.edu.my/s/…/exec`) → kongsi kepada pegawai/sekolah.
+   Pengguna mesti log masuk dengan akaun DELIMa. Jika pelayar ada beberapa akaun Google, buka URL dalam tetingkap Incognito dan log masuk dengan akaun @moe-dl.edu.my sahaja (elak ralat "Sorry, unable to open the file").
 
 ## Selepas dipasang
 - **Tutup Google Form lama** (Responses → matikan *Accepting responses*). Jika borang lama masih dibuka, tempahan melaluinya tidak disemak untuk pertindihan dan had 35 peserta.
