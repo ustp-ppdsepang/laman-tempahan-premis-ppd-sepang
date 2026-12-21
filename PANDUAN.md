@@ -1,4 +1,4 @@
-# RuangKita@Sepang — Panduan Pemasangan
+# RuangKita@PPDSepang — Panduan Pemasangan
 
 Sistem Tempahan Premis PPD Sepang (laman, borang tempahan, kalendar, dashboard, senarai).
 Sistem ini membaca dan menulis terus ke Google Sheet **Tempahan Premis PPD Sepang 2026**, tab `Sheet1` (jika nama tab berubah, tab pertama digunakan). Semua data lama dipaparkan secara automatik.

@@ -1,5 +1,5 @@
 /**
- * RuangKita@Sepang — Sistem Tempahan Premis PPD Sepang
+ * RuangKita@PPDSepang — Sistem Tempahan Premis PPD Sepang
  * Google Apps Script Web App (dipasang pada Google Sheet tempahan sedia ada)
  *
  * Peraturan utama:
@@ -16,14 +16,14 @@ var CONFIG = {
   // (sheet itu digunakan secara automatik). Isi ID sheet hanya jika skrip ini projek berasingan.
   SPREADSHEET_ID: '[UNTUK DIISI]',
   SHEET_NAME: 'Sheet1',   // jika tiada, tab pertama digunakan
-  NAMA_SISTEM: 'RuangKita@Sepang',
+  NAMA_SISTEM: 'RuangKita@PPDSepang',
   HAD_PESERTA_PKG_SALAK: 35,
   // false = bilik sama + tarikh sama terus disekat walaupun masa berbeza (KEPUTUSAN PPD)
   // true  = bilik sama + tarikh sama dibenarkan jika masa TIDAK bertindan
   SEMAK_MASA: false,
   // Tarikh pengecualian: bilik sama pada tarikh sama dibenarkan jika masa tidak bertindan
   TARIKH_PENGECUALIAN: ['2025-03-12'],
-  FOLDER_SURAT: 'Surat Permohonan - RuangKita@Sepang',
+  FOLDER_SURAT: 'Surat Permohonan - RuangKita@PPDSepang',
   SAIZ_MAKS_SURAT_MB: 5
 };
 

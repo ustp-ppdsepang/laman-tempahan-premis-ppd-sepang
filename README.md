@@ -1,4 +1,4 @@
-# RuangKita@Sepang — Laman Tempahan Premis PPD Sepang
+# RuangKita@PPDSepang — Laman Tempahan Premis PPD Sepang
 
 Sistem tempahan premis PPD Sepang (Google Apps Script Web App) yang membaca dan menulis terus ke Google Sheet tempahan:
 laman utama, borang tempahan, kalendar kekosongan, dashboard dan senarai tempahan. Tema oren dan kelabu. Responsif untuk komputer, tablet dan telefon (menu bawah ala aplikasi pada telefon).
