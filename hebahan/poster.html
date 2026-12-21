@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Poster RuangKita@PPDSepang</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--or:#F26B1D;--or-d:#C9520E;--or-l:#FFE8D9;--g9:#24282B;--g8:#33393D;--g6:#5B6369;--g3:#C9CDD0;--g1:#F3F4F5}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1240px;height:1754px}
+body{font-family:'Plus Jakarta Sans',sans-serif;color:var(--g9);background:var(--g1);overflow:hidden}
+.poster{width:1240px;height:1754px;display:flex;flex-direction:column;position:relative}
+/* atas */
+.top{flex-shrink:0;background:linear-gradient(140deg,var(--g9) 0%,var(--g8) 58%,#4d3424 100%);color:#fff;padding:56px 84px 146px;position:relative;overflow:hidden}
+.top:before{content:"";position:absolute;right:-180px;top:-200px;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(242,107,29,.55),transparent 66%)}
+.top:after{content:"";position:absolute;left:-120px;bottom:-260px;width:520px;height:520px;border-radius:50%;border:2px solid rgba(242,107,29,.25)}
+.pill{display:inline-block;background:rgba(242,107,29,.2);border:2px solid rgba(242,107,29,.55);color:#FFB68A;font-weight:800;font-size:24px;letter-spacing:2px;padding:10px 26px;border-radius:99px;position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:22px;margin-top:38px;position:relative;z-index:1}
+.mk{width:96px;height:96px;border-radius:26px;background:var(--or);display:grid;place-items:center;box-shadow:0 14px 34px rgba(242,107,29,.45)}
+.mk svg{width:54px;height:54px}
+.brand .nm{font-size:64px;font-weight:800;letter-spacing:-2px;line-height:1}
+.brand .nm b{color:var(--or)}
+.brand .sub{font-size:24px;color:var(--g3);font-weight:600;margin-top:8px;letter-spacing:.3px}
+h1{font-size:76px;line-height:1.05;letter-spacing:-3px;font-weight:800;margin-top:40px;position:relative;z-index:1}
+h1 span{color:var(--or)}
+.tag{font-size:26px;color:#E6E8EA;margin-top:16px;font-weight:500;position:relative;z-index:1;max-width:1000px;line-height:1.4}
+/* kad QR */
+.qrcard{flex-shrink:0;position:relative;margin:-112px 84px 0;background:#fff;border-radius:36px;box-shadow:0 24px 60px rgba(36,40,43,.18);display:grid;grid-template-columns:310px 1fr;gap:46px;padding:32px 46px;align-items:center;z-index:2}
+.qr{width:310px;height:310px;padding:18px;border-radius:24px;border:6px solid var(--or);position:relative;background:#fff}
+.qr img{width:100%;height:100%;display:block}
+.qr .lg{position:absolute;left:50%;top:50%;width:76px;height:76px;transform:translate(-50%,-50%);background:var(--or);border:7px solid #fff;border-radius:20px;display:grid;place-items:center}
+.qr .lg svg{width:36px;height:36px}
+.qrtxt .k{font-size:26px;font-weight:800;color:var(--or);letter-spacing:2px}
+.qrtxt .t{font-size:44px;font-weight:800;letter-spacing:-1.5px;line-height:1.1;margin-top:8px}
+.url{margin-top:22px;display:inline-flex;align-items:center;gap:14px;background:var(--g9);color:#fff;font-size:32px;white-space:nowrap;font-weight:700;padding:18px 28px;border-radius:18px;letter-spacing:-.3px}
+.url svg{width:30px;height:30px;flex:0 0 30px}
+.url b{color:#FFB68A;font-weight:800}
+.note{margin-top:18px;font-size:22px;white-space:nowrap;color:var(--g6);font-weight:600;display:flex;gap:10px;align-items:center}
+.note i{width:12px;height:12px;border-radius:50%;background:var(--or);display:inline-block}
+/* bahagian bawah */
+.main{padding:30px 84px 18px;flex:1;display:flex;flex-direction:column;gap:24px}
+.sh{font-size:23px;font-weight:800;letter-spacing:2.5px;color:var(--or-d);margin-bottom:14px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.st{background:#fff;border-radius:24px;padding:22px 22px;position:relative;border-top:8px solid var(--or);display:grid;grid-template-columns:50px 1fr;column-gap:16px;align-items:start}
+.st b,.st span{grid-column:2}.st .n{grid-row:1/3}
+.st .n{width:50px;height:50px;border-radius:50%;background:var(--or);color:#fff;font-size:25px;font-weight:800;display:grid;place-items:center}
+.st b{display:block;font-size:25px;line-height:1.2;margin-top:2px;letter-spacing:-.5px}
+.st span{display:block;font-size:19px;color:var(--g6);margin-top:6px;line-height:1.35;font-weight:500}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.ru{background:var(--g9);color:#fff;border-radius:24px;padding:22px 22px;display:grid;grid-template-columns:54px 1fr;column-gap:16px;row-gap:6px;align-items:start}
+.ru b,.ru span{grid-column:2}.ru .ic{grid-row:1/3}
+.ru .ic{width:54px;height:54px;border-radius:18px;background:rgba(242,107,29,.18);display:grid;place-items:center}
+.ru .ic svg{width:34px;height:34px;stroke:var(--or);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ru b{font-size:25px;line-height:1.22;letter-spacing:-.3px}
+.ru b em{font-style:normal;color:#FFB68A}
+.ru span{font-size:19px;color:var(--g3);line-height:1.35;font-weight:500}
+.prem{display:flex;flex-wrap:wrap;gap:10px}
+.prem span{background:#fff;border:2.5px solid var(--g3);border-radius:99px;padding:10px 20px;font-size:20.5px;font-weight:700;color:var(--g8)}
+.prem span.pk{border-color:var(--or);background:var(--or-l);color:var(--or-d)}
+.foot{flex-shrink:0;background:var(--or);color:#fff;padding:20px 84px;gap:30px;display:flex;justify-content:space-between;align-items:center}
+.foot .a{font-size:24px;font-weight:800;letter-spacing:-.3px}
+.foot .b{font-size:21px;font-weight:600;opacity:.92;margin-top:4px}
+.foot .c{font-size:20px;font-weight:700;background:rgba(0,0,0,.16);padding:12px 20px;border-radius:14px;max-width:360px;text-align:center}
+</style>
+</head>
+<body>
+<div class="poster">
+  <section class="top">
+    <div class="pill">MAKLUMAN RASMI · PPD SEPANG</div>
+    <div class="brand">
+      <div class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg></div>
+      <div><div class="nm">RuangKita<b>@PPDSepang</b></div><div class="sub">Sistem Tempahan Premis PPD Sepang</div></div>
+    </div>
+    <h1>Tempah bilik &amp; PKG<br>kini <span>dalam talian.</span></h1>
+    <p class="tag">Kekosongan bilik dan had peserta disemak secara automatik.</p>
+  </section>
+
+  <div class="qrcard">
+    <div class="qr"><img src="qr-ruangkitasepang.svg" alt="Kod QR"><div class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg></div></div>
+    <div class="qrtxt">
+      <div class="k">IMBAS ATAU LAYARI</div>
+      <div class="t">Semak kekosongan &amp; buat tempahan anda di sini</div>
+      <div class="url"><svg viewBox="0 0 24 24" fill="none" stroke="#FFB68A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span>tinyurl.com/<b>ruangkitasepang</b></span></div>
+      <div class="note"><i></i>Log masuk dengan akaun DELIMa (@moe-dl.edu.my)</div>
+    </div>
+  </div>
+
+  <section class="main">
+    <div>
+      <div class="sh">3 LANGKAH MUDAH</div>
+      <div class="steps">
+        <div class="st"><div class="n">1</div><b>Imbas QR atau buka pautan</b><span>Boleh digunakan di komputer, tablet dan telefon.</span></div>
+        <div class="st"><div class="n">2</div><b>Semak di menu Kalendar</b><span>Lihat bilik yang kosong pada tarikh pilihan.</span></div>
+        <div class="st"><div class="n">3</div><b>Isi borang di menu Tempah</b><span>Tempahan disemak dan direkodkan serta-merta.</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="sh">PERATURAN TEMPAHAN</div>
+      <div class="rules">
+        <div class="ru"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18M9 15l2 2 4-4"/></svg></div><b>1 bilik = <em>1 program</em> setiap tarikh</b><span>Tiada pertindihan tempahan bilik.</span></div>
+        <div class="ru"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 17h14M6 17l1.5-5h9L18 17M7 17v2M17 17v2"/><circle cx="8.5" cy="14.5" r=".6"/><circle cx="15.5" cy="14.5" r=".6"/></svg></div><b>PKG Salak: maks. <em>35 peserta</em> sehari</b><span>Had tempat letak kereta SK Salak.</span></div>
+        <div class="ru"><div class="ic"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 18v-6M9 15l3-3 3 3"/></svg></div><b>Surat permohonan <em>pilihan</em></b><span>Boleh dimuat naik kemudian melalui menu Senarai.</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="sh">PREMIS YANG BOLEH DITEMPAH</div>
+      <div class="prem">
+        <span>Bilik Seminar Gemilang Puri</span><span>Bilik Mesyuarat Kayangan Budi</span><span>Bilik Mesyuarat Purnama Sari</span>
+        <span>Bilik Perbincangan Masdor</span><span class="pk">PKG Salak</span><span class="pk">PKG Sg Pelek</span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div><div class="a">Unit Sumber dan Teknologi Pendidikan (USTP)</div><div class="b">Pejabat Pendidikan Daerah Sepang</div></div>
+    <div class="c">Borang Google Form lama tidak lagi digunakan</div>
+  </footer>
+</div>
+</body>
+</html>
