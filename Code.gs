@@ -15,7 +15,7 @@ var CONFIG = {
   // Biarkan '[UNTUK DIISI]' jika skrip dipasang melalui Extensions → Apps Script pada sheet tempahan
   // (sheet itu digunakan secara automatik). Isi ID sheet hanya jika skrip ini projek berasingan.
   SPREADSHEET_ID: '[UNTUK DIISI]',
-  SHEET_NAME: 'Form Responses 1',
+  SHEET_NAME: 'Sheet1',   // jika tiada, tab pertama digunakan
   NAMA_SISTEM: 'RuangKita@Sepang',
   HAD_PESERTA_PKG_SALAK: 35,
   // false = bilik sama + tarikh sama terus disekat walaupun masa berbeza (KEPUTUSAN PPD)
@@ -156,8 +156,8 @@ function getSheet_() {
   var id = CONFIG.SPREADSHEET_ID;
   var ss = (id && id.indexOf('UNTUK DIISI') < 0) ? SpreadsheetApp.openById(id) : SpreadsheetApp.getActiveSpreadsheet();
   if (!ss) throw new Error('Sheet tempahan tidak ditemui. Isi CONFIG.SPREADSHEET_ID dalam Code.gs.');
-  var sh = ss.getSheetByName(CONFIG.SHEET_NAME);
-  if (!sh) throw new Error('Tab "' + CONFIG.SHEET_NAME + '" tidak ditemui.');
+  var sh = ss.getSheetByName(CONFIG.SHEET_NAME) || ss.getSheets()[0];
+  LOCALE_MDY_ = /^en_US/.test(ss.getSpreadsheetLocale());
   return sh;
 }
 
@@ -200,13 +200,16 @@ function readBookings_() {
   return out;
 }
 
+var LOCALE_MDY_ = false; // true jika sheet guna format bulan/hari/tahun (locale en_US)
+
 function parseDate_(val, disp, tz) {
   if (val instanceof Date && !isNaN(val)) return Utilities.formatDate(val, tz, 'yyyy-MM-dd');
   var s = String(disp || val || '').trim();
   var m = s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/);
   if (m) {
     var y = +m[3]; if (y < 100) y += 2000; if (y > 2400) y -= 543; // tahun Buddha (locale Thai)
-    return y + '-' + pad_(m[2]) + '-' + pad_(m[1]);
+    var dd = LOCALE_MDY_ ? m[2] : m[1], mo = LOCALE_MDY_ ? m[1] : m[2];
+    return y + '-' + pad_(mo) + '-' + pad_(dd);
   }
   m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
   if (m) return m[1] + '-' + pad_(m[2]) + '-' + pad_(m[3]);
@@ -221,16 +224,18 @@ function parseTimestamp_(val, disp, tz) {
   return dt ? dt + (t ? ' ' + pad_(t[1]) + ':' + t[2] : '') : '';
 }
 
-/** Masa dalam sheet dipapar format 12 jam tanpa AM/PM (cth. 5:00:00 = 5 petang). */
+/** Masa dalam data lama tidak boleh dipercayai untuk pagi/petang (cth. "5:00:00 AM" sebenarnya 5 petang).
+ *  Peraturan: PM dikekalkan; jam 1:00 - 6:59 (AM atau tanpa tanda) dianggap petang. */
 function parseTime_(disp, sesi, isStart) {
   var s = String(disp || '').trim().toUpperCase();
   var m = s.match(/(\d{1,2})[:.](\d{2})/);
   if (!m) return '';
   var h = +m[1], mi = +m[2];
-  var pm = /PM|PTG|PETANG/.test(s), am = /AM|PAGI/.test(s);
+  var pm = /PM|PTG|PETANG/.test(s), am = /AM/.test(s);
   if (pm && h < 12) h += 12;
-  else if (!am && h >= 1 && h <= 6) h += 12;             // 1:00 - 6:59 dianggap petang
-  else if (!am && !isStart && h === 7 && /MALAM/.test(String(sesi).toUpperCase())) h += 12;
+  else if (am && h === 12) h = 0;
+  else if (h >= 1 && h <= 6) h += 12;                    // 1:00 - 6:59 dianggap petang
+  else if (!isStart && h === 7 && /MALAM/.test(String(sesi).toUpperCase())) h += 12;
   return pad_(h) + ':' + pad_(mi);
 }
 

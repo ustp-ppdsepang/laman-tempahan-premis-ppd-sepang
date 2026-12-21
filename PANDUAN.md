@@ -1,7 +1,7 @@
 # RuangKita@Sepang — Panduan Pemasangan
 
 Sistem Tempahan Premis PPD Sepang (laman, borang tempahan, kalendar, dashboard, senarai).
-Sistem ini membaca dan menulis terus ke Google Sheet **2026 TEMPAHAN PENGGUNAAN PKG DAN BILIK DI PPD SEPANG (Responses)**, tab `Form Responses 1`. Semua data lama dipaparkan secara automatik.
+Sistem ini membaca dan menulis terus ke Google Sheet **Tempahan Premis PPD Sepang 2026**, tab `Sheet1` (jika nama tab berubah, tab pertama digunakan). Semua data lama dipaparkan secara automatik.
 
 ## Langkah pemasangan (±10 minit)
 1. Buka Google Sheet tempahan → **Extensions → Apps Script**.
