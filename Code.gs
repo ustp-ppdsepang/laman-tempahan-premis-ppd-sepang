@@ -179,6 +179,11 @@ function readBookings_() {
     var mt = parseTime_(d[COL.MASA_TAMAT], d[COL.SESI], false);
     if (mm && mt && toMin_(mt) <= toMin_(mm)) mt = addHours_(mt, 12) ; // cth. 8:00 - 5:00
     var tempat = normTempat_(d[COL.TEMPAT]);
+    var bilik = splitRooms_(d[COL.BILIK_PKG], tempat);
+    // Data lama: tempat PKG Salak tetapi bilik "Bilik Seminar PKG Sg Pelek" → disahkan sebagai PKG Sg Pelek
+    if (tempat === 'PKG SALAK' && bilik.length === 1 && bilik[0] === BILIK_SGPELEK_LAMA_) {
+      tempat = 'PKG SG PELEK'; bilik = ['BILIK SEMINAR (50 ORANG)'];
+    }
     out.push({
       id: r + 2,
       ts: parseTimestamp_(v[COL.TIMESTAMP], d[COL.TIMESTAMP], tz),
@@ -189,7 +194,7 @@ function readBookings_() {
       mula: mula, tamat: tamat,
       masaMula: mm || '08:00', masaTamat: mt || '17:00',
       tempat: tempat,
-      bilik: splitRooms_(d[COL.BILIK_PKG], tempat),
+      bilik: bilik,
       tujuan: String(d[COL.TUJUAN]).trim().toUpperCase(),
       program: String(d[COL.PROGRAM]).trim(),
       peserta: parseInt(String(d[COL.PESERTA]).replace(/[^0-9]/g, ''), 10) || 0
@@ -332,9 +337,14 @@ function onlyExceptionDays_(x, b) {
   return dateList_(a, z).every(function (d) { return CONFIG.TARIKH_PENGECUALIAN.indexOf(d) > -1; });
 }
 
+var BILIK_SGPELEK_LAMA_ = 'BILIK SEMINAR PKG SG PELEK (50 ORANG)';
+
+/** Kunci bilik untuk semakan pertindanan. Bilik Sg Pelek yang tercatat di bawah PKG Salak dikira di PKG Sg Pelek. */
 function roomKeys_(tempat, bilik) {
   if (!bilik || !bilik.length) return [tempat];
-  return bilik.map(function (r) { return tempat + ' › ' + r; });
+  return bilik.map(function (r) {
+    return r === BILIK_SGPELEK_LAMA_ ? 'PKG SG PELEK › BILIK SEMINAR (50 ORANG)' : tempat + ' › ' + r;
+  });
 }
 function labelKey_(k) { return k; }
 

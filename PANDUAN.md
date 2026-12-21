@@ -35,6 +35,7 @@ Penyeragaman data lama (paparan sahaja, sheet tidak diubah):
 - PKG Salak › Bilik Seminar (50 orang) → Bilik Seminar (30 orang)
 - Bilik Mesyuarat Masdor → Bilik Perbincangan Masdor
 - PKG Sg Pelek › semua bilik (15/30/50 orang) → Bilik Seminar (50 orang), satu-satunya bilik di PKG Sg Pelek
+- Tempat PKG Salak + bilik "Bilik Seminar PKG Sg Pelek (50 orang)" → dikira di PKG Sg Pelek (jika digabung dengan bilik PKG Salak lain, tempahan kekal di PKG Salak tetapi turut menyekat Bilik Seminar PKG Sg Pelek pada tarikh itu)
 
 ## Privasi
 Nombor telefon dan e-mel pemohon disimpan dalam sheet sahaja dan **tidak dipaparkan** di laman awam. Laman memaparkan nama pegawai, unit, program, premis, tarikh, masa dan bilangan peserta.

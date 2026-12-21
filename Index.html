@@ -339,7 +339,7 @@ function api(fn, arg){
 function toast(msg){ const t=document.createElement('div'); t.className='toast'; t.textContent=msg; document.body.appendChild(t); setTimeout(()=>t.remove(),3500); }
 
 /* ===================== PERATURAN (sama seperti Code.gs) ===================== */
-const roomKeys = (tempat, bilik) => (bilik && bilik.length) ? bilik.map(r => tempat+' › '+r) : [tempat];
+const roomKeys = (tempat, bilik) => (bilik && bilik.length) ? bilik.map(r => r==='BILIK SEMINAR PKG SG PELEK (50 ORANG)' ? 'PKG SG PELEK › BILIK SEMINAR (50 ORANG)' : tempat+' › '+r) : [tempat];
 function salakLoad(day, excludeId){
   let s=0; S.data.forEach(x=>{ if(x.tempat==='PKG SALAK' && x.mula<=day && x.tamat>=day && x.id!==excludeId) s+=x.peserta; }); return s;
 }
