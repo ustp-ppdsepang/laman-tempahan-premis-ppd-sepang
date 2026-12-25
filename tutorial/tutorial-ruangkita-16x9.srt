@@ -1,0 +1,72 @@
+1
+00:00:00,232 --> 00:00:03,211
+Assalamualaikum dan salam sejahtera.
+
+2
+00:00:03,211 --> 00:00:11,488
+Ini tatacara penggunaan RuangKita PPD Sepang, sistem tempahan premis PPD Sepang secara dalam talian.
+
+3
+00:00:12,189 --> 00:00:14,771
+Buka pautan rasmi RuangKita.
+
+4
+00:00:14,771 --> 00:00:20,949
+Log masuk menggunakan e-mel DELIMa, kemudian pilih peranan Pemohon.
+
+5
+00:00:21,649 --> 00:00:24,855
+Semak kekosongan bilik di menu Kalendar.
+
+6
+00:00:24,855 --> 00:00:29,665
+Klik sesuatu tarikh untuk melihat bilik yang telah ditempah.
+
+7
+00:00:30,366 --> 00:00:35,742
+Untuk membuat tempahan, buka menu Tempah dan isi maklumat pemohon.
+
+8
+00:00:38,948 --> 00:00:42,046
+Pilih tarikh, masa, premis dan bilik.
+
+9
+00:00:42,046 --> 00:00:50,084
+Sistem menyemak pertindihan bilik dan had tiga puluh lima peserta di PKG Salak secara automatik.
+
+10
+00:00:50,784 --> 00:00:52,877
+Klik Hantar Tempahan.
+
+11
+00:00:52,877 --> 00:00:57,264
+Tempahan anda terus direkodkan dalam sistem.
+
+12
+00:00:57,964 --> 00:01:00,897
+Surat permohonan adalah pilihan.
+
+13
+00:01:00,897 --> 00:01:05,572
+Ia boleh dimuat naik kemudian melalui menu Senarai.
+
+14
+00:01:06,272 --> 00:01:07,461
+Ada soalan?
+
+15
+00:01:07,461 --> 00:01:11,138
+Tanya Rbot di penjuru kanan bawah.
+
+16
+00:01:11,138 --> 00:01:15,464
+Contohnya, semak bilik yang kosong esok.
+
+17
+00:01:16,165 --> 00:01:20,143
+Satu klik, satu ruang, tanpa pertindihan.
+
+18
+00:01:20,143 --> 00:01:25,285
+Terima kasih kerana menggunakan RuangKita PPD Sepang.
+
