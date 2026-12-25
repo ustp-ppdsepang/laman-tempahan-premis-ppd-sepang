@@ -50,7 +50,8 @@ Penyeragaman data lama (paparan sahaja, sheet tidak diubah):
 ## Log masuk (Pemohon & Admin)
 - Laman dibuka dengan paparan **Log Masuk**. Pengguna diminta log masuk dengan **e-mel DELIMa (@moe-dl.edu.my)**, kemudian memilih peranan **Pemohon** atau **Admin**.
 - Akaun Google pengguna dikesan secara automatik (`Session.getActiveUser()`). Akaun bukan DELIMa tidak dibenarkan masuk sebagai pemohon.
-- **Admin**: senaraikan e-mel DELIMa admin dalam `CONFIG.ADMIN_EMEL` (huruf kecil), contohnya:
+- **Admin (disyorkan)**: dalam editor Apps Script, buka **Project Settings (⚙️) → Script Properties → Add script property**. Property: `ADMIN_EMEL`, Value: e-mel DELIMa admin (beberapa e-mel dipisahkan koma). E-mel ini tidak disimpan dalam kod atau repo awam, dan tidak hilang apabila `Code.gs` ditampal semula.
+- **Admin (cara alternatif)**: senaraikan e-mel DELIMa admin dalam `CONFIG.ADMIN_EMEL` (huruf kecil), contohnya:
   ```js
   ADMIN_EMEL: [
     'nama.pegawai@moe-dl.edu.my',

@@ -30,6 +30,8 @@ var CONFIG = {
   KONTAK_TELEFON: '',   // cth. '03-1234 5678'
   KONTAK_EMEL: '',      // cth. 'nama@moe-dl.edu.my'
   // Log masuk: domain e-mel DELIMa dan senarai e-mel admin (huruf kecil).
+  // Disyorkan: simpan e-mel admin dalam Project Settings > Script Properties,
+  // property ADMIN_EMEL (dipisahkan koma), supaya tidak hilang apabila kod ditampal semula.
   DOMAIN_DELIMA: 'moe-dl.edu.my',
   ADMIN_EMEL: [
     // '[UNTUK DIISI]@moe-dl.edu.my',
@@ -225,10 +227,17 @@ function whoAmI() {
 function isAdmin_(emel) {
   emel = String(emel || '').trim().toLowerCase();
   if (!emel) return false;
-  for (var i = 0; i < CONFIG.ADMIN_EMEL.length; i++) {
-    if (String(CONFIG.ADMIN_EMEL[i]).trim().toLowerCase() === emel) return true;
-  }
-  return false;
+  return adminList_().indexOf(emel) >= 0;
+}
+
+/** Senarai admin: CONFIG.ADMIN_EMEL + Script Property ADMIN_EMEL (dipisahkan koma/baris). */
+function adminList_() {
+  var list = CONFIG.ADMIN_EMEL.slice();
+  try {
+    var prop = PropertiesService.getScriptProperties().getProperty('ADMIN_EMEL') || '';
+    list = list.concat(prop.split(/[,;\s]+/));
+  } catch (e) {}
+  return list.map(function (x) { return String(x).trim().toLowerCase(); }).filter(function (x) { return x.indexOf('@') > 0; });
 }
 
 function requireAdmin_() {
