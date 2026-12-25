@@ -253,6 +253,43 @@ mark{background:var(--or-l);color:inherit;border-radius:3px;padding:0 1px}
   .qa{left:0;right:0;top:0;bottom:0;width:auto;height:auto;max-height:none;border-radius:0;z-index:60}
   .qa-s input,.qa-chk .in{font-size:16px}
 }
+/* ===== Animasi logo, hover & penerangan (tooltip) ===== */
+.logo{cursor:pointer;user-select:none}
+.logo .mk{transition:transform .3s;animation:pinIdle 5s ease-in-out 1.6s infinite;transform-origin:50% 90%}
+.logo .ch{display:inline-block;opacity:0;transform:translateY(-14px) scale(.8);animation:chIn .5s cubic-bezier(.2,.9,.3,1.4) forwards;animation-delay:calc(var(--i)*45ms)}
+.logo .nm b .ch{color:var(--or);animation:chIn .5s cubic-bezier(.2,.9,.3,1.4) forwards,glint 5s ease-in-out infinite;animation-delay:calc(var(--i)*45ms),calc(2s + var(--i)*70ms)}
+.logo:hover .mk{animation:pinJump .7s ease}
+.logo:hover .ch,.logo:hover .nm b .ch{animation:chIn .01s forwards,wave .6s ease;animation-delay:0s,calc(var(--i)*35ms)}
+@keyframes chIn{to{opacity:1;transform:none}}
+@keyframes wave{0%,100%{transform:none}40%{transform:translateY(-5px)}}
+@keyframes glint{0%,10%,100%{color:var(--or);text-shadow:none}5%{color:#FFD9BF;text-shadow:0 0 12px rgba(255,160,90,.9)}}
+@keyframes pinIdle{0%,88%,100%{transform:none}92%{transform:translateY(-4px) rotate(-8deg)}96%{transform:translateY(0) rotate(6deg)}}
+@keyframes pinJump{0%,100%{transform:none}30%{transform:translateY(-7px) rotate(-12deg) scale(1.08)}60%{transform:translateY(0) rotate(8deg)}80%{transform:rotate(-3deg)}}
+.tab{position:relative;transition:color .2s,background .2s,transform .2s}
+.tab:after{content:"";position:absolute;left:50%;right:50%;bottom:3px;height:2px;border-radius:2px;background:var(--or);transition:left .25s,right .25s}
+.tab:hover{transform:translateY(-1px)}
+.tab:hover:not(.on):after{left:14px;right:14px}
+.btn{transition:transform .18s,box-shadow .18s,background .18s,border-color .18s,color .18s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(36,40,43,.18)}
+.btn-or:hover{box-shadow:0 8px 20px rgba(242,107,29,.4)}
+.btn:active{transform:translateY(0) scale(.98)}
+.kpi,.rule .ic{transition:transform .2s,box-shadow .2s}
+.kpi:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(36,40,43,.12)}
+.rule:hover .ic{transform:scale(1.12) rotate(-6deg)}
+.bnav button svg,.bnav .fab span.ic{transition:transform .2s}
+.bnav button:active svg{transform:scale(.85)}
+.qa-fab{transition:transform .2s,background .2s}
+.qa-fab:hover{transform:translateY(-3px)}
+.qa-fab:hover svg{animation:pinJump .7s ease}
+.tip{position:fixed;z-index:80;max-width:260px;background:var(--g9);border:1px solid rgba(255,255,255,.14);color:#fff;font-size:12.8px;line-height:1.45;padding:9px 12px;border-radius:10px;box-shadow:0 10px 26px rgba(0,0,0,.25);pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s}
+.tip.on{opacity:1;transform:none}
+.tip b{display:block;color:#FFB98A;font-size:12px;letter-spacing:.3px;margin-bottom:2px}
+.tip:before{content:"";position:absolute;left:var(--ax,50%);width:10px;height:10px;background:inherit;transform:translateX(-50%) rotate(45deg);top:-5px}
+.tip.up:before{top:auto;bottom:-5px}
+@media (prefers-reduced-motion:reduce){
+  .logo .ch,.logo .mk{animation:none!important;opacity:1;transform:none}
+  .btn:hover,.kpi:hover,.tab:hover,.qa-fab:hover{transform:none}
+}
 @media(max-width:360px){.day .cnt,.day .sk{font-size:9.5px;padding:0 3px}.bnav button{font-size:10px}}
 </style>
 </head>
@@ -262,7 +299,7 @@ mark{background:var(--or-l);color:inherit;border-radius:3px;padding:0 1px}
 
 <header>
   <div class="wrap nav">
-    <div class="logo"><div class="mk">📍</div><div>RuangKita<b>@PPDSepang</b></div></div>
+    <div class="logo" id="logo" role="link" tabindex="0" aria-label="RuangKita@PPDSepang, ke halaman utama"><div class="mk">📍</div><div class="nm">RuangKita<b>@PPDSepang</b></div></div>
     <nav class="tabs" id="tabs">
       <button class="tab on" data-v="utama">Utama</button>
       <button class="tab" data-v="tempah">Tempah</button>
@@ -896,6 +933,59 @@ load();
     if(b.dataset.book){ $('#tarikhMula').value=b.dataset.book; $('#tarikhTamat').value=b.dataset.book; close(); go('tempah'); liveCheck(); }
     if(b.dataset.cal){ const d=new Date(b.dataset.cal+'T00:00:00'); S.calY=d.getFullYear(); S.calM=d.getMonth(); S.selDay=b.dataset.cal; close(); go('kalendar'); }
   });
+})();
+</script>
+<script>
+/* ===================== ANIMASI LOGO & PENERANGAN (TOOLTIP) ===================== */
+(function(){
+  // Logo: pecahkan huruf untuk animasi masuk & gelombang
+  const nm=$('#logo .nm'); let i=0;
+  const wrap=node=>{ [...node.childNodes].forEach(n=>{ if(n.nodeType===3){ const f=document.createDocumentFragment(); [...n.textContent].forEach(c=>{ const sp=document.createElement('span'); sp.className='ch'; sp.style.setProperty('--i',i++); sp.textContent=c; f.appendChild(sp); }); n.replaceWith(f); } else wrap(n); }); };
+  wrap(nm);
+  const home=()=>go('utama');
+  $('#logo').onclick=home; $('#logo').onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); home(); } };
+
+  // Penerangan setiap pilihan
+  const TIP={
+    logo:['RuangKita@PPDSepang','Sistem tempahan premis PPD Sepang. Klik untuk kembali ke halaman utama.'],
+    utama:['Utama','Ringkasan tempahan, peraturan dan tempahan 7 hari akan datang.'],
+    tempah:['Tempah','Isi borang tempahan bilik. Sistem menyemak pertindihan bilik dan had 35 peserta PKG Salak secara automatik.'],
+    kalendar:['Kalendar','Lihat kekosongan bilik mengikut tarikh. Klik sesuatu tarikh untuk melihat butiran tempahan.'],
+    dashboard:['Dashboard','Statistik penggunaan premis, trend bulanan dan kapasiti parkir PKG Salak.'],
+    senarai:['Senarai','Senarai semua tempahan dengan carian dan tapisan. Muat naik surat permohonan di sini.'],
+    qa:['Soalan Lazim','Jawapan kepada soalan lazim tentang tempahan, premis, surat permohonan dan akses.']
+  };
+  const HERO={tempah:['Buat Tempahan','Terus ke borang tempahan bilik.'],kalendar:['Semak Kekosongan','Buka kalendar untuk melihat bilik yang masih kosong.'],dashboard:['Lihat Dashboard','Lihat statistik dan analisis penggunaan premis.']};
+  const tipFor=el=>{
+    if(el.id==='logo') return TIP.logo;
+    if(el.hasAttribute('data-qa')||el.id==='qaFab') return TIP.qa;
+    if(el.dataset.go) return el.closest('.hero')&&HERO[el.dataset.go]||TIP[el.dataset.go];
+    if(el.dataset.v) return TIP[el.dataset.v];
+  };
+  const tip=document.createElement('div'); tip.className='tip'; tip.setAttribute('role','tooltip'); document.body.appendChild(tip);
+  let cur=null, timer=0;
+  function show(el){
+    const t=tipFor(el); if(!t) return; cur=el;
+    tip.innerHTML=`<b>${esc(t[0])}</b>${esc(t[1])}`;
+    const r=el.getBoundingClientRect(); tip.classList.remove('up'); tip.style.left='0px'; tip.style.top='0px';
+    const w=tip.offsetWidth, h=tip.offsetHeight;
+    let x=Math.min(Math.max(8, r.left+r.width/2-w/2), innerWidth-w-8), y=r.bottom+10;
+    if(y+h>innerHeight-8){ y=r.top-h-10; tip.classList.add('up'); }
+    tip.style.left=x+'px'; tip.style.top=y+'px'; tip.style.setProperty('--ax',(r.left+r.width/2-x)+'px');
+    tip.classList.add('on');
+  }
+  function hide(){ cur=null; clearTimeout(timer); tip.classList.remove('on'); }
+  const SEL='#logo,[data-v],[data-go],[data-qa],#qaFab';
+  const canHover=matchMedia('(hover:hover)').matches;
+  document.addEventListener('mouseover',e=>{ if(!canHover) return; const el=e.target.closest(SEL); if(el===cur) return; if(!el){ hide(); return; } clearTimeout(timer); timer=setTimeout(()=>show(el),250); });
+  document.addEventListener('focusin',e=>{ const el=e.target.closest(SEL); if(el&&e.target.matches(':focus-visible')) show(el); });
+  document.addEventListener('focusout',hide);
+  document.addEventListener('click',hide,true);
+  addEventListener('scroll',hide,true);
+  // Skrin sentuh: tekan lama untuk melihat penerangan
+  let lp=0;
+  document.addEventListener('touchstart',e=>{ const el=e.target.closest(SEL); if(!el) return; lp=setTimeout(()=>{ show(el); setTimeout(hide,2600); },450); },{passive:true});
+  ['touchend','touchmove','touchcancel'].forEach(ev=>document.addEventListener(ev,()=>clearTimeout(lp),{passive:true}));
 })();
 </script>
 </body>
