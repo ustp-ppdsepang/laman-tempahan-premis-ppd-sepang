@@ -24,7 +24,11 @@ var CONFIG = {
   // Tarikh pengecualian: bilik sama pada tarikh sama dibenarkan jika masa tidak bertindan
   TARIKH_PENGECUALIAN: ['2025-03-12'],
   FOLDER_SURAT: 'Surat Permohonan - RuangKita@PPDSepang',
-  SAIZ_MAKS_SURAT_MB: 5
+  SAIZ_MAKS_SURAT_MB: 5,
+  // Kaunter pertanyaan (bot): maklumat hubungan yang dipaparkan. Biarkan '' jika tiada.
+  KONTAK_UNIT: 'Unit Sumber dan Teknologi Pendidikan (USTP), PPD Sepang',
+  KONTAK_TELEFON: '',   // cth. '03-1234 5678'
+  KONTAK_EMEL: ''       // cth. 'ustp.ppdsepang@moe.gov.my'
 };
 
 // Senarai premis rasmi. Bilik dalam data lama yang tiada di sini tetap dipaparkan.
@@ -69,7 +73,8 @@ function getAppData() {
       nama: CONFIG.NAMA_SISTEM,
       hadSalak: CONFIG.HAD_PESERTA_PKG_SALAK,
       semakMasa: CONFIG.SEMAK_MASA,
-      pengecualian: CONFIG.TARIKH_PENGECUALIAN
+      pengecualian: CONFIG.TARIKH_PENGECUALIAN,
+      kontak: { unit: CONFIG.KONTAK_UNIT, telefon: CONFIG.KONTAK_TELEFON, emel: CONFIG.KONTAK_EMEL }
     },
     premis: PREMIS,
     tempahan: readBookings_(),

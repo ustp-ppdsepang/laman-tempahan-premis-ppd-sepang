@@ -47,5 +47,11 @@ Penyeragaman data lama (paparan sahaja, sheet tidak diubah):
 - Fail disimpan dalam folder Drive `Surat Permohonan - RuangKita@PPDSepang` (milik akaun yang deploy), dan pautannya ditulis dalam lajur **SURAT PERMOHONAN** sheet.
 - Laman hanya memaparkan status **✓ Ada** atau butang muat naik; pautan surat tidak dipaparkan kepada umum.
 
+## Kaunter pertanyaan (bot "Tanya RuangKita")
+- Butang **Tanya** di penjuru kanan bawah laman membuka bot.
+- Bot berasaskan peraturan (tiada AI luar, tiada kunci API) dan menggunakan data tempahan yang sama dengan laman.
+- Boleh menjawab: semak kekosongan mengikut tarikh/premis (cth. "Kayangan Budi kosong 5 Januari?", "PKG Salak esok", "12/1"), cara tempah, had PKG Salak, peraturan pertindanan, surat permohonan, senarai premis, log masuk DELIMa, batal/pinda tempahan dan hubungan USTP.
+- Maklumat hubungan dipaparkan dari `CONFIG.KONTAK_UNIT`, `KONTAK_TELEFON` dan `KONTAK_EMEL` dalam `Code.gs`. Isi telefon dan e-mel supaya dipaparkan dalam jawapan bot.
+
 ## Privasi
 Nombor telefon dan e-mel pemohon disimpan dalam sheet sahaja dan **tidak dipaparkan** di laman awam. Laman memaparkan nama pegawai, unit, program, premis, tarikh, masa dan bilangan peserta.
