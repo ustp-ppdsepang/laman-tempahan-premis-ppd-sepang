@@ -214,7 +214,7 @@ footer b{color:var(--or)}
 .qa-fab{position:fixed;right:22px;bottom:22px;z-index:40;border:0;border-radius:99px;background:var(--or);color:#fff;font-weight:800;padding:13px 20px 13px 16px;display:flex;align-items:center;gap:9px;box-shadow:0 10px 26px rgba(242,107,29,.45);cursor:pointer;font-size:15px}
 .qa-fab svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .qa-fab:hover{background:var(--or-d)}
-.qa{position:fixed;right:22px;bottom:22px;z-index:45;width:430px;height:640px;max-height:calc(100vh - 44px);background:#fff;border-radius:20px;box-shadow:0 20px 60px rgba(36,40,43,.28);display:flex;flex-direction:column;overflow:hidden}
+.qa{position:fixed;right:22px;top:84px;z-index:45;width:430px;height:640px;max-height:calc(100vh - 106px);background:#fff;border-radius:20px;box-shadow:0 20px 60px rgba(36,40,43,.28);display:flex;flex-direction:column;overflow:hidden}
 .qa.hide,.qa-fab.hide{display:none}
 .qa-h{background:var(--g9);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px}
 .qa-h .av{width:38px;height:38px;border-radius:12px;background:var(--or);display:grid;place-items:center;font-size:19px;font-weight:800;flex:0 0 38px}
@@ -269,6 +269,7 @@ mark{background:var(--or-l);color:inherit;border-radius:3px;padding:0 1px}
       <button class="tab" data-v="kalendar">Kalendar</button>
       <button class="tab" data-v="dashboard">Dashboard</button>
       <button class="tab" data-v="senarai">Senarai</button>
+      <button class="tab" data-qa>Soalan Lazim</button>
     </nav>
   </div>
 </header>
@@ -284,6 +285,7 @@ mark{background:var(--or-l);color:inherit;border-radius:3px;padding:0 1px}
         <button class="btn btn-or" data-go="tempah">＋ Buat Tempahan</button>
         <button class="btn btn-gh" data-go="kalendar">Semak Kekosongan</button>
         <button class="btn btn-gh" data-go="dashboard">Lihat Dashboard</button>
+        <button class="btn btn-gh" data-qa>❓ Soalan Lazim</button>
       </div>
     </div>
   </section>
@@ -870,6 +872,7 @@ load();
   }
   function close(){ $('#qa').classList.add('hide'); $('#qaFab').classList.remove('hide'); }
   $('#qaFab').onclick=open; $('#qaX').onclick=close;
+  $$('[data-qa]').forEach(b=>b.onclick=open);
   window.bukaSoalanLazim=open;
   document.addEventListener('keydown',e=>{ if(e.key==='Escape' && !$('#qa').classList.contains('hide')) close(); });
 
