@@ -210,39 +210,48 @@ footer b{color:var(--or)}
 }
 .keep3{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 @media(max-width:760px){.keep3 .kpi{padding:12px}.keep3 .kpi .val{font-size:20px}.keep3 .kpi .sub{display:none}}
-/* ===== Bot kaunter pertanyaan ===== */
-.bot-fab{position:fixed;right:22px;bottom:22px;z-index:40;border:0;border-radius:99px;background:var(--or);color:#fff;font-weight:800;padding:13px 20px 13px 16px;display:flex;align-items:center;gap:9px;box-shadow:0 10px 26px rgba(242,107,29,.45);cursor:pointer;font-size:15px}
-.bot-fab svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.bot-fab:hover{background:var(--or-d)}
-.bot{position:fixed;right:22px;bottom:22px;z-index:45;width:390px;height:600px;max-height:calc(100vh - 44px);background:#fff;border-radius:20px;box-shadow:0 20px 60px rgba(36,40,43,.28);display:flex;flex-direction:column;overflow:hidden}
-.bot.hide,.bot-fab.hide{display:none}
-.bot-h{background:var(--g9);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px}
-.bot-h .av{width:38px;height:38px;border-radius:12px;background:var(--or);display:grid;place-items:center;font-size:19px;flex:0 0 38px}
-.bot-h b{display:block;font-size:15.5px}.bot-h small{color:var(--g3);font-size:12px}
-.bot-h button{margin-left:auto;background:rgba(255,255,255,.1);border:0;color:#fff;width:34px;height:34px;border-radius:10px;cursor:pointer;font-size:18px}
-.bot-b{flex:1;overflow:auto;padding:16px 14px;background:var(--g1);display:flex;flex-direction:column;gap:10px}
-.msg{max-width:88%;padding:10px 13px;border-radius:14px;font-size:14px;line-height:1.5;white-space:normal;word-wrap:break-word}
-.msg.b{background:#fff;align-self:flex-start;border-bottom-left-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
-.msg.u{background:var(--or);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
-.msg ul{margin:6px 0 0;padding-left:18px}.msg li{margin:2px 0}
-.msg .rm2{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px dashed var(--g2);font-size:13px}
-.msg .rm2:first-of-type{border-top:0}
-.msg .act{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
-.msg .act button{border:1.5px solid var(--or);background:#fff;color:var(--or-d);border-radius:99px;padding:5px 11px;font-weight:700;font-size:12.5px;cursor:pointer}
-.qr-chips{display:flex;gap:6px;flex-wrap:wrap;padding:10px 12px 0;background:#fff;border-top:1px solid var(--g2)}
-.qr-chips button{border:1.5px solid var(--g2);background:#fff;border-radius:99px;padding:6px 11px;font-size:12.5px;font-weight:700;color:var(--g8);cursor:pointer}
-.qr-chips button:hover{border-color:var(--or);color:var(--or-d)}
-.bot-f{display:flex;gap:8px;padding:10px 12px 12px;background:#fff}
-.bot-f input{flex:1;border:1.5px solid var(--g2);border-radius:12px;padding:10px 12px;outline:0;font-size:14px}
-.bot-f input:focus{border-color:var(--or)}
-.bot-f button{border:0;background:var(--or);color:#fff;border-radius:12px;width:44px;cursor:pointer;font-size:18px}
-.typing{align-self:flex-start;color:var(--g4);font-size:13px;padding:2px 6px}
+/* ===== Soalan Lazim (Q&A) ===== */
+.qa-fab{position:fixed;right:22px;bottom:22px;z-index:40;border:0;border-radius:99px;background:var(--or);color:#fff;font-weight:800;padding:13px 20px 13px 16px;display:flex;align-items:center;gap:9px;box-shadow:0 10px 26px rgba(242,107,29,.45);cursor:pointer;font-size:15px}
+.qa-fab svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.qa-fab:hover{background:var(--or-d)}
+.qa{position:fixed;right:22px;bottom:22px;z-index:45;width:430px;height:640px;max-height:calc(100vh - 44px);background:#fff;border-radius:20px;box-shadow:0 20px 60px rgba(36,40,43,.28);display:flex;flex-direction:column;overflow:hidden}
+.qa.hide,.qa-fab.hide{display:none}
+.qa-h{background:var(--g9);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.qa-h .av{width:38px;height:38px;border-radius:12px;background:var(--or);display:grid;place-items:center;font-size:19px;font-weight:800;flex:0 0 38px}
+.qa-h b{display:block;font-size:15.5px}.qa-h small{color:var(--g3);font-size:12px}
+.qa-h button{margin-left:auto;background:rgba(255,255,255,.1);border:0;color:#fff;width:34px;height:34px;border-radius:10px;cursor:pointer;font-size:18px}
+.qa-s{padding:12px 14px;border-bottom:1px solid var(--g2);background:#fff}
+.qa-s input{width:100%;border:1.5px solid var(--g2);border-radius:12px;padding:10px 12px 10px 38px;outline:0;font-size:14px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%239AA1A6' stroke-width='2.2' stroke-linecap='round' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 12px center}
+.qa-s input:focus{border-color:var(--or)}
+.qa-cats{display:flex;gap:6px;margin-top:10px;overflow-x:auto;scrollbar-width:none}
+.qa-cats button{flex:0 0 auto;border:1.5px solid var(--g2);background:#fff;border-radius:99px;padding:5px 12px;font-size:12.5px;font-weight:700;color:var(--g8);cursor:pointer;white-space:nowrap}
+.qa-cats button.on{background:var(--or);border-color:var(--or);color:#fff}
+.qa-b{flex:1;overflow:auto;padding:12px 14px 16px;background:var(--g1)}
+.qa-cat{font-size:11.5px;font-weight:800;letter-spacing:1.5px;color:var(--or-d);margin:14px 2px 8px;text-transform:uppercase}
+.qa-cat:first-child{margin-top:2px}
+.qa-b details{background:#fff;border-radius:12px;margin-bottom:8px;border:1.5px solid transparent;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.qa-b details[open]{border-color:var(--or-l)}
+.qa-b summary{list-style:none;cursor:pointer;padding:12px 40px 12px 14px;font-weight:700;font-size:14px;position:relative;line-height:1.4}
+.qa-b summary::-webkit-details-marker{display:none}
+.qa-b summary:after{content:"+";position:absolute;right:14px;top:9px;width:22px;height:22px;border-radius:50%;background:var(--or-l);color:var(--or-d);display:grid;place-items:center;font-weight:800;font-size:16px}
+.qa-b details[open] summary:after{content:"–"}
+.qa-b summary .q{color:var(--or);margin-right:4px}
+.qa-a{padding:0 14px 14px;font-size:13.8px;line-height:1.55;color:var(--g8)}
+.qa-a ul,.qa-a ol{margin:6px 0;padding-left:20px}.qa-a li{margin:2px 0}
+.qa-a .act{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap}
+.qa-a .act button{border:1.5px solid var(--or);background:#fff;color:var(--or-d);border-radius:99px;padding:5px 12px;font-weight:700;font-size:12.5px;cursor:pointer}
+.qa-chk{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.qa-chk .in{padding:8px 10px;font-size:13.5px}
+.qa-chk button{grid-column:1/-1;justify-content:center}
+.qa-res{margin-top:10px}
+.qa-res .rm2{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px dashed var(--g2);font-size:13px}
+.qa-res .rm2:first-of-type{border-top:0}
+.qa-empty{text-align:center;color:var(--g6);padding:26px 10px;font-size:14px}
+mark{background:var(--or-l);color:inherit;border-radius:3px;padding:0 1px}
 @media(max-width:760px){
-  .bot-fab{right:14px;bottom:calc(80px + env(safe-area-inset-bottom));padding:12px 16px 12px 13px;font-size:14px}
-  .bot{left:0;right:0;top:0;bottom:0;width:auto;height:auto;max-height:none;border-radius:0;z-index:60}
-  .bot-f input{font-size:16px}
-  .qr-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
-  .qr-chips button{white-space:nowrap;flex:0 0 auto}
+  .qa-fab{right:14px;bottom:calc(80px + env(safe-area-inset-bottom));padding:12px 16px 12px 13px;font-size:14px}
+  .qa{left:0;right:0;top:0;bottom:0;width:auto;height:auto;max-height:none;border-radius:0;z-index:60}
+  .qa-s input,.qa-chk .in{font-size:16px}
 }
 @media(max-width:360px){.day .cnt,.day .sk{font-size:9.5px;padding:0 3px}.bnav button{font-size:10px}}
 </style>
@@ -803,149 +812,87 @@ function csv(){
 
 load();
 </script>
-<!-- ===================== BOT KAUNTER PERTANYAAN ===================== -->
-<button class="bot-fab" id="botFab" aria-label="Buka kaunter pertanyaan"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>Tanya</button>
-<section class="bot hide" id="bot" role="dialog" aria-label="Kaunter pertanyaan RuangKita">
-  <div class="bot-h"><div class="av">🤖</div><div><b>Tanya RuangKita</b><small>Kaunter pertanyaan tempahan premis</small></div><button id="botX" aria-label="Tutup">✕</button></div>
-  <div class="bot-b" id="botB" aria-live="polite"></div>
-  <div class="qr-chips" id="botQ"></div>
-  <form class="bot-f" id="botF" autocomplete="off"><input id="botI" placeholder="Cth: Kayangan Budi kosong 5 Januari?" aria-label="Taip soalan"><button aria-label="Hantar">➤</button></form>
+<!-- ===================== SOALAN LAZIM (Q&A) ===================== -->
+<button class="qa-fab" id="qaFab" aria-label="Buka soalan lazim"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.2-2.5 3.9M12 17h.01"/></svg>Soalan Lazim</button>
+<section class="qa hide" id="qa" role="dialog" aria-label="Soalan lazim RuangKita">
+  <div class="qa-h"><div class="av">?</div><div><b>Soalan Lazim (Q&amp;A)</b><small>RuangKita@PPDSepang · Tempahan premis</small></div><button id="qaX" aria-label="Tutup">✕</button></div>
+  <div class="qa-s"><input id="qaCari" type="search" placeholder="Cari soalan, cth. surat, PKG Salak, batal…" aria-label="Cari soalan"><div class="qa-cats" id="qaCats"></div></div>
+  <div class="qa-b" id="qaB"></div>
 </section>
 
 <script>
-/* ===================== BOT KAUNTER PERTANYAAN =====================
-   Berasaskan peraturan (tiada AI luar). Menjawab soalan lazim dan
-   menyemak kekosongan bilik daripada data tempahan yang sama dengan laman. */
+/* ===================== SOALAN LAZIM (Q&A) =====================
+   Senarai soalan & jawapan mengikut kategori, dengan carian.
+   Item "Semak kekosongan" menggunakan data tempahan yang sama dengan laman. */
 (function(){
-  const B=$('#botB'), I=$('#botI');
-  const QUICK=['Semak kekosongan','Cara tempah','Had PKG Salak','Muat naik surat','Senarai premis','Batal / pinda tempahan','Hubungi USTP'];
-  const ALIAS=[
-    [/gemilang|gp\b/,'BILIK SEMINAR GEMILANG PURI'],
-    [/kayangan|kb\b/,'BILIK MESYUARAT KAYANGAN BUDI'],
-    [/purnama/,'BILIK MESYUARAT PURNAMA SARI'],
-    [/masdor/,'BILIK PERBINCANGAN MASDOR'],
-    [/pelek/,'PKG SG PELEK'],
-    [/salak/,'PKG SALAK']
+  const kontak=()=>{ const k=(S.kontak||{}); let h=`<b>${esc(k.unit||'Unit Sumber dan Teknologi Pendidikan (USTP), PPD Sepang')}</b>`; if(k.telefon) h+=`<br>📞 ${esc(k.telefon)}`; if(k.emel) h+=`<br>✉️ ${esc(k.emel)}`; return h; };
+  const goBtn=(v,t)=>`<button data-go="${v}">${t}</button>`;
+  const QA=[
+    {c:'Tempahan', q:'Bagaimana cara membuat tempahan?', a:()=>`<ol><li>Semak kekosongan di menu <b>Kalendar</b>.</li><li>Buka menu <b>Tempah</b> dan isi maklumat pemohon.</li><li>Pilih tarikh, masa, premis dan bilik. Status semakan dipaparkan serta-merta.</li><li>Klik <b>Hantar Tempahan</b>.</li></ol>Tempahan terus direkodkan; tiada borang lain perlu diisi.<div class="act">${goBtn('tempah','Buka borang tempahan')}</div>`},
+    {c:'Tempahan', q:'Bagaimana menyemak kekosongan bilik?', id:'semak', a:()=>`Pilih tarikh dan premis, kemudian klik <b>Semak</b>. Anda juga boleh melihat kalendar penuh di menu <b>Kalendar</b>.
+      <div class="qa-chk"><input class="in" type="date" id="qaTarikh" value="${TODAY}" aria-label="Tarikh"><select class="in" id="qaPremis" aria-label="Premis"><option value="">Semua premis</option>${Object.keys(S.premis).map(p=>`<option value="${esc(p)}">${esc(titleCase(p))}</option>`).join('')}</select><button class="btn btn-or" type="button" id="qaSemak">Semak</button></div><div class="qa-res" id="qaRes"></div>`},
+    {c:'Tempahan', q:'Bolehkah bilik yang sama ditempah oleh dua program pada tarikh yang sama?', a:()=>`<b>Tidak.</b> Satu bilik hanya boleh ditempah oleh <b>satu program bagi setiap tarikh</b>, walaupun masanya berbeza (contohnya pagi dan petang). Sistem akan menolak tempahan yang bertindan.`},
+    {c:'Tempahan', q:'Bolehkah saya menempah lebih daripada satu hari?', a:()=>`<b>Boleh.</b> Isi <b>tarikh mula</b> dan <b>tarikh tamat</b> dalam borang. Sistem menyemak kekosongan bilik (dan had PKG Salak) bagi <b>setiap hari</b> dalam tempoh tersebut.`},
+    {c:'Tempahan', q:'Bagaimana saya tahu tempahan saya berjaya?', a:()=>`Tetingkap <b>"Tempahan berjaya!"</b> dipaparkan sejurus selepas tempahan dihantar. Tempahan anda juga tersenarai di menu <b>Senarai</b> dan <b>Kalendar</b>.<div class="act">${goBtn('senarai','Buka Senarai')}</div>`},
+    {c:'Tempahan', q:'Bagaimana membatalkan atau meminda tempahan?', a:()=>`Pembatalan atau pindaan <b>tidak boleh dibuat sendiri</b> dalam laman ini. Sila hubungi:<br>${kontak()}<br><br>Nyatakan <b>nama program</b> dan <b>tarikh</b> tempahan.`},
+    {c:'Premis', q:'Apakah premis yang boleh ditempah?', a:()=>`<ul>${Object.keys(S.premis).map(p=>`<li><b>${esc(titleCase(p))}</b>${S.premis[p].length?`<br><span class="muted">${S.premis[p].map(r=>esc(titleCase(r))).join(', ')}</span>`:''}</li>`).join('')}</ul>`},
+    {c:'Premis', q:'Mengapakah jumlah peserta di PKG Salak dihadkan kepada 35 orang?', a:()=>`Jumlah <b>semua peserta</b> di PKG Salak (semua bilik dan ruang) <b>tidak boleh melebihi ${S.hadSalak} orang sehari</b> kerana had tempat letak kereta di SK Salak. Sistem menolak tempahan jika had ini dilepasi dan memaparkan baki tempat.`},
+    {c:'Premis', q:'Bilik apakah yang ada di PKG Sg Pelek?', a:()=>`PKG Sg Pelek hanya mempunyai <b>Bilik Seminar (50 orang)</b>. Bilik ini dipilih secara automatik apabila anda memilih PKG Sg Pelek dalam borang.`},
+    {c:'Surat', q:'Adakah surat permohonan wajib?', a:()=>`<b>Tidak.</b> Surat permohonan adalah <b>pilihan</b>. Ia boleh dilampirkan semasa tempahan atau dimuat naik kemudian. Format PDF/JPG, maksimum 5MB.`},
+    {c:'Surat', q:'Bagaimana memuat naik surat selepas tempahan dibuat?', a:()=>`<ol><li>Buka menu <b>Senarai</b> dan cari tempahan anda.</li><li>Klik butang <b>📄 Muat naik</b> pada lajur Surat.</li><li>Masukkan <b>e-mel rasmi yang sama</b> seperti semasa tempahan, pilih fail, dan klik <b>Muat naik</b>.</li></ol>Status akan bertukar kepada <b>✓ Ada</b>.<div class="act">${goBtn('senarai','Buka Senarai')}</div>`},
+    {c:'Surat', q:'Mengapakah keluar mesej "E-mel tidak sepadan" semasa muat naik surat?', a:()=>`E-mel yang dimasukkan mesti <b>sama dengan e-mel rasmi</b> yang diisi semasa tempahan dibuat. Semak ejaan e-mel. Jika masih gagal, hubungi:<br>${kontak()}`},
+    {c:'Akses', q:'Siapakah yang boleh menggunakan laman ini?', a:()=>`Pegawai dan warga pendidikan yang mempunyai <b>akaun DELIMa (@moe-dl.edu.my)</b>. Log masuk dengan akaun tersebut untuk membuka laman dan membuat tempahan.`},
+    {c:'Akses', q:'Laman tidak dapat dibuka ("Sorry, unable to open the file"). Apa perlu dibuat?', a:()=>`Masalah ini biasanya berlaku apabila beberapa akaun Google aktif dalam pelayar.<ol><li>Buka pautan dalam <b>tetingkap Incognito</b> (Ctrl + Shift + N).</li><li>Log masuk dengan <b>akaun DELIMa sahaja</b>.</li></ol>`},
+    {c:'Akses', q:'Bolehkah laman ini digunakan di telefon atau tablet?', a:()=>`<b>Boleh.</b> Laman menyesuaikan paparan untuk komputer, tablet dan telefon. Di telefon, gunakan menu di bahagian bawah skrin.`},
+    {c:'Hubungi', q:'Siapakah yang perlu dihubungi untuk pertanyaan lanjut?', a:()=>kontak()}
   ];
-  const MON={jan:1,januari:1,feb:2,februari:2,mac:3,mar:3,apr:4,april:4,mei:5,may:5,jun:6,jul:7,julai:7,ogo:8,ogos:8,aug:8,sep:9,sept:9,september:9,okt:10,oktober:10,oct:10,nov:11,november:11,dis:12,disember:12,dec:12};
-  let started=false, ctx={tempat:'',tarikh:''};
+  const CATS=['Semua',...new Set(QA.map(x=>x.c))];
+  let cat='Semua', built=false;
 
-  function add(html, who){ const d=document.createElement('div'); d.className='msg '+(who||'b'); d.innerHTML=html; B.appendChild(d); B.scrollTop = (who==='u') ? B.scrollHeight : Math.max(0, d.offsetTop - B.offsetTop - 8); return d; }
-  function chips(list){ $('#botQ').innerHTML=(list||QUICK).map(q=>`<button type="button">${esc(q)}</button>`).join(''); $$('#botQ button').forEach(b=>b.onclick=()=>ask(b.textContent)); }
-  function kontak(){
-    const k=(S.kontak||{}); let h=`<b>${esc(k.unit||'Unit Sumber dan Teknologi Pendidikan (USTP), PPD Sepang')}</b>`;
-    if(k.telefon) h+=`<br>📞 ${esc(k.telefon)}`; if(k.emel) h+=`<br>✉️ ${esc(k.emel)}`; return h;
+  function hi(html, q){ if(!q) return html; const re=new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'); return html.replace(/(<[^>]+>)|([^<]+)/g,(m,tag,txt)=>tag?tag:txt.replace(re,'<mark>$1</mark>')); }
+  function render(){
+    const q=$('#qaCari').value.trim().toLowerCase();
+    const items=QA.map((x,i)=>Object.assign({i},x)).filter(x=>(cat==='Semua'||x.c===cat)&&(!q||(x.q+' '+x.a().replace(/<[^>]+>/g,' ')).toLowerCase().includes(q)));
+    let h='', last='';
+    items.forEach(x=>{ if(x.c!==last){ h+=`<div class="qa-cat">${esc(x.c)}</div>`; last=x.c; }
+      h+=`<details data-i="${x.i}"><summary><span class="q">S:</span>${hi(esc(x.q),q)}</summary><div class="qa-a">${x.id==='semak'?x.a():hi(x.a(),q)}</div></details>`; });
+    $('#qaB').innerHTML = h || `<div class="qa-empty">Tiada soalan ditemui untuk "<b>${esc(q)}</b>".<br><br>Sila hubungi:<br>${kontak()}</div>`;
+    if(q && items.length===1) $('#qaB details').open=true;
   }
   function open(){
-    $('#bot').classList.remove('hide'); $('#botFab').classList.add('hide');
-    if(!started){ started=true;
-      add('Assalamualaikum dan salam sejahtera! 👋<br>Saya <b>Tanya RuangKita</b>. Saya boleh bantu:<ul><li>semak <b>kekosongan bilik</b> pada sesuatu tarikh</li><li>terangkan <b>cara tempah</b> dan peraturan</li><li>maklumat <b>surat permohonan</b> dan hubungan USTP</li></ul>Pilih topik di bawah atau taip soalan anda.');
-      chips(); }
-    setTimeout(()=>I.focus(),50);
+    if(!S.data){ toast('Data sedang dimuatkan. Sila cuba sebentar lagi.'); return; }
+    if(!built){ built=true;
+      $('#qaCats').innerHTML=CATS.map(c=>`<button type="button" class="${c===cat?'on':''}">${esc(c)}</button>`).join('');
+      $$('#qaCats button').forEach(b=>b.onclick=()=>{ cat=b.textContent; $$('#qaCats button').forEach(x=>x.classList.toggle('on',x===b)); render(); });
+      $('#qaCari').addEventListener('input', render); }
+    render();
+    $('#qa').classList.remove('hide'); $('#qaFab').classList.add('hide');
   }
-  $('#botFab').onclick=open;
-  $('#botX').onclick=()=>{ $('#bot').classList.add('hide'); $('#botFab').classList.remove('hide'); };
-  $('#botF').onsubmit=e=>{ e.preventDefault(); const t=I.value.trim(); if(!t) return; I.value=''; ask(t); };
-  window.bukaBot=open;
+  function close(){ $('#qa').classList.add('hide'); $('#qaFab').classList.remove('hide'); }
+  $('#qaFab').onclick=open; $('#qaX').onclick=close;
+  window.bukaSoalanLazim=open;
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape' && !$('#qa').classList.contains('hide')) close(); });
 
-  /* ---------- pengecaman tarikh & premis ---------- */
-  function findTempat(t){ for(const [re,p] of ALIAS) if(re.test(t)) return p; return ''; }
-  function findDate(t){
-    if(/hari ini|harini|today/.test(t)) return TODAY;
-    if(/lusa/.test(t)) return addDays(TODAY,2);
-    if(/esok|besok|tomorrow/.test(t)) return addDays(TODAY,1);
-    let m=t.match(/\b(\d{4})-(\d{1,2})-(\d{1,2})\b/); if(m) return m[1]+'-'+pad(m[2])+'-'+pad(m[3]);
-    let d,mo,y;
-    m=t.match(/\b(\d{1,2})[\/.\-](\d{1,2})(?:[\/.\-](\d{2,4}))?\b/);
-    if(m){ d=+m[1]; mo=+m[2]; y=m[3]?+m[3]:0; }
-    else { m=t.match(/\b(\d{1,2})\s*([a-z]+)\.?(?:\s*(\d{4}))?/); if(m && MON[m[2]]){ d=+m[1]; mo=MON[m[2]]; y=m[3]?+m[3]:0; } }
-    if(!d||!mo||mo>12||d>31) return '';
-    if(y && y<100) y+=2000;
-    if(!y){ y=+TODAY.slice(0,4); if(`${y}-${pad(mo)}-${pad(d)}`<TODAY) y++; }
-    const s=`${y}-${pad(mo)}-${pad(d)}`; const chk=new Date(s+'T00:00:00'); return (chk.getDate()===d)?s:'';
-  }
-  /* ---------- status bilik ---------- */
-  function units(only){ const o=[]; Object.keys(S.premis).forEach(p=>{ if(only&&p!==only) return; (S.premis[p].length?S.premis[p]:[null]).forEach(r=>o.push({p,r,key:r?p+' › '+r:p,label:titleCase(r?p+' › '+r:p)})); }); return o; }
-  function statusOn(day, only){
+  /* ---------- semak kekosongan (dalam Q&A) ---------- */
+  function check(){
+    const day=$('#qaTarikh').value, only=$('#qaPremis').value; if(!day) return;
     const list=S.data.filter(x=>x.mula<=day&&x.tamat>=day);
-    return units(only).map(u=>{ const bk=list.filter(x=>roomKeys(x.tempat,x.bilik).includes(u.key)); return Object.assign({bk},u); });
+    const units=[]; Object.keys(S.premis).forEach(p=>{ if(only&&p!==only) return; (S.premis[p].length?S.premis[p]:[null]).forEach(r=>units.push({key:r?p+' › '+r:p,label:titleCase(r?p+' › '+r:p)})); });
+    const rows=units.map(u=>{ const bk=list.filter(x=>roomKeys(x.tempat,x.bilik).includes(u.key)); return {u,bk}; });
+    const free=rows.filter(r=>!r.bk.length).length, s=salakLoad(day);
+    let h=`<b>${fmtD(day)}</b>${day<TODAY?' <span class="muted">(telah berlalu)</span>':''}`;
+    h+=rows.map(r=>`<div class="rm2"><span>${esc(r.u.label)}${r.bk.length?`<br><span class="muted" style="font-size:12px">${r.bk.map(b=>esc(b.program)).join('<br>')}</span>`:''}</span>${r.bk.length?'<span class="tag x">DITEMPAH</span>':'<span class="tag ok">KOSONG</span>'}</div>`).join('');
+    if(!only||only==='PKG SALAK') h+=`<div style="margin-top:6px;font-size:13px">🚗 PKG Salak: <b>${s}/${S.hadSalak}</b> peserta · baki <b>${Math.max(0,S.hadSalak-s)}</b> orang</div>`;
+    h+=`<div style="margin-top:4px;font-size:13px">✅ ${free} daripada ${rows.length} bilik/ruang kosong.</div><div class="act">${day>=TODAY&&free?`<button data-book="${day}">Tempah tarikh ini</button>`:''}<button data-cal="${day}">Lihat di Kalendar</button></div>`;
+    $('#qaRes').innerHTML=h;
   }
-  function salakLine(day){ const s=salakLoad(day); return `🚗 PKG Salak: <b>${s}/${S.hadSalak}</b> peserta · baki <b>${Math.max(0,S.hadSalak-s)}</b> orang`; }
-  function availability(day, only){
-    const st=statusOn(day, only), free=st.filter(u=>!u.bk.length);
-    let h=`<b>${fmtD(day)}</b>${only?' · '+esc(titleCase(only)):''}<br>`;
-    if(day<TODAY) h+='<span class="muted">(tarikh telah berlalu)</span><br>';
-    h+=st.map(u=>`<div class="rm2"><span>${esc(u.label)}${only&&u.bk.length?`<br><span class="muted" style="font-size:12px">${u.bk.map(b=>esc(b.program)+' ('+b.masaMula+'–'+b.masaTamat+')').join('<br>')}</span>`:''}</span>${u.bk.length?`<span class="tag x" title="${esc(u.bk.map(b=>b.program).join('; '))}">DITEMPAH</span>`:'<span class="tag ok">KOSONG</span>'}</div>`).join('');
-    if(!only||only==='PKG SALAK') h+=`<div style="margin-top:6px">${salakLine(day)}</div>`;
-    if(!only) h+=`<div style="margin-top:6px">✅ ${free.length} daripada ${st.length} bilik/ruang kosong.</div>`;
-    const acts=[]; if(day>=TODAY && free.length) acts.push(`<button data-book="${day}">Tempah tarikh ini</button>`);
-    acts.push(`<button data-cal="${day}">Lihat di Kalendar</button>`);
-    h+=`<div class="act">${acts.join('')}</div>`;
-    return h;
-  }
-  function nextFree(only){
-    const out=[]; for(let i=0;i<21&&out.length<7;i++){ const d=addDays(TODAY,i); const dt=new Date(d+'T00:00:00'); if(dt.getDay()===0||dt.getDay()===6) continue;
-      const st=statusOn(d,only); const f=st.filter(u=>!u.bk.length); if(f.length) out.push({d,f:f.length,n:st.length}); }
-    return out;
-  }
-  B.addEventListener('click',e=>{
+  $('#qaB').addEventListener('click',e=>{
     const b=e.target.closest('button'); if(!b) return;
-    if(b.dataset.book){ $('#tarikhMula').value=b.dataset.book; $('#tarikhTamat').value=b.dataset.book; $('#botX').click(); go('tempah'); liveCheck(); }
-    if(b.dataset.cal){ const d=new Date(b.dataset.cal+'T00:00:00'); S.calY=d.getFullYear(); S.calM=d.getMonth(); S.selDay=b.dataset.cal; $('#botX').click(); go('kalendar'); }
-    if(b.dataset.go){ $('#botX').click(); go(b.dataset.go); }
-    if(b.dataset.ask){ ask(b.dataset.ask); }
+    if(b.id==='qaSemak') return check();
+    if(b.dataset.go){ close(); go(b.dataset.go); }
+    if(b.dataset.book){ $('#tarikhMula').value=b.dataset.book; $('#tarikhTamat').value=b.dataset.book; close(); go('tempah'); liveCheck(); }
+    if(b.dataset.cal){ const d=new Date(b.dataset.cal+'T00:00:00'); S.calY=d.getFullYear(); S.calM=d.getMonth(); S.selDay=b.dataset.cal; close(); go('kalendar'); }
   });
-
-  /* ---------- jawapan ---------- */
-  const goBtn=(v,t)=>`<button data-go="${v}">${t}</button>`;
-  const A={
-    cara:()=>`<b>Cara membuat tempahan:</b><ul><li>Semak kekosongan di menu <b>Kalendar</b></li><li>Buka menu <b>Tempah</b> dan isi maklumat pemohon</li><li>Pilih tarikh, masa, premis dan bilik. Status semakan dipaparkan serta-merta.</li><li>Klik <b>Hantar Tempahan</b></li></ul>Tempahan terus direkodkan; tiada borang lain perlu diisi.<div class="act">${goBtn('tempah','Buka borang')}</div>`,
-    salak:()=>`<b>Had PKG Salak:</b> jumlah semua peserta di PKG Salak <b>tidak melebihi ${S.hadSalak} orang sehari</b> kerana had tempat letak kereta di SK Salak.<br>Sistem menolak tempahan jika had ini dilepasi.<br><br>${salakLine(TODAY)} (hari ini)<div class="act"><button data-ask="PKG Salak esok">Semak esok</button></div>`,
-    tindan:()=>`<b>Peraturan pertindanan:</b> satu bilik hanya boleh ditempah oleh <b>satu program bagi setiap tarikh</b>, walaupun masanya berbeza.<br>Jika bilik sudah ditempah, sila pilih bilik lain atau tarikh lain.`,
-    surat:()=>`<b>Surat permohonan adalah pilihan.</b><ul><li>Boleh dilampirkan semasa tempahan, atau</li><li>dimuat naik <b>kemudian</b>: menu <b>Senarai</b> → butang <b>📄 Muat naik</b></li></ul>Masukkan <b>e-mel rasmi yang sama</b> seperti semasa tempahan dibuat. Format PDF/JPG, maksimum 5MB.<div class="act">${goBtn('senarai','Buka Senarai')}</div>`,
-    premis:()=>`<b>Premis yang boleh ditempah:</b><ul>${Object.keys(S.premis).map(p=>`<li>${esc(titleCase(p))}${S.premis[p].length?`<br><span class="muted">${S.premis[p].map(r=>esc(titleCase(r))).join(', ')}</span>`:''}</li>`).join('')}</ul>`,
-    batal:()=>`Pembatalan atau pindaan tempahan <b>tidak boleh dibuat sendiri</b> dalam laman ini. Sila hubungi:<br>${kontak()}<br><br>Nyatakan <b>nama program</b> dan <b>tarikh</b> tempahan.`,
-    hubungi:()=>`Untuk pertanyaan lanjut, sila hubungi:<br>${kontak()}`,
-    login:()=>`Laman ini dibuka dengan <b>akaun DELIMa (@moe-dl.edu.my)</b>.<br>Jika keluar mesej <i>"Sorry, unable to open the file"</i>, buka pautan dalam <b>tetingkap Incognito</b> dan log masuk dengan akaun DELIMa sahaja.`,
-    semak:()=>`Sila nyatakan <b>tarikh</b> (dan premis jika ada).<br>Contoh: <i>"Kayangan Budi 5 Januari"</i>, <i>"kosong esok"</i>, <i>"PKG Salak 12/1"</i>.<div class="act"><button data-ask="Kosong hari ini">Hari ini</button><button data-ask="Kosong esok">Esok</button></div>`,
-    masa:()=>`Masa tempahan dipilih sendiri dalam borang (contoh 8:00 pagi hingga 5:00 petang). Bilik dikira <b>ditempah sepanjang tarikh tersebut</b>.`,
-    terima:()=>`Sama-sama! 😊 Ada apa-apa lagi yang boleh saya bantu?`
-  };
-  const INTENTS=[
-    [/terima kasih|tq\b|thanks|tqvm/, 'terima'],
-    [/batal|cancel|pinda|ubah tempahan|tukar tarikh|padam/, 'batal'],
-    [/surat|lampir|muat ?naik|upload/, 'surat'],
-    [/hubungi|telefon|contact|admin|pegawai bertugas|nombor/, 'hubungi'],
-    [/log ?masuk|login|delima|tak boleh buka|unable to open|akses/, 'login'],
-    [/parkir|parking|letak kereta|had.*salak|salak.*had|35/, 'salak'],
-    [/tindan|bertindih|bertindan|double|serentak/, 'tindan'],
-    [/cara|macam ?mana|bagaimana|langkah|how/, 'cara'],
-    [/senarai premis|premis apa|bilik apa|senarai bilik|ada bilik apa/, 'premis'],
-    [/masa|jam|pukul|waktu/, 'masa'],
-    [/kosong|kekosongan|available|ada tak|free|semak/, 'semak']
-  ];
-  function ask(text){
-    add(esc(text),'u');
-    const t=text.toLowerCase().normalize('NFKD');
-    const typing=add('<span class="typing">Tanya RuangKita sedang menaip…</span>'); typing.className='typing';
-    setTimeout(()=>{ typing.remove(); answer(t); }, 350);
-  }
-  function answer(t){
-    if(!S.data){ add('Data tempahan sedang dimuatkan. Sila cuba sebentar lagi.'); return; }
-    const tempat=findTempat(t), day=findDate(t);
-    const wantsAvail = day || (tempat && /kosong|ada|free|semak|available|bila|minggu|tarikh|\?/.test(t));
-    if(t.trim()==='semak kekosongan'){ add(A.semak()); return; }
-    if(t.trim()==='had pkg salak'){ add(A.salak()); return; }
-    if(day && (tempat || /kosong|ada|semak|bilik|tempah|free|status|\?|salak|pelek/.test(t) || t.trim().length<=20)){
-      ctx={tempat,tarikh:day}; add(availability(day, tempat)); return; }
-    if(tempat && wantsAvail){
-      const nf=nextFree(tempat);
-      add(`<b>${esc(titleCase(tempat))}</b> · hari bekerja yang masih ada kekosongan:<br>`+(nf.length?nf.map(x=>`<div class="rm2"><span>${fmtD(x.d)}</span><span class="tag ok">${S.premis[tempat].length>1?x.f+'/'+x.n+' kosong':'KOSONG'}</span></div>`).join(''):'Tiada kekosongan dalam 3 minggu akan datang.')+`<div class="act"><button data-cal="${TODAY}">Buka Kalendar</button></div>`);
-      return; }
-    for(const [re,k] of INTENTS){ if(re.test(t)){ add(A[k]()); return; } }
-    if(tempat){ add(availability(TODAY, tempat)+'<br><span class="muted">Taip tarikh untuk semak hari lain, cth. "'+esc(titleCase(tempat))+' 5 Januari".</span>'); return; }
-    add(`Maaf, saya belum faham soalan itu. 🙏<br>Cuba pilih topik di bawah, atau tanya seperti <i>"Purnama Sari kosong esok?"</i>.<br><br>Untuk bantuan lanjut:<br>${kontak()}`);
-  }
 })();
 </script>
 </body>
