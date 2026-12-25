@@ -47,12 +47,25 @@ Penyeragaman data lama (paparan sahaja, sheet tidak diubah):
 - Fail disimpan dalam folder Drive `Surat Permohonan - RuangKita@PPDSepang` (milik akaun yang deploy), dan pautannya ditulis dalam lajur **SURAT PERMOHONAN** sheet.
 - Laman hanya memaparkan status **✓ Ada** atau butang muat naik; pautan surat tidak dipaparkan kepada umum.
 
-## Soalan Lazim (Q&A)
-- Butang **Soalan Lazim** di penjuru kanan bawah laman membuka panel soalan dan jawapan.
-- 16 soalan dalam 5 kategori: Tempahan, Premis, Surat, Akses dan Hubungi. Klik soalan untuk melihat jawapan.
-- Kotak carian menapis soalan dan jawapan mengikut kata kunci (cth. "surat", "salak", "batal").
-- Soalan "Bagaimana menyemak kekosongan bilik?" mempunyai alat semak: pilih tarikh dan premis, kemudian klik **Semak**.
-- Untuk menambah atau meminda soalan, sunting senarai `QA` dalam bahagian *SOALAN LAZIM (Q&A)* di `Index.html`.
+## Log masuk (Pemohon & Admin)
+- Laman dibuka dengan paparan **Log Masuk**. Pengguna diminta log masuk dengan **e-mel DELIMa (@moe-dl.edu.my)**, kemudian memilih peranan **Pemohon** atau **Admin**.
+- Akaun Google pengguna dikesan secara automatik (`Session.getActiveUser()`). Akaun bukan DELIMa tidak dibenarkan masuk sebagai pemohon.
+- **Admin**: senaraikan e-mel DELIMa admin dalam `CONFIG.ADMIN_EMEL` (huruf kecil), contohnya:
+  ```js
+  ADMIN_EMEL: [
+    'nama.pegawai@moe-dl.edu.my',
+  ]
+  ```
+  Akses admin disemak di pelayan. Butang Admin dimatikan untuk e-mel yang tiada dalam senarai.
+- Panel Admin memaparkan semua tempahan beserta e-mel, telefon, pautan surat dan catatan; boleh ditapis, dimuat turun (CSV) dan **dibatalkan** dengan sebab.
+- Pembatalan direkodkan dalam lajur **T (STATUS)** sheet: `BATAL | sebab | e-mel admin | tarikh masa`. Tempahan yang dibatalkan tidak lagi menghalang tempahan baharu. Untuk memulihkan, kosongkan sel STATUS tersebut.
+- Peranan disimpan untuk sesi pelayar semasa. Menu akaun (penjuru kanan atas) mempunyai **Tukar peranan** dan **Log keluar**.
+
+## Rbot (chatbot soalan lazim)
+- Butang **Tanya Rbot** di penjuru kanan bawah laman membuka chatbot.
+- Rbot berasaskan peraturan (tiada AI luar, tiada kunci API) dan menggunakan data tempahan yang sama dengan laman.
+- Boleh menjawab: semak kekosongan mengikut tarikh/premis (cth. "Kayangan Budi kosong 5 Januari?", "PKG Salak esok", "12/1"), cara tempah, had PKG Salak, pertindanan, tempahan beberapa hari, surat permohonan, e-mel tidak sepadan, senarai premis, PKG Sg Pelek, log masuk DELIMa, batal/pinda dan hubungan USTP.
+- Untuk menambah atau meminda jawapan, sunting `ANS` dan `INTENTS` dalam bahagian *RBOT* di `Index.html`.
 - Maklumat hubungan dipaparkan dari `CONFIG.KONTAK_UNIT`, `KONTAK_TELEFON` dan `KONTAK_EMEL` dalam `Code.gs`.
 
 ## Privasi

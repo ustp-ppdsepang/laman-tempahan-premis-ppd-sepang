@@ -210,48 +210,118 @@ footer b{color:var(--or)}
 }
 .keep3{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 @media(max-width:760px){.keep3 .kpi{padding:12px}.keep3 .kpi .val{font-size:20px}.keep3 .kpi .sub{display:none}}
-/* ===== Soalan Lazim (Q&A) ===== */
-.qa-fab{position:fixed;right:22px;bottom:22px;z-index:40;border:0;border-radius:99px;background:var(--or);color:#fff;font-weight:800;padding:13px 20px 13px 16px;display:flex;align-items:center;gap:9px;box-shadow:0 10px 26px rgba(242,107,29,.45);cursor:pointer;font-size:15px}
-.qa-fab svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.qa-fab:hover{background:var(--or-d)}
-.qa{position:fixed;right:22px;top:84px;z-index:45;width:430px;height:640px;max-height:calc(100vh - 106px);background:#fff;border-radius:20px;box-shadow:0 20px 60px rgba(36,40,43,.28);display:flex;flex-direction:column;overflow:hidden}
-.qa.hide,.qa-fab.hide{display:none}
-.qa-h{background:var(--g9);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px}
-.qa-h .av{width:38px;height:38px;border-radius:12px;background:var(--or);display:grid;place-items:center;font-size:19px;font-weight:800;flex:0 0 38px}
-.qa-h b{display:block;font-size:15.5px}.qa-h small{color:var(--g3);font-size:12px}
-.qa-h button{margin-left:auto;background:rgba(255,255,255,.1);border:0;color:#fff;width:34px;height:34px;border-radius:10px;cursor:pointer;font-size:18px}
-.qa-s{padding:12px 14px;border-bottom:1px solid var(--g2);background:#fff}
-.qa-s input{width:100%;border:1.5px solid var(--g2);border-radius:12px;padding:10px 12px 10px 38px;outline:0;font-size:14px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%239AA1A6' stroke-width='2.2' stroke-linecap='round' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 12px center}
-.qa-s input:focus{border-color:var(--or)}
-.qa-cats{display:flex;gap:6px;margin-top:10px;overflow-x:auto;scrollbar-width:none}
-.qa-cats button{flex:0 0 auto;border:1.5px solid var(--g2);background:#fff;border-radius:99px;padding:5px 12px;font-size:12.5px;font-weight:700;color:var(--g8);cursor:pointer;white-space:nowrap}
-.qa-cats button.on{background:var(--or);border-color:var(--or);color:#fff}
-.qa-b{flex:1;overflow:auto;padding:12px 14px 16px;background:var(--g1)}
-.qa-cat{font-size:11.5px;font-weight:800;letter-spacing:1.5px;color:var(--or-d);margin:14px 2px 8px;text-transform:uppercase}
-.qa-cat:first-child{margin-top:2px}
-.qa-b details{background:#fff;border-radius:12px;margin-bottom:8px;border:1.5px solid transparent;box-shadow:0 1px 2px rgba(0,0,0,.05)}
-.qa-b details[open]{border-color:var(--or-l)}
-.qa-b summary{list-style:none;cursor:pointer;padding:12px 40px 12px 14px;font-weight:700;font-size:14px;position:relative;line-height:1.4}
-.qa-b summary::-webkit-details-marker{display:none}
-.qa-b summary:after{content:"+";position:absolute;right:14px;top:9px;width:22px;height:22px;border-radius:50%;background:var(--or-l);color:var(--or-d);display:grid;place-items:center;font-weight:800;font-size:16px}
-.qa-b details[open] summary:after{content:"–"}
-.qa-b summary .q{color:var(--or);margin-right:4px}
-.qa-a{padding:0 14px 14px;font-size:13.8px;line-height:1.55;color:var(--g8)}
-.qa-a ul,.qa-a ol{margin:6px 0;padding-left:20px}.qa-a li{margin:2px 0}
-.qa-a .act{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap}
-.qa-a .act button{border:1.5px solid var(--or);background:#fff;color:var(--or-d);border-radius:99px;padding:5px 12px;font-weight:700;font-size:12.5px;cursor:pointer}
-.qa-chk{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
-.qa-chk .in{padding:8px 10px;font-size:13.5px}
-.qa-chk button{grid-column:1/-1;justify-content:center}
-.qa-res{margin-top:10px}
-.qa-res .rm2{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px dashed var(--g2);font-size:13px}
-.qa-res .rm2:first-of-type{border-top:0}
-.qa-empty{text-align:center;color:var(--g6);padding:26px 10px;font-size:14px}
-mark{background:var(--or-l);color:inherit;border-radius:3px;padding:0 1px}
+/* ===== Rbot (chatbot soalan lazim) ===== */
+.rb-av{display:block;width:100%;height:100%}
+.rb-av .rb-eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
+@keyframes blink{0%,94%,100%{transform:none}96%{transform:scaleY(.1)}}
+.bot-fab{position:fixed;right:22px;bottom:22px;z-index:40;border:0;border-radius:99px;background:var(--or);color:#fff;font-weight:800;padding:6px 18px 6px 6px;display:flex;align-items:center;gap:10px;box-shadow:0 10px 26px rgba(242,107,29,.45);cursor:pointer;font-size:15px;transition:transform .2s,background .2s}
+.bot-fab .face{width:46px;height:46px;border-radius:50%;background:#fff;padding:2px;animation:bob 3s ease-in-out infinite}
+.bot-fab:hover{background:var(--or-d);transform:translateY(-3px)}
+.bot-fab:hover .face{animation:pinJump .7s ease}
+@keyframes bob{0%,100%{transform:none}50%{transform:translateY(-3px) rotate(-4deg)}}
+.bot-hint{position:fixed;right:24px;bottom:86px;z-index:40;background:#fff;color:var(--g9);padding:10px 14px;border-radius:14px 14px 4px 14px;box-shadow:0 10px 26px rgba(36,40,43,.18);font-size:13.5px;font-weight:600;max-width:230px;opacity:0;transform:translateY(8px);transition:.3s;pointer-events:none}
+.bot-hint.on{opacity:1;transform:none}
+.bot{position:fixed;right:22px;bottom:22px;z-index:45;width:390px;height:600px;max-height:calc(100vh - 44px);background:#fff;border-radius:20px;box-shadow:0 20px 60px rgba(36,40,43,.28);display:flex;flex-direction:column;overflow:hidden}
+.bot.hide,.bot-fab.hide{display:none}
+.bot-h{background:var(--g9);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:12px}
+.bot-h .av{width:46px;height:46px;border-radius:50%;background:#fff;padding:2px;flex:0 0 46px;position:relative}
+.bot-h .av:after{content:"";position:absolute;right:1px;bottom:1px;width:11px;height:11px;border-radius:50%;background:#2BB673;border:2px solid var(--g9)}
+.bot-h b{display:block;font-size:16px}.bot-h small{color:var(--g3);font-size:12px}
+.bot-h button{margin-left:auto;background:rgba(255,255,255,.1);border:0;color:#fff;width:34px;height:34px;border-radius:10px;cursor:pointer;font-size:18px}
+.bot-b{flex:1;overflow:auto;padding:16px 14px;background:var(--g1);display:flex;flex-direction:column;gap:10px}
+.mrow{display:flex;gap:8px;align-items:flex-end;align-self:flex-start;max-width:92%}
+.mrow .mini{width:28px;height:28px;flex:0 0 28px;border-radius:50%;background:#fff;padding:1px;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.msg{padding:10px 13px;border-radius:14px;font-size:14px;line-height:1.5;word-wrap:break-word;min-width:0}
+.msg.b{background:#fff;border-bottom-left-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.msg.u{background:var(--or);color:#fff;align-self:flex-end;border-bottom-right-radius:4px;max-width:85%}
+.msg ul,.msg ol{margin:6px 0 0;padding-left:18px}.msg li{margin:2px 0}
+.msg .rm2{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px dashed var(--g2);font-size:13px}
+.msg .rm2:first-of-type{border-top:0}
+.msg .act{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
+.msg .act button{border:1.5px solid var(--or);background:#fff;color:var(--or-d);border-radius:99px;padding:5px 11px;font-weight:700;font-size:12.5px;cursor:pointer}
+.typing{display:flex;gap:4px;padding:12px 14px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--g4);animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.qr-chips{display:flex;gap:6px;flex-wrap:wrap;padding:10px 12px 0;background:#fff;border-top:1px solid var(--g2)}
+.qr-chips button{border:1.5px solid var(--g2);background:#fff;border-radius:99px;padding:6px 11px;font-size:12.5px;font-weight:700;color:var(--g8);cursor:pointer;transition:.15s}
+.qr-chips button:hover{border-color:var(--or);color:var(--or-d);transform:translateY(-1px)}
+.bot-f{display:flex;gap:8px;padding:10px 12px 12px;background:#fff}
+.bot-f input{flex:1;border:1.5px solid var(--g2);border-radius:12px;padding:10px 12px;outline:0;font-size:14px}
+.bot-f input:focus{border-color:var(--or)}
+.bot-f button{border:0;background:var(--or);color:#fff;border-radius:12px;width:44px;cursor:pointer;font-size:18px}
+/* ===== Log masuk ===== */
+.login{position:fixed;inset:0;z-index:70;background:var(--g9);display:flex;padding:20px;overflow:auto}
+.login.hide{display:none}
+.lg-card{margin:auto;display:grid;grid-template-columns:1fr 1.15fr;max-width:920px;width:100%;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45);animation:pop .45s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+.lg-brand{background:linear-gradient(150deg,var(--or) 0%,#E0560C 100%);color:#fff;padding:34px 30px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
+.lg-brand:before{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:rgba(255,255,255,.08);right:-120px;bottom:-120px}
+.lg-brand .logo{font-size:22px;cursor:default}
+.lg-brand .logo .mk{background:#fff}
+.lg-brand .logo .nm b .ch{color:#3A2A20;animation:chIn .5s cubic-bezier(.2,.9,.3,1.4) forwards;animation-delay:calc(var(--i)*45ms)}
+.lg-brand h2{margin:6px 0 0;font-size:26px;line-height:1.2}
+.lg-brand p{margin:0;opacity:.92;line-height:1.55}
+.lg-bot{display:flex;align-items:flex-end;gap:12px;margin-top:auto;position:relative}
+.lg-bot .face{width:84px;height:84px;flex:0 0 84px;border-radius:50%;background:#fff;padding:3px;box-shadow:0 8px 20px rgba(0,0,0,.2);animation:bob 3s ease-in-out infinite}
+.lg-bot .say{background:#fff;color:var(--g9);border-radius:16px 16px 16px 4px;padding:10px 13px;font-size:13.5px;line-height:1.45;font-weight:600}
+.lg-main{padding:32px 30px}
+.lg-main h3{margin:0 0 4px;font-size:21px}
+.lg-note{display:flex;gap:10px;align-items:flex-start;background:var(--or-xl);border:1.5px solid var(--or-l);border-radius:14px;padding:12px 14px;margin:14px 0;font-size:13.8px;line-height:1.5}
+.lg-note .ic{font-size:20px;line-height:1}
+.lg-acc{border-radius:12px;padding:10px 12px;font-size:13.5px;margin-bottom:14px;line-height:1.45}
+.lg-acc.ok{background:var(--ok-l);color:#14613B}.lg-acc.bad{background:var(--bad-l);color:#8C1D1D}.lg-acc.wait{background:var(--g1);color:var(--g6)}
+.lg-roles{display:grid;gap:10px}
+.role{display:flex;gap:14px;align-items:center;text-align:left;width:100%;border:1.5px solid var(--g2);background:#fff;border-radius:16px;padding:14px 16px;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s;font:inherit;color:inherit}
+.role:hover:not(:disabled){border-color:var(--or);transform:translateY(-2px);box-shadow:0 10px 22px rgba(242,107,29,.15)}
+.role .ri{width:46px;height:46px;flex:0 0 46px;border-radius:14px;background:var(--or-l);display:grid;place-items:center;font-size:22px}
+.role b{display:block;font-size:15.5px}.role small{color:var(--g6);font-size:12.8px;line-height:1.4;display:block}
+.role .go{margin-left:auto;color:var(--or);font-weight:800;font-size:20px}
+.role:disabled{opacity:.55;cursor:not-allowed}
+.lg-foot{margin-top:14px;font-size:12px;color:var(--g6);line-height:1.5}
+.who{display:flex;align-items:center;gap:8px;margin-left:10px;position:relative}
+.who-btn{display:flex;align-items:center;gap:8px;background:var(--g8);border:0;color:#fff;border-radius:99px;padding:4px 12px 4px 4px;cursor:pointer;font:inherit;font-size:13px;font-weight:700;max-width:260px}
+.who-btn .ini{width:28px;height:28px;border-radius:50%;background:var(--or);display:grid;place-items:center;font-size:12.5px;flex:0 0 28px}
+.who-btn .em{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.who-btn .rl{font-size:10.5px;background:rgba(255,255,255,.14);border-radius:99px;padding:1px 7px;white-space:nowrap}
+.who-menu{position:absolute;right:0;top:calc(100% + 8px);background:#fff;color:var(--g9);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.25);min-width:240px;padding:8px;z-index:50}
+.who-menu .hd{padding:8px 10px 10px;border-bottom:1px solid var(--g2);margin-bottom:6px;font-size:12.5px;color:var(--g6);word-break:break-all}
+.who-menu .hd b{display:block;color:var(--g9);font-size:13.5px}
+.who-menu button{display:block;width:100%;text-align:left;background:none;border:0;padding:9px 10px;border-radius:9px;cursor:pointer;font:inherit;font-size:13.5px;font-weight:600}
+.who-menu button:hover{background:var(--or-xl);color:var(--or-d)}
+/* ===== Panel admin ===== */
+.adm-badge{display:inline-block;background:var(--g9);color:#fff;font-size:11px;font-weight:800;letter-spacing:1px;padding:3px 9px;border-radius:99px;margin-bottom:6px}
+.st-b{background:var(--g2);color:var(--g6)}
+tr.batal td{opacity:.6}
+.adm-act{display:flex;gap:6px;flex-wrap:wrap}
+.btn-bad{background:#fff;color:var(--bad);border:1.5px solid var(--bad)}
+.btn-bad:hover{background:var(--bad);color:#fff}
 @media(max-width:760px){
-  .qa-fab{right:14px;bottom:calc(80px + env(safe-area-inset-bottom));padding:12px 16px 12px 13px;font-size:14px}
-  .qa{left:0;right:0;top:0;bottom:0;width:auto;height:auto;max-height:none;border-radius:0;z-index:60}
-  .qa-s input,.qa-chk .in{font-size:16px}
+  .bot-fab{right:14px;bottom:calc(80px + env(safe-area-inset-bottom));padding:4px 14px 4px 4px;font-size:14px}
+  .bot-fab .face{width:40px;height:40px}
+  .bot-hint{display:none}
+  .bot{left:0;right:0;top:0;bottom:0;width:auto;height:auto;max-height:none;border-radius:0;z-index:60}
+  .bot-f input{font-size:16px}
+  .qr-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+  .qr-chips button{white-space:nowrap;flex:0 0 auto}
+  .lg-card{grid-template-columns:1fr}
+  .lg-brand{padding:22px 20px}
+  .login{padding:12px}
+  .lg-brand h2{font-size:20px}.lg-brand p{display:none}
+  .lg-bot .face{width:64px;height:64px;flex-basis:64px}
+  .lg-main{padding:22px 20px}
+  .who{margin-left:auto}
+  .who-btn{padding:3px}.who-btn .em,.who-btn .rl{display:none}
+  #v-admin .tbl-wrap{border:0;overflow:visible}
+  #v-admin table,#v-admin tbody,#v-admin tr,#v-admin td{display:block;width:100%}
+  #v-admin thead{display:none}
+  #v-admin table{background:none}
+  #v-admin tr{background:#fff;border-radius:12px;box-shadow:var(--sh);margin-bottom:10px;padding:10px 14px;border-left:4px solid var(--or)}
+  #v-admin tr.batal{border-left-color:var(--g4)}
+  #v-admin td{border:0;padding:3px 0;display:grid;grid-template-columns:78px 1fr;gap:8px;text-align:left}
+  #v-admin td::before{content:attr(data-l);color:var(--g4);font-size:12px;font-weight:700}
+  #v-admin td.num{text-align:left}
+  #v-admin td.empty{display:block}
 }
 /* ===== Animasi logo, hover & penerangan (tooltip) ===== */
 .logo{cursor:pointer;user-select:none}
@@ -278,9 +348,6 @@ mark{background:var(--or-l);color:inherit;border-radius:3px;padding:0 1px}
 .rule:hover .ic{transform:scale(1.12) rotate(-6deg)}
 .bnav button svg,.bnav .fab span.ic{transition:transform .2s}
 .bnav button:active svg{transform:scale(.85)}
-.qa-fab{transition:transform .2s,background .2s}
-.qa-fab:hover{transform:translateY(-3px)}
-.qa-fab:hover svg{animation:pinJump .7s ease}
 .tip{position:fixed;z-index:80;max-width:260px;background:var(--g9);border:1px solid rgba(255,255,255,.14);color:#fff;font-size:12.8px;line-height:1.45;padding:9px 12px;border-radius:10px;box-shadow:0 10px 26px rgba(0,0,0,.25);pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s}
 .tip.on{opacity:1;transform:none}
 .tip b{display:block;color:#FFB98A;font-size:12px;letter-spacing:.3px;margin-bottom:2px}
@@ -288,7 +355,8 @@ mark{background:var(--or-l);color:inherit;border-radius:3px;padding:0 1px}
 .tip.up:before{top:auto;bottom:-5px}
 @media (prefers-reduced-motion:reduce){
   .logo .ch,.logo .mk{animation:none!important;opacity:1;transform:none}
-  .btn:hover,.kpi:hover,.tab:hover,.qa-fab:hover{transform:none}
+  .btn:hover,.kpi:hover,.tab:hover,.bot-fab:hover,.role:hover{transform:none}
+  .bot-fab .face,.lg-bot .face,.rb-av .rb-eyes,.lg-card{animation:none!important}
 }
 @media(max-width:360px){.day .cnt,.day .sk{font-size:9.5px;padding:0 3px}.bnav button{font-size:10px}}
 </style>
@@ -296,6 +364,29 @@ mark{background:var(--or-l);color:inherit;border-radius:3px;padding:0 1px}
 <body>
 
 <div class="loading" id="loading"><div style="text-align:center"><div class="spin"></div><b>Memuatkan data tempahan…</b></div></div>
+
+<!-- ===================== LOG MASUK ===================== -->
+<div class="login" id="login" role="dialog" aria-modal="true" aria-labelledby="lgTitle">
+  <div class="lg-card">
+    <div class="lg-brand">
+      <div class="logo"><div class="mk">📍</div><div class="nm">RuangKita<b>@PPDSepang</b></div></div>
+      <h2>Tempah ruang PPD Sepang dengan mudah.</h2>
+      <p>Bilik mesyuarat, bilik seminar dan PKG: semak kekosongan, tempah dan muat naik surat dalam satu laman.</p>
+      <div class="lg-bot"><div class="face"><svg class="rb-av" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#FFE8D9"/><path d="M32 6C18.5 6 9.5 16.5 9.5 30c0 6.2 2 11.4 5.2 15.4C10.4 48.6 7.6 53 6.8 58.5 12.2 62 21.6 64 32 64s19.8-2 25.2-5.5c-.8-5.5-3.6-9.9-7.9-13.1 3.2-4 5.2-9.2 5.2-15.4C54.5 16.5 45.5 6 32 6z" fill="#F26B1D"/><path d="M32 9.5c-11.6 0-19 9-19 20.5 0 4 .9 7.6 2.6 10.6C17 31 23.5 24 32 24s15 7 16.4 16.6c1.7-3 2.6-6.6 2.6-10.6C51 18.5 43.6 9.5 32 9.5z" fill="#FF8C42"/><ellipse cx="32" cy="33.5" rx="14.2" ry="15.2" fill="#FBD9BE"/><path d="M17.8 31.5C18.6 22.4 24.5 16.6 32 16.6s13.4 5.8 14.2 14.9c-3.6-5.3-8.6-8.2-14.2-8.2s-10.6 2.9-14.2 8.2z" fill="#FF8C42"/><path d="M17.6 40.5c2.6 8.4 8.4 13.2 14.4 13.2s11.8-4.8 14.4-13.2c-3 5.8-8.3 9.4-14.4 9.4s-11.4-3.6-14.4-9.4z" fill="#D9560F"/><path d="M23 29.2q3-2 5.6-.4M35.4 28.8q2.6-1.6 5.6.4" stroke="#8A4A2A" stroke-width="1.4" fill="none" stroke-linecap="round"/><g class="rb-eyes"><ellipse cx="26.2" cy="33.6" rx="2.5" ry="3.1" fill="#2B2B2B"/><ellipse cx="37.8" cy="33.6" rx="2.5" ry="3.1" fill="#2B2B2B"/><circle cx="27" cy="32.5" r=".9" fill="#fff"/><circle cx="38.6" cy="32.5" r=".9" fill="#fff"/></g><circle cx="22.4" cy="38.6" r="2.6" fill="#FF8F8F" opacity=".55"/><circle cx="41.6" cy="38.6" r="2.6" fill="#FF8F8F" opacity=".55"/><path d="M28.4 39.6q3.6 3.6 7.2 0" stroke="#8A3B1E" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="32" cy="57.5" r="2.4" fill="#FFD166" stroke="#E8A93B" stroke-width=".8"/></svg></div><div class="say">Hai! Saya <b>Rbot</b> 👋<br>Log masuk dengan e-mel DELIMa, kemudian pilih peranan anda.</div></div>
+    </div>
+    <div class="lg-main">
+      <h3 id="lgTitle">Log Masuk</h3>
+      <div class="muted" style="font-size:13.5px">Pilih peranan untuk meneruskan.</div>
+      <div class="lg-note"><span class="ic">🔐</span><div>Sila log masuk menggunakan <b>e-mel DELIMa (@moe-dl.edu.my)</b> sahaja. Jika paparan <i>"Sorry, unable to open the file"</i> muncul, buka pautan dalam <b>tetingkap Incognito</b> dan log masuk dengan akaun DELIMa.</div></div>
+      <div class="lg-acc wait" id="lgAcc">Menyemak akaun anda…</div>
+      <div class="lg-roles">
+        <button class="role" id="rolePemohon" disabled><span class="ri">🙋</span><span><b>Pemohon</b><small>Buat tempahan, semak kekosongan dan muat naik surat permohonan.</small></span><span class="go">›</span></button>
+        <button class="role" id="roleAdmin" disabled><span class="ri">🛡️</span><span><b>Admin</b><small id="roleAdminTxt">Urus semua tempahan, lihat maklumat hubungan pemohon dan batalkan tempahan.</small></span><span class="go">›</span></button>
+      </div>
+      <div class="lg-foot">Akses admin hanya untuk e-mel DELIMa yang didaftarkan oleh USTP, PPD Sepang. Maklumat peribadi pemohon tidak dipaparkan kepada pengguna lain.</div>
+    </div>
+  </div>
+</div>
 
 <header>
   <div class="wrap nav">
@@ -306,8 +397,9 @@ mark{background:var(--or-l);color:inherit;border-radius:3px;padding:0 1px}
       <button class="tab" data-v="kalendar">Kalendar</button>
       <button class="tab" data-v="dashboard">Dashboard</button>
       <button class="tab" data-v="senarai">Senarai</button>
-      <button class="tab" data-qa>Soalan Lazim</button>
+      <button class="tab hide" data-v="admin" id="tabAdmin">Admin</button>
     </nav>
+    <div class="who hide" id="who"></div>
   </div>
 </header>
 
@@ -322,7 +414,6 @@ mark{background:var(--or-l);color:inherit;border-radius:3px;padding:0 1px}
         <button class="btn btn-or" data-go="tempah">＋ Buat Tempahan</button>
         <button class="btn btn-gh" data-go="kalendar">Semak Kekosongan</button>
         <button class="btn btn-gh" data-go="dashboard">Lihat Dashboard</button>
-        <button class="btn btn-gh" data-qa>❓ Soalan Lazim</button>
       </div>
     </div>
   </section>
@@ -461,6 +552,24 @@ mark{background:var(--or-l);color:inherit;border-radius:3px;padding:0 1px}
   </div>
 </main>
 
+<!-- ===================== PANEL ADMIN ===================== -->
+<main id="v-admin" class="view hide">
+  <div class="wrap sec">
+    <div class="sec-h"><div><span class="adm-badge">ADMIN</span><h2>Panel Admin</h2><div class="muted" id="admWho"></div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-ln" id="admReload">↻ Muat semula</button><button class="btn btn-ln" id="admCsv">⬇ CSV penuh</button></div></div>
+    <div class="grid g4" id="admKpi" style="margin-bottom:16px"></div>
+    <div class="filters">
+      <input class="in grow" id="aCari" placeholder="Cari program, nama, e-mel, telefon…">
+      <select class="in" id="aPremis"><option value="">Semua premis</option></select>
+      <select class="in" id="aStatus"><option value="akan">Aktif · akan datang</option><option value="aktif">Semua aktif</option><option value="batal">Dibatalkan</option><option value="semua">Semua</option></select>
+    </div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Tarikh / Masa</th><th>Premis / Bilik</th><th>Program</th><th>Pemohon</th><th class="num">Peserta</th><th>Surat</th><th>Status</th><th>Tindakan</th></tr></thead>
+      <tbody id="aList"></tbody></table></div>
+    <div class="pager"><span id="aInfo"></span><button class="btn btn-ln" id="aMore">Papar lagi</button></div>
+  </div>
+</main>
+
 <nav class="bnav" aria-label="Navigasi utama">
   <button data-v="utama" class="on"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Utama</button>
   <button data-v="kalendar"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>Kalendar</button>
@@ -534,6 +643,7 @@ function go(v){
   if (v==='dashboard') renderDash();
   if (v==='kalendar') renderCal();
   if (v==='senarai') renderList();
+  if (v==='admin') renderAdmin(true);
 }
 $$('[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
 $$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
@@ -543,12 +653,12 @@ async function load(){
   $('#loading').classList.remove('hide');
   try{
     const r = await api('getAppData');
-    S.data = r.tempahan; S.premis = r.premis; S.hadSalak = r.config.hadSalak; S.semakMasa = r.config.semakMasa; S.kontak = r.config.kontak||{}; S.pengecualian = r.config.pengecualian||[];
+    S.data = r.tempahan; S.premis = r.premis; S.hadSalak = r.config.hadSalak; S.semakMasa = r.config.semakMasa; S.kontak = r.config.kontak||{}; S.user = r.pengguna||{emel:'',delima:false,admin:false}; S.pengecualian = r.config.pengecualian||[];
     // tambah bilik dari data lama yang tiada dalam senarai rasmi (untuk paparan sahaja)
     S.allPremis = JSON.parse(JSON.stringify(r.premis));
     S.data.forEach(x=>{ if(!S.allPremis[x.tempat]) S.allPremis[x.tempat]=[]; x.bilik.forEach(b=>{ if(!S.allPremis[x.tempat].includes(b)) S.allPremis[x.tempat].push(b); }); });
     $('#upd').textContent = r.dikemaskini; $('#yr').textContent = new Date().getFullYear();
-    initOnce(); renderHome(); liveCheck();
+    initOnce(); renderHome(); liveCheck(); initLogin();
     if (!$('#v-dashboard').classList.contains('hide')) renderDash();
     if (!$('#v-kalendar').classList.contains('hide')) renderCal();
     if (!$('#v-senarai').classList.contains('hide')) renderList();
@@ -704,7 +814,7 @@ function openUpload(up){
   m.innerHTML=`<div class="modal" style="text-align:left"><h2 style="margin-bottom:4px">Muat naik surat permohonan</h2>
     <p class="muted" style="margin:0 0 12px;font-size:13.5px">${esc(prog)}<br>${fmtD(mula)}</p>
     <label class="f" for="upEmel">E-mel rasmi pemohon <i style="color:var(--bad);font-style:normal">*</i></label>
-    <input class="in" type="email" id="upEmel" placeholder="nama@moe.gov.my" value="${esc(up.emel||'')}">
+    <input class="in" type="email" id="upEmel" placeholder="nama@moe-dl.edu.my" value="${esc(up.emel||(S.user&&S.user.emel)||'')}">
     <div class="muted" style="font-size:12px;margin:4px 0 12px">Mesti sama dengan e-mel yang diisi semasa tempahan dibuat.</div>
     <label class="f" for="upFile">Fail surat (PDF/JPG, maks. 5MB) <i style="color:var(--bad);font-style:normal">*</i></label>
     <input class="in" type="file" id="upFile" accept=".pdf,.jpg,.jpeg,.png">
@@ -849,90 +959,282 @@ function csv(){
   const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['﻿'+t],{type:'text/csv'})); a.download='tempahan-premis-ppd-sepang.csv'; a.click();
 }
 
+/* ===================== LOG MASUK & PERANAN ===================== */
+const ROLE_KEY='rk_peranan';
+const getRole=()=>{ try{ return sessionStorage.getItem(ROLE_KEY)||''; }catch(e){ return S._role||''; } };
+const setRole=r=>{ S._role=r; try{ r?sessionStorage.setItem(ROLE_KEY,r):sessionStorage.removeItem(ROLE_KEY); }catch(e){} };
+let loginInited=false;
+function initLogin(){
+  const u=S.user||{}, acc=$('#lgAcc');
+  if(u.delima){ acc.className='lg-acc ok'; acc.innerHTML=`✓ Anda log masuk sebagai <b>${esc(u.emel)}</b>`; }
+  else if(u.emel){ acc.className='lg-acc bad'; acc.innerHTML=`✖ Akaun <b>${esc(u.emel)}</b> bukan akaun DELIMa. Sila log keluar dan log masuk semula dengan <b>e-mel DELIMa (@${esc(u.domain||'moe-dl.edu.my')})</b>.`; }
+  else { acc.className='lg-acc wait'; acc.innerHTML='Akaun anda tidak dapat dikesan. Pastikan anda log masuk dengan <b>e-mel DELIMa</b>. Anda masih boleh meneruskan sebagai pemohon.'; }
+  $('#rolePemohon').disabled = !!(u.emel && !u.delima);
+  $('#roleAdmin').disabled = !u.admin;
+  $('#roleAdminTxt').textContent = u.admin ? 'Urus semua tempahan, lihat maklumat hubungan pemohon dan batalkan tempahan.' : 'Hanya untuk e-mel DELIMa yang didaftarkan sebagai admin.';
+  if(!loginInited){ loginInited=true;
+    $('#rolePemohon').onclick=()=>enter('pemohon');
+    $('#roleAdmin').onclick=()=>enter('admin');
+    document.addEventListener('click',e=>{ const m=$('#whoMenu'); if(m && !e.target.closest('#who')) m.remove(); });
+  }
+  const r=getRole();
+  if(r==='admin' && u.admin) enter('admin', true);
+  else if(r==='pemohon' && !$('#rolePemohon').disabled) enter('pemohon', true);
+  else showLogin();
+}
+function showLogin(){ $('#login').classList.remove('hide'); document.body.style.overflow='hidden'; }
+function enter(role, silent){
+  setRole(role); $('#login').classList.add('hide'); document.body.style.overflow='';
+  const u=S.user||{};
+  $('#tabAdmin').classList.toggle('hide', role!=='admin');
+  if(u.emel && !$('#emel').value) $('#emel').value=u.emel;
+  renderWho();
+  if(!silent){ toast(role==='admin'?'Selamat datang ke Panel Admin.':'Selamat datang, pemohon!'); go(role==='admin'?'admin':'utama'); }
+}
+function renderWho(){
+  const u=S.user||{}, role=getRole(), w=$('#who');
+  const ini=(u.emel||'?').slice(0,1).toUpperCase();
+  w.classList.remove('hide');
+  w.innerHTML=`<button class="who-btn" id="whoBtn" aria-haspopup="true"><span class="ini">${esc(ini)}</span><span class="em">${esc(u.emel||'Pengguna')}</span><span class="rl">${role==='admin'?'ADMIN':'PEMOHON'}</span></button>`;
+  $('#whoBtn').onclick=e=>{ e.stopPropagation(); const old=$('#whoMenu'); if(old){ old.remove(); return; }
+    const m=document.createElement('div'); m.className='who-menu'; m.id='whoMenu';
+    m.innerHTML=`<div class="hd"><b>${role==='admin'?'Admin':'Pemohon'}</b>${esc(u.emel||'Akaun tidak dikesan')}</div>
+      ${role==='admin'?'<button data-m="admin">🛡️ Panel Admin</button>':''}
+      <button data-m="tukar">🔄 Tukar peranan</button>
+      <button data-m="keluar">🚪 Log keluar</button>`;
+    w.appendChild(m);
+    m.onclick=ev=>{ const b=ev.target.closest('button'); if(!b) return; m.remove();
+      if(b.dataset.m==='admin') go('admin');
+      if(b.dataset.m==='tukar'){ setRole(''); $('#tabAdmin').classList.add('hide'); go('utama'); showLogin(); }
+      if(b.dataset.m==='keluar'){ setRole(''); $('#tabAdmin').classList.add('hide'); go('utama'); showLogin();
+        toast('Anda telah log keluar daripada RuangKita. Untuk menukar akaun Google, log keluar daripada akaun DELIMa dalam pelayar.'); }
+    };
+  };
+}
+
+/* ===================== PANEL ADMIN ===================== */
+const A={list:null, n:40};
+async function renderAdmin(fetch){
+  if(getRole()!=='admin'){ go('utama'); return; }
+  $('#admWho').textContent='Log masuk sebagai '+((S.user&&S.user.emel)||'-');
+  if(fetch || !A.list){
+    $('#aList').innerHTML='<tr><td colspan="8" class="muted empty" style="text-align:center;padding:20px">Memuatkan data admin…</td></tr>';
+    try{ const r=await api('getAdminData'); A.list=r.tempahan; }
+    catch(e){ $('#aList').innerHTML=`<tr><td colspan="8" class="empty" style="text-align:center;padding:20px;color:var(--bad)">${esc(e.message||e)}</td></tr>`; return; }
+    if(!$('#aPremis').dataset.ok){ $('#aPremis').dataset.ok=1; $('#aPremis').innerHTML+=Object.keys(S.allPremis).map(p=>`<option value="${esc(p)}">${esc(titleCase(p))}</option>`).join('');
+      ['aCari','aPremis','aStatus'].forEach(id=>$('#'+id).addEventListener('input',()=>{ A.n=40; drawAdmin(); }));
+      $('#aMore').onclick=()=>{ A.n+=40; drawAdmin(); };
+      $('#admReload').onclick=()=>renderAdmin(true);
+      $('#admCsv').onclick=admCsv;
+      $('#aList').addEventListener('click',e=>{ const b=e.target.closest('[data-batal]'); if(b) openCancel(+b.dataset.batal); });
+    }
+  }
+  drawAdmin();
+}
+function admFiltered(){
+  const q=$('#aCari').value.trim().toLowerCase(), pr=$('#aPremis').value, st=$('#aStatus').value;
+  return A.list.filter(x=>{
+    if(pr && x.tempat!==pr) return false;
+    if(st==='akan' && (x.status!=='AKTIF' || x.tamat<TODAY)) return false;
+    if(st==='aktif' && x.status!=='AKTIF') return false;
+    if(st==='batal' && x.status!=='BATAL') return false;
+    if(q && !(x.program+' '+x.nama+' '+x.emel+' '+x.telefon+' '+x.unit+' '+x.org).toLowerCase().includes(q)) return false;
+    return true;
+  }).sort((a,b)=> st==='akan' ? (a.mula<b.mula?-1:a.mula>b.mula?1:0) : (a.mula<b.mula?1:a.mula>b.mula?-1:0));
+}
+function drawAdmin(){
+  const L=A.list, akan=L.filter(x=>x.status==='AKTIF'&&x.tamat>=TODAY);
+  const kpi=(l,v,sub,acc)=>`<div class="card kpi${acc?' acc':''}"><div class="lbl">${l}</div><div class="val">${nf(v)}</div><div class="sub">${sub}</div></div>`;
+  $('#admKpi').innerHTML=kpi('Aktif akan datang',akan.length,'tempahan',1)+kpi('Hari ini',akan.filter(x=>x.mula<=TODAY).length,fmtD(TODAY))+kpi('Tanpa surat',akan.filter(x=>!x.surat).length,'tempahan akan datang')+kpi('Dibatalkan',L.filter(x=>x.status==='BATAL').length,'jumlah keseluruhan');
+  const F=admFiltered(), P=F.slice(0,A.n);
+  $('#aList').innerHTML=P.map(x=>`<tr class="${x.status==='BATAL'?'batal':''}">
+    <td data-l="Tarikh"><span>${fmtR(x.mula,x.tamat)}<br><span class="muted">${x.masaMula}–${x.masaTamat}</span></span></td>
+    <td data-l="Premis"><span><b>${esc(titleCase(x.tempat))}</b>${x.bilik.length?'<br><span class="muted">'+esc(titleCase(x.bilik.join(', ')))+'</span>':''}</span></td>
+    <td data-l="Program"><span>${esc(x.program)}${x.catatan?'<br><span class="muted" style="font-size:12px">📝 '+esc(x.catatan)+'</span>':''}</span></td>
+    <td data-l="Pemohon"><span>${esc(x.nama)}<br><span class="muted">${esc(x.unit||x.org)}</span>${x.emel?`<br><a href="mailto:${esc(x.emel)}">${esc(x.emel)}</a>`:''}${x.telefon?`<br><a href="tel:${esc(x.telefon.replace(/[^0-9+]/g,''))}">${esc(x.telefon)}</a>`:''}</span></td>
+    <td data-l="Peserta" class="num"><span>${x.peserta}</span></td>
+    <td data-l="Surat"><span>${x.suratUrl?`<a href="${esc(x.suratUrl)}" target="_blank" rel="noopener">📄 Buka</a>`:'<span class="muted">—</span>'}</span></td>
+    <td data-l="Status"><span>${x.status==='BATAL'?`<span class="tag st-b">DIBATALKAN</span><br><span class="muted" style="font-size:12px">${esc(x.statusNota)}</span>`:'<span class="tag ok">AKTIF</span>'}</span></td>
+    <td data-l="Tindakan"><span class="adm-act">${x.status==='AKTIF'?`<button class="btn btn-bad" style="padding:5px 10px;font-size:12.5px" data-batal="${x.id}">Batal</button>`:'<span class="muted">—</span>'}</span></td></tr>`).join('')
+    || '<tr><td colspan="8" class="muted empty" style="text-align:center;padding:20px">Tiada tempahan.</td></tr>';
+  $('#aInfo').textContent=`Memaparkan ${nf(P.length)} daripada ${nf(F.length)} tempahan`;
+  $('#aMore').classList.toggle('hide', P.length>=F.length);
+}
+function openCancel(id){
+  const x=A.list.find(d=>d.id===id); if(!x) return;
+  const m=document.createElement('div'); m.className='modal-bg';
+  m.innerHTML=`<div class="modal" style="text-align:left"><h2 style="margin-bottom:6px">Batalkan tempahan?</h2>
+    <dl><dt>Program</dt><dd>${esc(x.program)}</dd><dt>Tarikh</dt><dd>${fmtR(x.mula,x.tamat)}</dd><dt>Premis</dt><dd>${esc(titleCase(x.tempat))}${x.bilik.length?' › '+esc(titleCase(x.bilik.join(', '))):''}</dd><dt>Pemohon</dt><dd>${esc(x.nama)}</dd></dl>
+    <label class="f" for="cxSebab" style="margin-top:12px;display:block">Sebab pembatalan <i style="color:var(--bad);font-style:normal">*</i></label>
+    <textarea class="in" id="cxSebab" rows="3" placeholder="Cth. Program ditangguhkan atas permintaan pemohon"></textarea>
+    <div class="muted" style="font-size:12px;margin-top:4px">Status direkodkan dalam lajur STATUS (lajur T) sheet. Bilik akan kosong semula untuk tarikh tersebut.</div>
+    <div id="cxMsg" style="margin-top:10px"></div>
+    <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn btn-bad" id="cxGo">Ya, batalkan</button><button class="btn btn-ln" id="cxX">Kembali</button></div></div>`;
+  document.body.appendChild(m);
+  m.querySelector('#cxX').onclick=()=>m.remove();
+  m.querySelector('#cxGo').onclick=async()=>{
+    const sebab=m.querySelector('#cxSebab').value.trim(), msg=m.querySelector('#cxMsg');
+    if(!sebab){ msg.className='chk bad'; msg.textContent='Sila nyatakan sebab pembatalan.'; return; }
+    const b=m.querySelector('#cxGo'); b.disabled=true; b.textContent='Membatalkan…';
+    try{ const r=await api('adminCancel',{id:x.id, program:x.program, mula:x.mula, sebab});
+      if(r.ok){ m.remove(); toast('✔ '+r.mesej); await load(); await renderAdmin(true); }
+      else { msg.className='chk bad'; msg.textContent=r.errors.join(' '); }
+    }catch(e){ msg.className='chk bad'; msg.textContent='Ralat: '+(e.message||e); }
+    b.disabled=false; b.textContent='Ya, batalkan';
+  };
+}
+function admCsv(){
+  const rows=[['Tarikh Mula','Tarikh Tamat','Masa Mula','Masa Tamat','Premis','Bilik','Program','Tujuan','Peserta','Pemohon','Unit','Organisasi','E-mel','Telefon','Surat','Status','Nota Status','Catatan']];
+  admFiltered().forEach(x=>rows.push([x.mula,x.tamat,x.masaMula,x.masaTamat,x.tempat,x.bilik.join('; '),x.program,x.tujuan,x.peserta,x.nama,x.unit,x.org,x.emel,x.telefon,x.suratUrl,x.status,x.statusNota,x.catatan]));
+  const t=rows.map(r=>r.map(c=>'"'+String(c==null?'':c).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv'})); a.download='admin-tempahan-ppd-sepang.csv'; a.click();
+}
+
 load();
 </script>
-<!-- ===================== SOALAN LAZIM (Q&A) ===================== -->
-<button class="qa-fab" id="qaFab" aria-label="Buka soalan lazim"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.2-2.5 3.9M12 17h.01"/></svg>Soalan Lazim</button>
-<section class="qa hide" id="qa" role="dialog" aria-label="Soalan lazim RuangKita">
-  <div class="qa-h"><div class="av">?</div><div><b>Soalan Lazim (Q&amp;A)</b><small>RuangKita@PPDSepang · Tempahan premis</small></div><button id="qaX" aria-label="Tutup">✕</button></div>
-  <div class="qa-s"><input id="qaCari" type="search" placeholder="Cari soalan, cth. surat, PKG Salak, batal…" aria-label="Cari soalan"><div class="qa-cats" id="qaCats"></div></div>
-  <div class="qa-b" id="qaB"></div>
+<!-- ===================== RBOT (CHATBOT SOALAN LAZIM) ===================== -->
+<div class="bot-hint" id="botHint">Hai! Saya Rbot 👋 Ada soalan tentang tempahan?</div>
+<button class="bot-fab" id="botFab" aria-label="Buka Rbot, chatbot soalan lazim"><span class="face"><svg class="rb-av" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#FFE8D9"/><path d="M32 6C18.5 6 9.5 16.5 9.5 30c0 6.2 2 11.4 5.2 15.4C10.4 48.6 7.6 53 6.8 58.5 12.2 62 21.6 64 32 64s19.8-2 25.2-5.5c-.8-5.5-3.6-9.9-7.9-13.1 3.2-4 5.2-9.2 5.2-15.4C54.5 16.5 45.5 6 32 6z" fill="#F26B1D"/><path d="M32 9.5c-11.6 0-19 9-19 20.5 0 4 .9 7.6 2.6 10.6C17 31 23.5 24 32 24s15 7 16.4 16.6c1.7-3 2.6-6.6 2.6-10.6C51 18.5 43.6 9.5 32 9.5z" fill="#FF8C42"/><ellipse cx="32" cy="33.5" rx="14.2" ry="15.2" fill="#FBD9BE"/><path d="M17.8 31.5C18.6 22.4 24.5 16.6 32 16.6s13.4 5.8 14.2 14.9c-3.6-5.3-8.6-8.2-14.2-8.2s-10.6 2.9-14.2 8.2z" fill="#FF8C42"/><path d="M17.6 40.5c2.6 8.4 8.4 13.2 14.4 13.2s11.8-4.8 14.4-13.2c-3 5.8-8.3 9.4-14.4 9.4s-11.4-3.6-14.4-9.4z" fill="#D9560F"/><path d="M23 29.2q3-2 5.6-.4M35.4 28.8q2.6-1.6 5.6.4" stroke="#8A4A2A" stroke-width="1.4" fill="none" stroke-linecap="round"/><g class="rb-eyes"><ellipse cx="26.2" cy="33.6" rx="2.5" ry="3.1" fill="#2B2B2B"/><ellipse cx="37.8" cy="33.6" rx="2.5" ry="3.1" fill="#2B2B2B"/><circle cx="27" cy="32.5" r=".9" fill="#fff"/><circle cx="38.6" cy="32.5" r=".9" fill="#fff"/></g><circle cx="22.4" cy="38.6" r="2.6" fill="#FF8F8F" opacity=".55"/><circle cx="41.6" cy="38.6" r="2.6" fill="#FF8F8F" opacity=".55"/><path d="M28.4 39.6q3.6 3.6 7.2 0" stroke="#8A3B1E" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="32" cy="57.5" r="2.4" fill="#FFD166" stroke="#E8A93B" stroke-width=".8"/></svg></span>Tanya Rbot</button>
+<section class="bot hide" id="bot" role="dialog" aria-label="Rbot, chatbot soalan lazim">
+  <div class="bot-h"><div class="av"><svg class="rb-av" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#FFE8D9"/><path d="M32 6C18.5 6 9.5 16.5 9.5 30c0 6.2 2 11.4 5.2 15.4C10.4 48.6 7.6 53 6.8 58.5 12.2 62 21.6 64 32 64s19.8-2 25.2-5.5c-.8-5.5-3.6-9.9-7.9-13.1 3.2-4 5.2-9.2 5.2-15.4C54.5 16.5 45.5 6 32 6z" fill="#F26B1D"/><path d="M32 9.5c-11.6 0-19 9-19 20.5 0 4 .9 7.6 2.6 10.6C17 31 23.5 24 32 24s15 7 16.4 16.6c1.7-3 2.6-6.6 2.6-10.6C51 18.5 43.6 9.5 32 9.5z" fill="#FF8C42"/><ellipse cx="32" cy="33.5" rx="14.2" ry="15.2" fill="#FBD9BE"/><path d="M17.8 31.5C18.6 22.4 24.5 16.6 32 16.6s13.4 5.8 14.2 14.9c-3.6-5.3-8.6-8.2-14.2-8.2s-10.6 2.9-14.2 8.2z" fill="#FF8C42"/><path d="M17.6 40.5c2.6 8.4 8.4 13.2 14.4 13.2s11.8-4.8 14.4-13.2c-3 5.8-8.3 9.4-14.4 9.4s-11.4-3.6-14.4-9.4z" fill="#D9560F"/><path d="M23 29.2q3-2 5.6-.4M35.4 28.8q2.6-1.6 5.6.4" stroke="#8A4A2A" stroke-width="1.4" fill="none" stroke-linecap="round"/><g class="rb-eyes"><ellipse cx="26.2" cy="33.6" rx="2.5" ry="3.1" fill="#2B2B2B"/><ellipse cx="37.8" cy="33.6" rx="2.5" ry="3.1" fill="#2B2B2B"/><circle cx="27" cy="32.5" r=".9" fill="#fff"/><circle cx="38.6" cy="32.5" r=".9" fill="#fff"/></g><circle cx="22.4" cy="38.6" r="2.6" fill="#FF8F8F" opacity=".55"/><circle cx="41.6" cy="38.6" r="2.6" fill="#FF8F8F" opacity=".55"/><path d="M28.4 39.6q3.6 3.6 7.2 0" stroke="#8A3B1E" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="32" cy="57.5" r="2.4" fill="#FFD166" stroke="#E8A93B" stroke-width=".8"/></svg></div><div><b>Rbot</b><small>Chatbot soalan lazim · dalam talian</small></div><button id="botX" aria-label="Tutup">✕</button></div>
+  <div class="bot-b" id="botB" aria-live="polite"></div>
+  <div class="qr-chips" id="botQ"></div>
+  <form class="bot-f" id="botF" autocomplete="off"><input id="botI" placeholder="Taip soalan, cth. Kayangan Budi kosong esok?" aria-label="Taip soalan"><button aria-label="Hantar">➤</button></form>
 </section>
 
 <script>
-/* ===================== SOALAN LAZIM (Q&A) =====================
-   Senarai soalan & jawapan mengikut kategori, dengan carian.
-   Item "Semak kekosongan" menggunakan data tempahan yang sama dengan laman. */
+/* ===================== RBOT: CHATBOT SOALAN LAZIM =====================
+   Berasaskan peraturan (tiada AI luar, tiada kunci API). Menjawab soalan lazim
+   dan menyemak kekosongan bilik daripada data tempahan yang sama dengan laman. */
 (function(){
+  const B=$('#botB'), I=$('#botI'), AV=$('#botFab .face').innerHTML;
+  const QUICK=['Semak kekosongan','Cara tempah','Had PKG Salak','Surat permohonan','Batal / pinda tempahan','Senarai premis','Log masuk DELIMa','Hubungi USTP'];
+  const ALIAS=[[/gemilang/,'BILIK SEMINAR GEMILANG PURI'],[/kayangan/,'BILIK MESYUARAT KAYANGAN BUDI'],[/purnama/,'BILIK MESYUARAT PURNAMA SARI'],[/masdor/,'BILIK PERBINCANGAN MASDOR'],[/pelek/,'PKG SG PELEK'],[/salak/,'PKG SALAK']];
+  const MON={jan:1,januari:1,feb:2,februari:2,mac:3,mar:3,apr:4,april:4,mei:5,may:5,jun:6,jul:7,julai:7,ogo:8,ogos:8,aug:8,sep:9,sept:9,september:9,okt:10,oktober:10,oct:10,nov:11,november:11,dis:12,disember:12,dec:12};
+  let started=false;
   const kontak=()=>{ const k=(S.kontak||{}); let h=`<b>${esc(k.unit||'Unit Sumber dan Teknologi Pendidikan (USTP), PPD Sepang')}</b>`; if(k.telefon) h+=`<br>📞 <a href="tel:${esc(String(k.telefon).replace(/[^0-9+]/g,''))}">${esc(k.telefon)}</a>`; if(k.emel) h+=`<br>✉️ <a href="mailto:${esc(k.emel)}">${esc(k.emel)}</a>`; return h; };
-  const goBtn=(v,t)=>`<button data-go="${v}">${t}</button>`;
-  const QA=[
-    {c:'Tempahan', q:'Bagaimana cara membuat tempahan?', a:()=>`<ol><li>Semak kekosongan di menu <b>Kalendar</b>.</li><li>Buka menu <b>Tempah</b> dan isi maklumat pemohon.</li><li>Pilih tarikh, masa, premis dan bilik. Status semakan dipaparkan serta-merta.</li><li>Klik <b>Hantar Tempahan</b>.</li></ol>Tempahan terus direkodkan; tiada borang lain perlu diisi.<div class="act">${goBtn('tempah','Buka borang tempahan')}</div>`},
-    {c:'Tempahan', q:'Bagaimana menyemak kekosongan bilik?', id:'semak', a:()=>`Pilih tarikh dan premis, kemudian klik <b>Semak</b>. Anda juga boleh melihat kalendar penuh di menu <b>Kalendar</b>.
-      <div class="qa-chk"><input class="in" type="date" id="qaTarikh" value="${TODAY}" aria-label="Tarikh"><select class="in" id="qaPremis" aria-label="Premis"><option value="">Semua premis</option>${Object.keys(S.premis).map(p=>`<option value="${esc(p)}">${esc(titleCase(p))}</option>`).join('')}</select><button class="btn btn-or" type="button" id="qaSemak">Semak</button></div><div class="qa-res" id="qaRes"></div>`},
-    {c:'Tempahan', q:'Bolehkah bilik yang sama ditempah oleh dua program pada tarikh yang sama?', a:()=>`<b>Tidak.</b> Satu bilik hanya boleh ditempah oleh <b>satu program bagi setiap tarikh</b>, walaupun masanya berbeza (contohnya pagi dan petang). Sistem akan menolak tempahan yang bertindan.`},
-    {c:'Tempahan', q:'Bolehkah saya menempah lebih daripada satu hari?', a:()=>`<b>Boleh.</b> Isi <b>tarikh mula</b> dan <b>tarikh tamat</b> dalam borang. Sistem menyemak kekosongan bilik (dan had PKG Salak) bagi <b>setiap hari</b> dalam tempoh tersebut.`},
-    {c:'Tempahan', q:'Bagaimana saya tahu tempahan saya berjaya?', a:()=>`Tetingkap <b>"Tempahan berjaya!"</b> dipaparkan sejurus selepas tempahan dihantar. Tempahan anda juga tersenarai di menu <b>Senarai</b> dan <b>Kalendar</b>.<div class="act">${goBtn('senarai','Buka Senarai')}</div>`},
-    {c:'Tempahan', q:'Bagaimana membatalkan atau meminda tempahan?', a:()=>`Pembatalan atau pindaan <b>tidak boleh dibuat sendiri</b> dalam laman ini. Sila hubungi:<br>${kontak()}<br><br>Nyatakan <b>nama program</b> dan <b>tarikh</b> tempahan.`},
-    {c:'Premis', q:'Apakah premis yang boleh ditempah?', a:()=>`<ul>${Object.keys(S.premis).map(p=>`<li><b>${esc(titleCase(p))}</b>${S.premis[p].length?`<br><span class="muted">${S.premis[p].map(r=>esc(titleCase(r))).join(', ')}</span>`:''}</li>`).join('')}</ul>`},
-    {c:'Premis', q:'Mengapakah jumlah peserta di PKG Salak dihadkan kepada 35 orang?', a:()=>`Jumlah <b>semua peserta</b> di PKG Salak (semua bilik dan ruang) <b>tidak boleh melebihi ${S.hadSalak} orang sehari</b> kerana had tempat letak kereta di SK Salak. Sistem menolak tempahan jika had ini dilepasi dan memaparkan baki tempat.`},
-    {c:'Premis', q:'Bilik apakah yang ada di PKG Sg Pelek?', a:()=>`PKG Sg Pelek hanya mempunyai <b>Bilik Seminar (50 orang)</b>. Bilik ini dipilih secara automatik apabila anda memilih PKG Sg Pelek dalam borang.`},
-    {c:'Surat', q:'Adakah surat permohonan wajib?', a:()=>`<b>Tidak.</b> Surat permohonan adalah <b>pilihan</b>. Ia boleh dilampirkan semasa tempahan atau dimuat naik kemudian. Format PDF/JPG, maksimum 5MB.`},
-    {c:'Surat', q:'Bagaimana memuat naik surat selepas tempahan dibuat?', a:()=>`<ol><li>Buka menu <b>Senarai</b> dan cari tempahan anda.</li><li>Klik butang <b>📄 Muat naik</b> pada lajur Surat.</li><li>Masukkan <b>e-mel rasmi yang sama</b> seperti semasa tempahan, pilih fail, dan klik <b>Muat naik</b>.</li></ol>Status akan bertukar kepada <b>✓ Ada</b>.<div class="act">${goBtn('senarai','Buka Senarai')}</div>`},
-    {c:'Surat', q:'Mengapakah keluar mesej "E-mel tidak sepadan" semasa muat naik surat?', a:()=>`E-mel yang dimasukkan mesti <b>sama dengan e-mel rasmi</b> yang diisi semasa tempahan dibuat. Semak ejaan e-mel. Jika masih gagal, hubungi:<br>${kontak()}`},
-    {c:'Akses', q:'Siapakah yang boleh menggunakan laman ini?', a:()=>`Pegawai dan warga pendidikan yang mempunyai <b>akaun DELIMa (@moe-dl.edu.my)</b>. Log masuk dengan akaun tersebut untuk membuka laman dan membuat tempahan.`},
-    {c:'Akses', q:'Laman tidak dapat dibuka ("Sorry, unable to open the file"). Apa perlu dibuat?', a:()=>`Masalah ini biasanya berlaku apabila beberapa akaun Google aktif dalam pelayar.<ol><li>Buka pautan dalam <b>tetingkap Incognito</b> (Ctrl + Shift + N).</li><li>Log masuk dengan <b>akaun DELIMa sahaja</b>.</li></ol>`},
-    {c:'Akses', q:'Bolehkah laman ini digunakan di telefon atau tablet?', a:()=>`<b>Boleh.</b> Laman menyesuaikan paparan untuk komputer, tablet dan telefon. Di telefon, gunakan menu di bahagian bawah skrin.`},
-    {c:'Hubungi', q:'Siapakah yang perlu dihubungi untuk pertanyaan lanjut?', a:()=>kontak()}
-  ];
-  const CATS=['Semua',...new Set(QA.map(x=>x.c))];
-  let cat='Semua', built=false;
-
-  function hi(html, q){ if(!q) return html; const re=new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'); return html.replace(/(<[^>]+>)|([^<]+)/g,(m,tag,txt)=>tag?tag:txt.replace(re,'<mark>$1</mark>')); }
-  function render(){
-    const q=$('#qaCari').value.trim().toLowerCase();
-    const items=QA.map((x,i)=>Object.assign({i},x)).filter(x=>(cat==='Semua'||x.c===cat)&&(!q||(x.q+' '+x.a().replace(/<[^>]+>/g,' ')).toLowerCase().includes(q)));
-    let h='', last='';
-    items.forEach(x=>{ if(x.c!==last){ h+=`<div class="qa-cat">${esc(x.c)}</div>`; last=x.c; }
-      h+=`<details data-i="${x.i}"><summary><span class="q">S:</span>${hi(esc(x.q),q)}</summary><div class="qa-a">${x.id==='semak'?x.a():hi(x.a(),q)}</div></details>`; });
-    $('#qaB').innerHTML = h || `<div class="qa-empty">Tiada soalan ditemui untuk "<b>${esc(q)}</b>".<br><br>Sila hubungi:<br>${kontak()}</div>`;
-    if(q && items.length===1) $('#qaB details').open=true;
+  function add(html, who){
+    let el;
+    if(who==='u'){ el=document.createElement('div'); el.className='msg u'; el.innerHTML=html; }
+    else { el=document.createElement('div'); el.className='mrow'; el.innerHTML=`<div class="mini">${AV}</div><div class="msg b">${html}</div>`; }
+    B.appendChild(el); B.scrollTop = who==='u' ? B.scrollHeight : Math.max(0, el.offsetTop - B.offsetTop - 8); return el;
   }
+  function chips(){ $('#botQ').innerHTML=QUICK.map(q=>`<button type="button">${esc(q)}</button>`).join(''); $$('#botQ button').forEach(b=>b.onclick=()=>ask(b.textContent)); }
   function open(){
-    if(!S.data){ toast('Data sedang dimuatkan. Sila cuba sebentar lagi.'); return; }
-    if(!built){ built=true;
-      $('#qaCats').innerHTML=CATS.map(c=>`<button type="button" class="${c===cat?'on':''}">${esc(c)}</button>`).join('');
-      $$('#qaCats button').forEach(b=>b.onclick=()=>{ cat=b.textContent; $$('#qaCats button').forEach(x=>x.classList.toggle('on',x===b)); render(); });
-      $('#qaCari').addEventListener('input', render); }
-    render();
-    $('#qa').classList.remove('hide'); $('#qaFab').classList.add('hide');
+    $('#bot').classList.remove('hide'); $('#botFab').classList.add('hide'); $('#botHint').classList.remove('on');
+    if(!started){ started=true;
+      add(`Hai, saya <b>Rbot</b>! 👋<br>Saya sedia menjawab soalan lazim tentang tempahan premis PPD Sepang:<ul><li>semak <b>kekosongan bilik</b> mengikut tarikh</li><li><b>cara tempah</b> dan peraturan</li><li><b>surat permohonan</b>, log masuk dan hubungan USTP</li></ul>Pilih topik di bawah atau taip soalan anda.`);
+      chips(); }
+    setTimeout(()=>I.focus(),50);
   }
-  function close(){ $('#qa').classList.add('hide'); $('#qaFab').classList.remove('hide'); }
-  $('#qaFab').onclick=open; $('#qaX').onclick=close;
-  $$('[data-qa]').forEach(b=>b.onclick=open);
-  window.bukaSoalanLazim=open;
-  document.addEventListener('keydown',e=>{ if(e.key==='Escape' && !$('#qa').classList.contains('hide')) close(); });
+  function close(){ $('#bot').classList.add('hide'); $('#botFab').classList.remove('hide'); }
+  $('#botFab').onclick=open; $('#botX').onclick=close;
+  $('#botF').onsubmit=e=>{ e.preventDefault(); const t=I.value.trim(); if(!t) return; I.value=''; ask(t); };
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape' && !$('#bot').classList.contains('hide')) close(); });
+  window.bukaRbot=open;
+  // sapaan kecil sekali sahaja
+  setTimeout(()=>{ if(!started && $('#login').classList.contains('hide')){ $('#botHint').classList.add('on'); setTimeout(()=>$('#botHint').classList.remove('on'),6000); } }, 4000);
 
-  /* ---------- semak kekosongan (dalam Q&A) ---------- */
-  function check(){
-    const day=$('#qaTarikh').value, only=$('#qaPremis').value; if(!day) return;
-    const list=S.data.filter(x=>x.mula<=day&&x.tamat>=day);
-    const units=[]; Object.keys(S.premis).forEach(p=>{ if(only&&p!==only) return; (S.premis[p].length?S.premis[p]:[null]).forEach(r=>units.push({key:r?p+' › '+r:p,label:titleCase(r?p+' › '+r:p)})); });
-    const rows=units.map(u=>{ const bk=list.filter(x=>roomKeys(x.tempat,x.bilik).includes(u.key)); return {u,bk}; });
-    const free=rows.filter(r=>!r.bk.length).length, s=salakLoad(day);
-    let h=`<b>${fmtD(day)}</b>${day<TODAY?' <span class="muted">(telah berlalu)</span>':''}`;
-    h+=rows.map(r=>`<div class="rm2"><span>${esc(r.u.label)}${r.bk.length?`<br><span class="muted" style="font-size:12px">${r.bk.map(b=>esc(b.program)).join('<br>')}</span>`:''}</span>${r.bk.length?'<span class="tag x">DITEMPAH</span>':'<span class="tag ok">KOSONG</span>'}</div>`).join('');
-    if(!only||only==='PKG SALAK') h+=`<div style="margin-top:6px;font-size:13px">🚗 PKG Salak: <b>${s}/${S.hadSalak}</b> peserta · baki <b>${Math.max(0,S.hadSalak-s)}</b> orang</div>`;
-    h+=`<div style="margin-top:4px;font-size:13px">✅ ${free} daripada ${rows.length} bilik/ruang kosong.</div><div class="act">${day>=TODAY&&free?`<button data-book="${day}">Tempah tarikh ini</button>`:''}<button data-cal="${day}">Lihat di Kalendar</button></div>`;
-    $('#qaRes').innerHTML=h;
+  /* ---------- pengecaman tarikh & premis ---------- */
+  const findTempat=t=>{ for(const [re,p] of ALIAS) if(re.test(t)) return p; return ''; };
+  function findDate(t){
+    if(/hari ini|harini|today/.test(t)) return TODAY;
+    if(/lusa/.test(t)) return addDays(TODAY,2);
+    if(/esok|besok|tomorrow/.test(t)) return addDays(TODAY,1);
+    let m=t.match(/\b(\d{4})-(\d{1,2})-(\d{1,2})\b/); if(m) return m[1]+'-'+pad(m[2])+'-'+pad(m[3]);
+    let d,mo,y;
+    m=t.match(/\b(\d{1,2})[\/.\-](\d{1,2})(?:[\/.\-](\d{2,4}))?\b/);
+    if(m){ d=+m[1]; mo=+m[2]; y=m[3]?+m[3]:0; }
+    else { m=t.match(/\b(\d{1,2})\s*([a-z]+)\.?(?:\s*(\d{4}))?/); if(m && MON[m[2]]){ d=+m[1]; mo=MON[m[2]]; y=m[3]?+m[3]:0; } }
+    if(!d||!mo||mo>12||d>31) return '';
+    if(y && y<100) y+=2000;
+    if(!y){ y=+TODAY.slice(0,4); if(`${y}-${pad(mo)}-${pad(d)}`<TODAY) y++; }
+    const s=`${y}-${pad(mo)}-${pad(d)}`; const chk=new Date(s+'T00:00:00'); return (chk.getDate()===d)?s:'';
   }
-  $('#qaB').addEventListener('click',e=>{
+  /* ---------- status bilik ---------- */
+  function units(only){ const o=[]; Object.keys(S.premis).forEach(p=>{ if(only&&p!==only) return; (S.premis[p].length?S.premis[p]:[null]).forEach(r=>o.push({key:r?p+' › '+r:p,label:titleCase(r?p+' › '+r:p)})); }); return o; }
+  function statusOn(day, only){ const list=S.data.filter(x=>x.mula<=day&&x.tamat>=day); return units(only).map(u=>Object.assign({bk:list.filter(x=>roomKeys(x.tempat,x.bilik).includes(u.key))},u)); }
+  const salakLine=day=>{ const s=salakLoad(day); return `🚗 PKG Salak: <b>${s}/${S.hadSalak}</b> peserta · baki <b>${Math.max(0,S.hadSalak-s)}</b> orang`; };
+  function availability(day, only){
+    const st=statusOn(day, only), free=st.filter(u=>!u.bk.length);
+    let h=`<b>${fmtD(day)}</b>${only?' · '+esc(titleCase(only)):''}<br>`;
+    if(day<TODAY) h+='<span class="muted">(tarikh telah berlalu)</span><br>';
+    h+=st.map(u=>`<div class="rm2"><span>${esc(u.label)}${only&&u.bk.length?`<br><span class="muted" style="font-size:12px">${u.bk.map(b=>esc(b.program)+' ('+b.masaMula+'–'+b.masaTamat+')').join('<br>')}</span>`:''}</span>${u.bk.length?'<span class="tag x">DITEMPAH</span>':'<span class="tag ok">KOSONG</span>'}</div>`).join('');
+    if(!only||only==='PKG SALAK') h+=`<div style="margin-top:6px">${salakLine(day)}</div>`;
+    if(!only) h+=`<div style="margin-top:6px">✅ ${free.length} daripada ${st.length} bilik/ruang kosong.</div>`;
+    h+=`<div class="act">${day>=TODAY&&free.length?`<button data-book="${day}">Tempah tarikh ini</button>`:''}<button data-cal="${day}">Lihat di Kalendar</button></div>`;
+    return h;
+  }
+  function nextFree(only){ const out=[]; for(let i=0;i<21&&out.length<7;i++){ const d=addDays(TODAY,i), wd=new Date(d+'T00:00:00').getDay(); if(wd===0||wd===6) continue; const st=statusOn(d,only), f=st.filter(u=>!u.bk.length); if(f.length) out.push({d,f:f.length,n:st.length}); } return out; }
+  B.addEventListener('click',e=>{
     const b=e.target.closest('button'); if(!b) return;
-    if(b.id==='qaSemak') return check();
-    if(b.dataset.go){ close(); go(b.dataset.go); }
     if(b.dataset.book){ $('#tarikhMula').value=b.dataset.book; $('#tarikhTamat').value=b.dataset.book; close(); go('tempah'); liveCheck(); }
     if(b.dataset.cal){ const d=new Date(b.dataset.cal+'T00:00:00'); S.calY=d.getFullYear(); S.calM=d.getMonth(); S.selDay=b.dataset.cal; close(); go('kalendar'); }
+    if(b.dataset.go){ close(); go(b.dataset.go); }
+    if(b.dataset.ask) ask(b.dataset.ask);
   });
+
+  /* ---------- jawapan soalan lazim ---------- */
+  const goBtn=(v,t)=>`<button data-go="${v}">${t}</button>`;
+  const ANS={
+    cara:()=>`<b>Cara membuat tempahan:</b><ol><li>Semak kekosongan di menu <b>Kalendar</b> (atau tanya saya).</li><li>Buka menu <b>Tempah</b> dan isi maklumat pemohon.</li><li>Pilih tarikh, masa, premis dan bilik. Status semakan dipaparkan serta-merta.</li><li>Klik <b>Hantar Tempahan</b>.</li></ol>Tempahan terus direkodkan; tiada borang lain perlu diisi.<div class="act">${goBtn('tempah','Buka borang')}</div>`,
+    salak:()=>`<b>Had PKG Salak:</b> jumlah semua peserta di PKG Salak <b>tidak boleh melebihi ${S.hadSalak} orang sehari</b> kerana had tempat letak kereta di SK Salak. Sistem menolak tempahan jika had ini dilepasi.<br><br>${salakLine(TODAY)} (hari ini)<div class="act"><button data-ask="PKG Salak esok">Semak esok</button></div>`,
+    tindan:()=>`<b>Tidak boleh.</b> Satu bilik hanya boleh ditempah oleh <b>satu program bagi setiap tarikh</b>, walaupun masanya berbeza. Pilih bilik lain atau tarikh lain jika bilik sudah ditempah.`,
+    hari:()=>`<b>Boleh.</b> Isi <b>tarikh mula</b> dan <b>tarikh tamat</b> dalam borang. Sistem menyemak kekosongan bilik (dan had PKG Salak) bagi <b>setiap hari</b> dalam tempoh tersebut.`,
+    berjaya:()=>`Tetingkap <b>"Tempahan berjaya!"</b> dipaparkan sejurus selepas tempahan dihantar. Tempahan anda juga tersenarai di menu <b>Senarai</b> dan <b>Kalendar</b>.<div class="act">${goBtn('senarai','Buka Senarai')}</div>`,
+    surat:()=>`<b>Surat permohonan adalah pilihan.</b><ul><li>Boleh dilampirkan semasa tempahan, atau</li><li>dimuat naik <b>kemudian</b>: menu <b>Senarai</b> → butang <b>📄 Muat naik</b></li></ul>Gunakan <b>e-mel yang sama</b> seperti semasa tempahan. Format PDF/JPG, maksimum 5MB.<div class="act">${goBtn('senarai','Buka Senarai')}</div>`,
+    emel:()=>`Mesej <b>"E-mel tidak sepadan"</b> bermaksud e-mel yang dimasukkan berbeza daripada e-mel yang diisi semasa tempahan. Semak ejaan e-mel. Jika masih gagal, hubungi:<br>${kontak()}`,
+    premis:()=>`<b>Premis yang boleh ditempah:</b><ul>${Object.keys(S.premis).map(p=>`<li>${esc(titleCase(p))}${S.premis[p].length?`<br><span class="muted">${S.premis[p].map(r=>esc(titleCase(r))).join(', ')}</span>`:''}</li>`).join('')}</ul>`,
+    pelek:()=>`PKG Sg Pelek hanya mempunyai <b>Bilik Seminar (50 orang)</b>. Bilik ini dipilih secara automatik apabila anda memilih PKG Sg Pelek dalam borang.`,
+    batal:()=>`Pembatalan atau pindaan tempahan <b>dibuat oleh admin USTP</b>. Sila hubungi:<br>${kontak()}<br><br>Nyatakan <b>nama program</b> dan <b>tarikh</b> tempahan.`,
+    hubungi:()=>`Untuk pertanyaan lanjut, sila hubungi:<br>${kontak()}`,
+    login:()=>`Laman ini menggunakan <b>e-mel DELIMa (@moe-dl.edu.my)</b>.<ul><li>Pilih peranan <b>Pemohon</b> untuk membuat tempahan.</li><li>Peranan <b>Admin</b> hanya untuk e-mel yang didaftarkan oleh USTP.</li></ul>Jika keluar mesej <i>"Sorry, unable to open the file"</i>, buka pautan dalam <b>tetingkap Incognito</b> dan log masuk dengan akaun DELIMa sahaja.`,
+    peranti:()=>`<b>Boleh.</b> Laman menyesuaikan paparan untuk komputer, tablet dan telefon. Di telefon, gunakan menu di bahagian bawah skrin.`,
+    semak:()=>`Nyatakan <b>tarikh</b> (dan premis jika ada).<br>Contoh: <i>"Kayangan Budi 5 Januari"</i>, <i>"kosong esok"</i>, <i>"PKG Salak 12/1"</i>.<div class="act"><button data-ask="Kosong hari ini">Hari ini</button><button data-ask="Kosong esok">Esok</button></div>`,
+    masa:()=>`Masa tempahan dipilih sendiri dalam borang (contoh 8:00 pagi hingga 5:00 petang). Bilik dikira <b>ditempah sepanjang tarikh tersebut</b>.`,
+    salam:()=>`Hai! 😊 Saya Rbot. Apa yang boleh saya bantu hari ini?`,
+    terima:()=>`Sama-sama! 😊 Ada apa-apa lagi yang boleh saya bantu?`
+  };
+  const EXACT={'semak kekosongan':'semak','cara tempah':'cara','had pkg salak':'salak','surat permohonan':'surat','batal / pinda tempahan':'batal','senarai premis':'premis','log masuk delima':'login','hubungi ustp':'hubungi'};
+  const INTENTS=[
+    [/terima kasih|\btq\b|thanks|tqvm/,'terima'],
+    [/^(hai|hi|hello|helo|assalamualaikum|salam)\b/,'salam'],
+    [/tidak sepadan|tak sepadan|e-?mel salah/,'emel'],
+    [/batal|cancel|pinda|ubah tempahan|tukar tarikh|padam/,'batal'],
+    [/surat|lampir|muat ?naik|upload/,'surat'],
+    [/log ?masuk|login|delima|tak boleh buka|unable to open|akses|admin|peranan/,'login'],
+    [/hubungi|telefon|contact|pegawai bertugas|nombor/,'hubungi'],
+    [/parkir|parking|letak kereta|had.*salak|salak.*had|\b35\b/,'salak'],
+    [/tindan|bertindih|bertindan|double|serentak|dua program/,'tindan'],
+    [/lebih (dari|daripada) (satu|1) hari|beberapa hari|berturut|2 hari|dua hari/,'hari'],
+    [/berjaya|sah|confirm/,'berjaya'],
+    [/telefon bimbit|handphone|tablet|mobile|phone/,'peranti'],
+    [/cara|macam ?mana|bagaimana|langkah|how/,'cara'],
+    [/senarai premis|premis apa|bilik apa|senarai bilik|ada bilik apa/,'premis'],
+    [/\bmasa\b|\bjam\b|pukul|waktu/,'masa'],
+    [/kosong|kekosongan|available|ada tak|free|semak/,'semak']
+  ];
+  function ask(text){
+    add(esc(text),'u');
+    const t=text.toLowerCase().normalize('NFKD').trim();
+    const typing=document.createElement('div'); typing.className='mrow'; typing.innerHTML=`<div class="mini">${AV}</div><div class="msg b typing"><i></i><i></i><i></i></div>`;
+    B.appendChild(typing); B.scrollTop=B.scrollHeight;
+    setTimeout(()=>{ typing.remove(); answer(t); }, 450);
+  }
+  function answer(t){
+    if(!S.data){ add('Data tempahan sedang dimuatkan. Sila cuba sebentar lagi.'); return; }
+    if(EXACT[t]){ add(ANS[EXACT[t]]()); return; }
+    if(/sg pelek|sungai pelek/.test(t) && /bilik apa|ada apa|bilik/.test(t) && !findDate(t)){ add(ANS.pelek()); return; }
+    const tempat=findTempat(t), day=findDate(t);
+    if(day && (tempat || /kosong|ada|semak|bilik|tempah|free|status|\?|salak|pelek/.test(t) || t.length<=20)){ add(availability(day, tempat)); return; }
+    if(tempat && /kosong|ada|free|semak|available|bila|minggu|tarikh|\?/.test(t)){
+      const nf2=nextFree(tempat);
+      add(`<b>${esc(titleCase(tempat))}</b> · hari bekerja yang masih ada kekosongan:<br>`+(nf2.length?nf2.map(x=>`<div class="rm2"><span>${fmtD(x.d)}</span><span class="tag ok">${S.premis[tempat].length>1?x.f+'/'+x.n+' kosong':'KOSONG'}</span></div>`).join(''):'Tiada kekosongan dalam 3 minggu akan datang.')+`<div class="act"><button data-cal="${TODAY}">Buka Kalendar</button></div>`);
+      return; }
+    for(const [re,k] of INTENTS){ if(re.test(t)){ add(ANS[k]()); return; } }
+    if(tempat){ add(availability(TODAY, tempat)+'<br><span class="muted">Taip tarikh untuk semak hari lain, cth. "'+esc(titleCase(tempat))+' 5 Januari".</span>'); return; }
+    add(`Maaf, Rbot belum faham soalan itu. 🙏<br>Cuba pilih topik di bawah, atau tanya seperti <i>"Purnama Sari kosong esok?"</i>.<br><br>Untuk bantuan lanjut:<br>${kontak()}`);
+  }
 })();
 </script>
 <script>
@@ -941,7 +1243,7 @@ load();
   // Logo: pecahkan huruf untuk animasi masuk & gelombang
   const nm=$('#logo .nm'); let i=0;
   const wrap=node=>{ [...node.childNodes].forEach(n=>{ if(n.nodeType===3){ const f=document.createDocumentFragment(); [...n.textContent].forEach(c=>{ const sp=document.createElement('span'); sp.className='ch'; sp.style.setProperty('--i',i++); sp.textContent=c; f.appendChild(sp); }); n.replaceWith(f); } else wrap(n); }); };
-  wrap(nm);
+  wrap(nm); i=0; const nm2=$('#login .nm'); if(nm2) wrap(nm2);
   const home=()=>go('utama');
   $('#logo').onclick=home; $('#logo').onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); home(); } };
 
@@ -953,12 +1255,13 @@ load();
     kalendar:['Kalendar','Lihat kekosongan bilik mengikut tarikh. Klik sesuatu tarikh untuk melihat butiran tempahan.'],
     dashboard:['Dashboard','Statistik penggunaan premis, trend bulanan dan kapasiti parkir PKG Salak.'],
     senarai:['Senarai','Senarai semua tempahan dengan carian dan tapisan. Muat naik surat permohonan di sini.'],
-    qa:['Soalan Lazim','Jawapan kepada soalan lazim tentang tempahan, premis, surat permohonan dan akses.']
+    qa:['Rbot','Chatbot soalan lazim: tanya tentang kekosongan bilik, cara tempah, surat permohonan dan akses.'],
+    admin:['Panel Admin','Urus semua tempahan, lihat maklumat hubungan pemohon dan batalkan tempahan.']
   };
   const HERO={tempah:['Buat Tempahan','Terus ke borang tempahan bilik.'],kalendar:['Semak Kekosongan','Buka kalendar untuk melihat bilik yang masih kosong.'],dashboard:['Lihat Dashboard','Lihat statistik dan analisis penggunaan premis.']};
   const tipFor=el=>{
     if(el.id==='logo') return TIP.logo;
-    if(el.hasAttribute('data-qa')||el.id==='qaFab') return TIP.qa;
+    if(el.id==='botFab') return TIP.qa;
     if(el.dataset.go) return el.closest('.hero')&&HERO[el.dataset.go]||TIP[el.dataset.go];
     if(el.dataset.v) return TIP[el.dataset.v];
   };
@@ -975,7 +1278,7 @@ load();
     tip.classList.add('on');
   }
   function hide(){ cur=null; clearTimeout(timer); tip.classList.remove('on'); }
-  const SEL='#logo,[data-v],[data-go],[data-qa],#qaFab';
+  const SEL='#logo,[data-v],[data-go],#botFab';
   const canHover=matchMedia('(hover:hover)').matches;
   document.addEventListener('mouseover',e=>{ if(!canHover) return; const el=e.target.closest(SEL); if(el===cur) return; if(!el){ hide(); return; } clearTimeout(timer); timer=setTimeout(()=>show(el),250); });
   document.addEventListener('focusin',e=>{ const el=e.target.closest(SEL); if(el&&e.target.matches(':focus-visible')) show(el); });

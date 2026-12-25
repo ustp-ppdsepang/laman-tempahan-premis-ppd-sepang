@@ -28,7 +28,12 @@ var CONFIG = {
   // Kaunter pertanyaan (bot): maklumat hubungan yang dipaparkan. Biarkan '' jika tiada.
   KONTAK_UNIT: 'Unit Sumber dan Teknologi Pendidikan (USTP), PPD Sepang',
   KONTAK_TELEFON: '',   // cth. '03-1234 5678'
-  KONTAK_EMEL: ''       // cth. 'nama@moe-dl.edu.my'
+  KONTAK_EMEL: '',      // cth. 'nama@moe-dl.edu.my'
+  // Log masuk: domain e-mel DELIMa dan senarai e-mel admin (huruf kecil).
+  DOMAIN_DELIMA: 'moe-dl.edu.my',
+  ADMIN_EMEL: [
+    // '[UNTUK DIISI]@moe-dl.edu.my',
+  ]
 };
 
 // Senarai premis rasmi. Bilik dalam data lama yang tiada di sini tetap dipaparkan.
@@ -54,7 +59,8 @@ var PREMIS = {
 var COL = {
   TIMESTAMP: 0, NAMA: 1, TELEFON: 2, EMEL: 3, ORGANISASI: 4, UNIT: 5, DAERAH: 6,
   SESI: 7, TARIKH_MULA: 8, TARIKH_TAMAT: 9, MASA_MULA: 10, MASA_TAMAT: 11,
-  TEMPAT: 12, BILIK_PKG: 13, TUJUAN: 14, PROGRAM: 15, PESERTA: 16, SURAT: 17, CATATAN: 18
+  TEMPAT: 12, BILIK_PKG: 13, TUJUAN: 14, PROGRAM: 15, PESERTA: 16, SURAT: 17, CATATAN: 18,
+  STATUS: 19   // lajur T: diisi oleh admin, cth. "BATAL | sebab | oleh | tarikh". Kosong = aktif.
 };
 
 // ===================== WEB APP =====================
@@ -77,6 +83,7 @@ function getAppData() {
       kontak: { unit: CONFIG.KONTAK_UNIT, telefon: CONFIG.KONTAK_TELEFON, emel: CONFIG.KONTAK_EMEL }
     },
     premis: PREMIS,
+    pengguna: whoAmI(),
     tempahan: readBookings_(),
     dikemaskini: Utilities.formatDate(new Date(), 'Asia/Kuala_Lumpur', 'dd/MM/yyyy HH:mm')
   };
@@ -164,7 +171,7 @@ function uploadLetter(req) {
     var row = findBookingRow_(sh, req);
     if (!row) return { ok: false, errors: ['Tempahan tidak ditemui. Sila muat semula laman dan cuba lagi.'] };
     var rowEmel = String(sh.getRange(row, COL.EMEL + 1).getDisplayValue()).trim().toLowerCase();
-    if (rowEmel !== emel) return { ok: false, errors: ['E-mel tidak sepadan dengan e-mel pemohon bagi tempahan ini.'] };
+    if (rowEmel !== emel && !whoAmI().admin) return { ok: false, errors: ['E-mel tidak sepadan dengan e-mel pemohon bagi tempahan ini.'] };
     var url = saveLetter_(req.surat, { tarikhMula: String(req.mula || ''), program: String(req.program || '') });
     sh.getRange(row, COL.SURAT + 1).setValue(url);
     SpreadsheetApp.flush();
@@ -206,6 +213,68 @@ function previewCheck(form) {
   return { ok: check.errors.length === 0, errors: check.errors, info: check.info };
 }
 
+// ===================== LOG MASUK & ADMIN =====================
+/** Pengguna semasa (akaun Google yang membuka laman). */
+function whoAmI() {
+  var emel = '';
+  try { emel = String(Session.getActiveUser().getEmail() || '').trim().toLowerCase(); } catch (e) {}
+  var dom = '@' + CONFIG.DOMAIN_DELIMA.toLowerCase();
+  return { emel: emel, delima: !!emel && emel.slice(-dom.length) === dom, admin: isAdmin_(emel), domain: CONFIG.DOMAIN_DELIMA };
+}
+
+function isAdmin_(emel) {
+  emel = String(emel || '').trim().toLowerCase();
+  if (!emel) return false;
+  for (var i = 0; i < CONFIG.ADMIN_EMEL.length; i++) {
+    if (String(CONFIG.ADMIN_EMEL[i]).trim().toLowerCase() === emel) return true;
+  }
+  return false;
+}
+
+function requireAdmin_() {
+  var u = whoAmI();
+  if (!u.admin) throw new Error('Akses admin ditolak. Log masuk dengan e-mel DELIMa yang didaftarkan sebagai admin.');
+  return u;
+}
+
+/** Data penuh untuk admin: termasuk telefon, e-mel, pautan surat, catatan dan tempahan dibatalkan. */
+function getAdminData() {
+  requireAdmin_();
+  return { tempahan: readBookings_({ full: true }) };
+}
+
+/** Admin membatalkan tempahan. req = { id, program, mula, sebab } */
+function adminCancel(req) {
+  req = req || {};
+  var u;
+  try { u = requireAdmin_(); } catch (e) { return { ok: false, errors: [e.message] }; }
+  var sebab = String(req.sebab || '').trim().slice(0, 300);
+  if (!sebab) return { ok: false, errors: ['Sila nyatakan sebab pembatalan.'] };
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(20000)) return { ok: false, errors: ['Sistem sedang sibuk. Sila cuba semula.'] };
+  try {
+    var sh = getSheet_();
+    ensureStatusCol_(sh);
+    var row = findBookingRow_(sh, req);
+    if (!row) return { ok: false, errors: ['Tempahan tidak ditemui. Sila muat semula dan cuba lagi.'] };
+    var masa = Utilities.formatDate(new Date(), 'Asia/Kuala_Lumpur', 'dd/MM/yyyy HH:mm');
+    sh.getRange(row, COL.STATUS + 1).setValue('BATAL | ' + sebab + ' | ' + u.emel + ' | ' + masa);
+    SpreadsheetApp.flush();
+    return { ok: true, mesej: 'Tempahan telah dibatalkan. Bilik kini kosong untuk tarikh tersebut.' };
+  } catch (e) {
+    return { ok: false, errors: ['Ralat sistem: ' + e.message] };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/** Pastikan lajur STATUS (T) wujud dan berlabel. */
+function ensureStatusCol_(sh) {
+  if (sh.getMaxColumns() < COL.STATUS + 1) sh.insertColumnsAfter(sh.getMaxColumns(), COL.STATUS + 1 - sh.getMaxColumns());
+  var h = sh.getRange(1, COL.STATUS + 1);
+  if (!String(h.getValue()).trim()) h.setValue('STATUS');
+}
+
 // ===================== BACA DATA =====================
 function getSheet_() {
   var id = CONFIG.SPREADSHEET_ID;
@@ -216,11 +285,13 @@ function getSheet_() {
   return sh;
 }
 
-function readBookings_() {
+function readBookings_(opt) {
+  opt = opt || {};
   var sh = getSheet_();
   var lastRow = sh.getLastRow();
   if (lastRow < 2) return [];
-  var rng = sh.getRange(2, 1, lastRow - 1, 19);
+  var ncol = Math.min(COL.STATUS + 1, sh.getMaxColumns());
+  var rng = sh.getRange(2, 1, lastRow - 1, ncol);
   var vals = rng.getValues();
   var disp = rng.getDisplayValues();
   var tz = 'Asia/Kuala_Lumpur';
@@ -228,6 +299,9 @@ function readBookings_() {
   for (var r = 0; r < vals.length; r++) {
     var v = vals[r], d = disp[r];
     if (!String(d[COL.NAMA]).trim() && !String(d[COL.TEMPAT]).trim()) continue;
+    var status = String(d[COL.STATUS] || '').trim();
+    var batal = /^BATAL/i.test(status);
+    if (batal && !opt.full) continue;   // tempahan dibatalkan tidak menghalang tempahan baharu
     var mula = parseDate_(v[COL.TARIKH_MULA], d[COL.TARIKH_MULA], tz);
     var tamat = parseDate_(v[COL.TARIKH_TAMAT], d[COL.TARIKH_TAMAT], tz) || mula;
     if (!mula) continue;
@@ -241,7 +315,7 @@ function readBookings_() {
     if (tempat === 'PKG SALAK' && bilik.length === 1 && bilik[0] === BILIK_SGPELEK_LAMA_) {
       tempat = 'PKG SG PELEK'; bilik = ['BILIK SEMINAR (50 ORANG)'];
     }
-    out.push({
+    var rec = {
       id: r + 2,
       ts: parseTimestamp_(v[COL.TIMESTAMP], d[COL.TIMESTAMP], tz),
       nama: String(d[COL.NAMA]).trim(),
@@ -256,7 +330,17 @@ function readBookings_() {
       program: String(d[COL.PROGRAM]).trim(),
       peserta: parseInt(String(d[COL.PESERTA]).replace(/[^0-9]/g, ''), 10) || 0,
       surat: !!String(d[COL.SURAT]).trim()   // ada/tiada sahaja; pautan tidak didedahkan
-    });
+    };
+    if (opt.full) {
+      rec.telefon = String(d[COL.TELEFON]).replace(/^'/, '').trim();
+      rec.emel = String(d[COL.EMEL]).trim();
+      rec.daerah = String(d[COL.DAERAH]).trim();
+      rec.suratUrl = String(d[COL.SURAT]).trim();
+      rec.catatan = String(d[COL.CATATAN]).trim();
+      rec.status = batal ? 'BATAL' : 'AKTIF';
+      rec.statusNota = batal ? status.replace(/^BATAL\s*\|?\s*/i, '') : '';
+    }
+    out.push(rec);
   }
   return out;
 }
