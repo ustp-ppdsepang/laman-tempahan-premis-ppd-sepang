@@ -28,7 +28,7 @@ var CONFIG = {
   // Kaunter pertanyaan (bot): maklumat hubungan yang dipaparkan. Biarkan '' jika tiada.
   KONTAK_UNIT: 'Unit Sumber dan Teknologi Pendidikan (USTP), PPD Sepang',
   KONTAK_TELEFON: '',   // cth. '03-1234 5678'
-  KONTAK_EMEL: ''       // cth. 'ustp.ppdsepang@moe.gov.my'
+  KONTAK_EMEL: ''       // cth. 'nama@moe-dl.edu.my'
 };
 
 // Senarai premis rasmi. Bilik dalam data lama yang tiada di sini tetap dipaparkan.

@@ -825,7 +825,7 @@ load();
    Senarai soalan & jawapan mengikut kategori, dengan carian.
    Item "Semak kekosongan" menggunakan data tempahan yang sama dengan laman. */
 (function(){
-  const kontak=()=>{ const k=(S.kontak||{}); let h=`<b>${esc(k.unit||'Unit Sumber dan Teknologi Pendidikan (USTP), PPD Sepang')}</b>`; if(k.telefon) h+=`<br>📞 ${esc(k.telefon)}`; if(k.emel) h+=`<br>✉️ ${esc(k.emel)}`; return h; };
+  const kontak=()=>{ const k=(S.kontak||{}); let h=`<b>${esc(k.unit||'Unit Sumber dan Teknologi Pendidikan (USTP), PPD Sepang')}</b>`; if(k.telefon) h+=`<br>📞 <a href="tel:${esc(String(k.telefon).replace(/[^0-9+]/g,''))}">${esc(k.telefon)}</a>`; if(k.emel) h+=`<br>✉️ <a href="mailto:${esc(k.emel)}">${esc(k.emel)}</a>`; return h; };
   const goBtn=(v,t)=>`<button data-go="${v}">${t}</button>`;
   const QA=[
     {c:'Tempahan', q:'Bagaimana cara membuat tempahan?', a:()=>`<ol><li>Semak kekosongan di menu <b>Kalendar</b>.</li><li>Buka menu <b>Tempah</b> dan isi maklumat pemohon.</li><li>Pilih tarikh, masa, premis dan bilik. Status semakan dipaparkan serta-merta.</li><li>Klik <b>Hantar Tempahan</b>.</li></ol>Tempahan terus direkodkan; tiada borang lain perlu diisi.<div class="act">${goBtn('tempah','Buka borang tempahan')}</div>`},
